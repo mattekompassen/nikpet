@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="icon" href="../../bilder/kompass-liten.png"><link rel="apple-touch-icon" href="../../bilder/appikon/ikon-180.png"><link rel="manifest" href="../../manifest.webmanifest"><title>Hur säker är jag? 3 Åk 8 · Kapitel 5 Sannolikhet och statistik</title>
+<style>
+:root{--g:#0F5F82;--gm:#1A86B0;--gl:#D3E9F3;--gvl:#EEF6FA;--rod:#E07A5F;--gul:#E9B949;--txt:#292A28;--gra:#5F6368;--bg:#F4F3EF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Carlito,Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,var(--gm),var(--g));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:16px}
+header small{opacity:.85;font-weight:bold;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+header h1{margin:4px 0 6px;font-size:30px}
+header p{margin:0;opacity:.95}
+.steg{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.steg span{background:#fff;border:1.5px solid var(--gl);border-radius:99px;padding:5px 14px;font-size:14px;color:var(--gra)}
+.steg span.akt{background:var(--g);border-color:var(--g);color:#fff;font-weight:bold}
+.kort{background:#fff;border:1.5px solid var(--gl);border-left:7px solid var(--gm);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.kort h2{margin:0 0 8px;font-size:20px;color:var(--g)}
+.kort h2 b{background:var(--g);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px}
+.mrad{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--gvl);flex-wrap:wrap}
+.mrad:first-of-type{border-top:0}
+.mrad .t{flex:1 1 260px}
+.knappar{display:flex;gap:6px;flex-wrap:wrap}
+.knappar button{border:1.5px solid var(--gl);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:15px;cursor:pointer;color:var(--txt)}
+.knappar button:hover{border-color:var(--gm)}
+.knappar button.val[data-v="2"]{background:var(--g);border-color:var(--g);color:#fff}
+.knappar button.val[data-v="1"]{background:#E9B949;border-color:#C6962A;color:#292A28}
+.knappar button.val[data-v="0"]{background:#E07A5F;border-color:#B95E44;color:#fff}
+.fraga{padding:10px 0;border-top:1px solid var(--gvl)}
+.fraga:first-of-type{border-top:0}
+.fraga .q{font-weight:bold;margin-bottom:6px}
+.fraga .q i{font-weight:normal;color:var(--gra);font-size:14px;display:block}
+.alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}
+.alt label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--gl);border-radius:10px;padding:7px 10px;cursor:pointer;background:#fff}
+.alt label:hover{border-color:var(--gm)}
+.alt input{accent-color:var(--g);width:18px;height:18px}
+.alt label.ratt{border-color:#3B8B3B;background:#EAF5E6}
+.alt label.ratt::after{content:"✔";margin-left:auto;color:#3B8B3B;font-weight:bold}
+.alt label.fel::after{content:"✘";margin-left:auto;color:#C0392B;font-weight:bold}
+.alt label.fel{border-color:#C0392B;background:#FCEDE8}
+.fork{margin-top:6px;background:#FFF6DE;border-left:4px solid var(--gul);border-radius:8px;padding:6px 10px;font-size:15px;display:none}
+.visa .fork{display:block}
+.huvudknapp{display:block;margin:6px auto 22px;background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 26px;font:inherit;font-weight:bold;font-size:18px;cursor:pointer}
+.huvudknapp:disabled{background:#AEB3B0;cursor:not-allowed}
+.info{text-align:center;color:var(--gra);font-size:15px;margin-top:-8px;margin-bottom:18px}
+.dold{display:none}
+.summa{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.summa div{background:#fff;border:1.5px solid var(--gl);border-radius:14px;padding:12px;text-align:center}
+.summa b{display:block;font-size:30px;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:7px 6px;border-top:1px solid var(--gvl);text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;color:var(--gra);letter-spacing:.03em}
+.etk{display:inline-block;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:bold;white-space:nowrap}
+.e2{background:var(--gl);color:var(--g)}.e1{background:#FBEBC0;color:#7A5A10}.e0{background:#FADAD0;color:#8C3A22}
+.rek a{color:var(--g);font-weight:bold}
+.rek{margin-top:8px;background:var(--gvl);border-radius:10px;padding:8px 12px;font-size:15px}
+.rek b{color:var(--g)}
+.tillbaka{display:inline-block;margin:0 0 10px;color:var(--g);font-weight:bold;text-decoration:none;font-size:15px}
+footer a{color:var(--gra)}
+footer{text-align:center;color:var(--gra);font-size:13px;padding:10px 0 24px}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.08;margin:0 .12em}.br>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .18em}
+.bild{margin:6px 0 8px;overflow-x:auto}.bild table{width:auto;border:1.5px solid var(--gl)}.bild td,.bild th{border:1px solid var(--gl);text-align:center;padding:4px 12px}
+@media (max-width:520px){table{font-size:13.5px}td,th{padding:6px 3px}header h1{font-size:24px}.knappar button{padding:6px 8px;font-size:14px}}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px}h1,h2{font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.3px}</style></head><body><div class="wrap">
+<header><small>Åk 8 · Kapitel 5 Sannolikhet och statistik</small><h1>Hur säker är jag? 3</h1>
+<p><b>Utmaning!</b> Här är frågorna svårare än i 1 och 2. Först skattar du hur säker du är på varje mål. Sedan svarar du på en fråga per mål. Till sist ser du om din känsla stämde och vad du ska träna mer på. Inget sparas.</p></header>
+<div class="steg"><span id="s1" class="akt">1 Skatta dig själv</span><span id="s2">2 Kontrollfrågor</span><span id="s3">3 Resultat</span></div>
+
+<section id="del1"></section>
+<button class="huvudknapp" id="till2" disabled>Gå vidare till frågorna</button>
+<p class="info" id="kvar"></p>
+
+<section id="del2" class="dold"></section>
+<button class="huvudknapp dold" id="ratta">Rätta</button>
+
+<section id="del3" class="dold"></section>
+<button class="huvudknapp dold" id="om">Börja om</button>
+<footer>Mattekompassen</footer>
+</div>
+<script>
+const DATA = [{"nr": "5.1", "namn": "Hur stor är sannolikheten?", "mal": [{"mal": "Förklara vad möjliga och gynnsamma utfall är", "q": "Du kastar två vanliga tärningar. Hur många möjliga utfall finns det?", "alt": ["36", "12", "11", "6"], "fork": "Varje av de 6 utfallen på den första tärningen kan kombineras med 6 på den andra: 6 · 6 = 36. Summorna 2–12 är bara 11, men de är inte lika sannolika.", "bild": ""}, {"mal": "Räkna ut en sannolikhet i bråk-, decimal- och procentform", "q": "Hur stor är sannolikheten att summan av två tärningar blir 10 eller mer?", "alt": ["ungefär 17 %", "25 %", "3 %", "50 %"], "fork": "Summa 10: 3 sätt, 11: 2 sätt och 12: 1 sätt. 6 av 36 = <span class=\"br\"><span>1</span><span>6</span></span> ≈ 17 %.", "bild": ""}, {"mal": "Räkna ut sannolikheten för två händelser med multiplikation", "q": "Du singlar slant tre gånger. Hur stor är sannolikheten att få minst en krona?", "alt": ["<span class=\"br\"><span>7</span><span>8</span></span>", "<span class=\"br\"><span>1</span><span>8</span></span>", "<span class=\"br\"><span>3</span><span>8</span></span>", "<span class=\"br\"><span>1</span><span>2</span></span>"], "fork": "Det enda som inte ger minst en krona är tre klave: <span class=\"br\"><span>1</span><span>2</span></span> · <span class=\"br\"><span>1</span><span>2</span></span> · <span class=\"br\"><span>1</span><span>2</span></span> = <span class=\"br\"><span>1</span><span>8</span></span>. 1 − <span class=\"br\"><span>1</span><span>8</span></span> = <span class=\"br\"><span>7</span><span>8</span></span>.", "bild": ""}], "tb": "https://drive.google.com/file/d/1wp6uk1c71tZmaSK5jhneA9Or1xxZYPLM/view", "lek": "https://drive.google.com/file/d/1Hzi3BLrd8USaBZis75dMDWKvUD34TnCA/view", "ts": "https://drive.google.com/file/d/10Likv-gW8T4YDL89F82khGaDRv8r33UE/view"}, {"nr": "5.2", "namn": "Oberoende och beroende händelser", "mal": [{"mal": "Förklara skillnaden mellan oberoende och beroende händelser", "q": "En påse har 4 röda och 6 blå kulor. Nour drar en kula, lägger inte tillbaka den och drar igen. Vad stämmer om sannolikheten för röd andra gången?", "alt": ["Den beror på vilken färg hon drog först", "Den är alltid <span class=\"br\"><span>4</span><span>10</span></span>", "Den är alltid <span class=\"br\"><span>3</span><span>9</span></span>", "Den är alltid 0,5"], "fork": "Om första var röd: <span class=\"br\"><span>3</span><span>9</span></span>. Om första var blå: <span class=\"br\"><span>4</span><span>9</span></span>. Händelserna är beroende.", "bild": ""}, {"mal": "Rita ett träddiagram och skriva sannolikheten på varje gren", "q": "Ett mynt är fusk: P(krona) = 0,6. Du singlar det två gånger. Hur stor är sannolikheten för en krona och en klave, i vilken ordning som helst?", "alt": ["0,48", "0,24", "0,5", "1"], "fork": "Krona–klave: 0,6 · 0,4 = 0,24. Klave–krona: 0,4 · 0,6 = 0,24. Två vägar: 0,24 + 0,24 = 0,48.", "bild": ""}, {"mal": "Räkna ut sannolikheter genom att multiplicera och addera", "q": "En påse har 5 röda och 3 gröna kulor. Du drar två utan att lägga tillbaka. Hur stor är sannolikheten att de får olika färg?", "alt": ["<span class=\"br\"><span>15</span><span>28</span></span>", "<span class=\"br\"><span>15</span><span>56</span></span>", "<span class=\"br\"><span>15</span><span>32</span></span>", "<span class=\"br\"><span>1</span><span>2</span></span>"], "fork": "Röd–grön: <span class=\"br\"><span>5</span><span>8</span></span> · <span class=\"br\"><span>3</span><span>7</span></span> = <span class=\"br\"><span>15</span><span>56</span></span>. Grön–röd: <span class=\"br\"><span>3</span><span>8</span></span> · <span class=\"br\"><span>5</span><span>7</span></span> = <span class=\"br\"><span>15</span><span>56</span></span>. Summa: <span class=\"br\"><span>30</span><span>56</span></span> = <span class=\"br\"><span>15</span><span>28</span></span>.", "bild": ""}], "tb": "https://drive.google.com/file/d/13jxfb5FBive7_pJ3C3E5bc77IQRYU1cP/view", "lek": "https://drive.google.com/file/d/1bdhWsb6muimFHcWsFtH-0Ug6elM1rV9C/view", "ts": "https://drive.google.com/file/d/1FZFrDj3mMivLd9T-JZuN1qqYAawA6PpB/view"}, {"nr": "5.3", "namn": "Kombinatorik", "mal": [{"mal": "Visa alla kombinationer med ett träddiagram eller en lista", "q": "En kod har tre bokstäver. Varje bokstav är A, B eller C, och bokstäver får upprepas. Hur många koder finns det?", "alt": ["27", "6", "9", "3"], "fork": "3 val för varje plats: 3 · 3 · 3 = 27. 6 blir det bara om bokstäverna inte får upprepas.", "bild": ""}, {"mal": "Räkna ut antalet kombinationer med multiplikation", "q": "Sex personer hälsar på varandra med ett handslag var. Hur många handslag blir det?", "alt": ["15", "30", "36", "12"], "fork": "Varje person skakar hand med 5 andra: 6 · 5 = 30. Då har varje handslag räknats två gånger: 30 / 2 = 15.", "bild": ""}, {"mal": "Avgöra om något får upprepas eller om allt ska vara olika", "q": "Ett cykellås har 4 siffror (0–9). Hur många fler koder finns det om siffrorna får upprepas än om alla siffror ska vara olika?", "alt": ["4 960", "5 040", "10 000", "6 000"], "fork": "Med upprepning: 10 · 10 · 10 · 10 = 10 000. Alla olika: 10 · 9 · 8 · 7 = 5 040. Skillnad: 4 960.", "bild": ""}], "tb": "https://drive.google.com/file/d/1rr5WGbv5WkIFAgCgrbEMVvJhkYsP203e/view", "lek": "https://drive.google.com/file/d/1wsF3EHo0hrJr-fq2_vtqCdXf9jHqEFTb/view", "ts": "https://drive.google.com/file/d/1RuMne7SXimL7e9SY_JvvIn8i-M-W0TsT/view"}, {"nr": "5.4", "namn": "Tabeller och diagram", "mal": [{"mal": "Läsa av och välja diagram", "q": "Du vill visa både hur många som valde varje sport och hur det har förändrats mellan två år. Vilket diagram passar bäst?", "alt": ["stapeldiagram med två staplar per sport", "ett cirkeldiagram", "ett linjediagram med en linje", "en frekvenstabell"], "fork": "Två staplar bredvid varandra per sport gör det lätt att jämföra både sporterna och åren. Ett cirkeldiagram visar bara ett år.", "bild": ""}, {"mal": "Räkna ut medelvärde, median, typvärde och variationsbredd", "q": "Medelvärdet för fem elevers provpoäng är 14. En sjätte elev får 20 poäng. Vad blir det nya medelvärdet?", "alt": ["15", "17", "14,5", "34"], "fork": "Summan för fem elever: 5 · 14 = 70. Med den sjätte: 90. <span class=\"br\"><span>90</span><span>6</span></span> = 15. 17 är (14 + 20) / 2, men då väger alla elever inte lika.", "bild": ""}, {"mal": "Granska missvisande diagram", "q": "Ett linjediagram visar att försäljningen ”rusar uppåt”. Y-axeln går från 1 000 till 1 050, och värdena är 1 010 och 1 040. Med ungefär hur många procent ökade försäljningen?", "alt": ["ungefär 3 %", "ungefär 300 %", "30 %", "60 %"], "fork": "Ökningen är 30. <span class=\"br\"><span>30</span><span>1 010</span></span> ≈ 0,03 = 3 %. Y-axeln som inte börjar på 0 gör att det ser ut som en jätteökning.", "bild": ""}], "tb": "https://drive.google.com/file/d/1VUCnCepPVDq6masFpgYj-gkatc7SIpWY/view", "lek": "https://drive.google.com/file/d/1v1OhOlGqtJKis55A7BWxXuzMWe_B5yjK/view", "ts": "https://drive.google.com/file/d/1AlgVdsxRhXkZrBWa9Q4x6PaRibbubk7o/view"}];
+const SK = ["Osäker", "Ganska säker", "Säker"];
+const skatt = {}, svar = {}, ordning = {};
+const id = (a, m) => a + "-" + m;
+const tot = DATA.reduce((s, a) => s + a.mal.length, 0);
+function blanda(n) { const r = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+
+function del1() {
+  document.getElementById("del1").innerHTML = DATA.map(a => `<div class="kort"><h2><b>${a.nr}</b>${a.namn}</h2>` +
+    a.mal.map((m, i) => `<div class="mrad"><div class="t">Jag kan ${m.mal.charAt(0).toLowerCase() + m.mal.slice(1)}.</div>
+      <div class="knappar" data-k="${id(a.nr, i)}">${[2, 1, 0].map(v => `<button data-v="${v}">${SK[v]}</button>`).join("")}</div></div>`).join("") + `</div>`).join("");
+  document.querySelectorAll(".knappar").forEach(k => k.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    k.querySelectorAll("button").forEach(x => x.classList.remove("val")); b.classList.add("val");
+    skatt[k.dataset.k] = +b.dataset.v; kollaDel1();
+  }));
+  kollaDel1();
+}
+function kollaDel1() {
+  const n = Object.keys(skatt).length;
+  document.getElementById("till2").disabled = n < tot;
+  document.getElementById("kvar").textContent = n < tot ? `Du har skattat ${n} av ${tot} mål.` : "Bra! Nu kan du gå vidare.";
+}
+function del2() {
+  document.getElementById("del2").innerHTML = DATA.map(a => `<div class="kort"><h2><b>${a.nr}</b>${a.namn}</h2>` +
+    a.mal.map((m, i) => { const k = id(a.nr, i); ordning[k] = blanda(m.alt.length);
+      return `<div class="fraga" id="f-${k}"><div class="q">${m.q}<i>Mål: ${m.mal}</i></div>${m.bild ? `<div class="bild">${m.bild}</div>` : ""}
+      <div class="alt">${ordning[k].map(j => `<label data-j="${j}"><input type="radio" name="${k}" value="${j}"><span>${m.alt[j]}</span></label>`).join("")}</div>
+      <div class="fork">${m.fork}</div></div>`; }).join("") + `</div>`).join("");
+  document.querySelectorAll("#del2 input").forEach(inp => inp.addEventListener("change", () => { svar[inp.name] = +inp.value; }));
+}
+function kommentar(s, r) {
+  if (r && s === 2) return "Stark! Du klarar även svåra frågor på det här.";
+  if (r) return "Rätt på en svår fråga! Du kan mer än du trodde.";
+  if (s === 2) return "En klurig fråga. Läs förklaringen och se var det tog stopp.";
+  return "En svår fråga. Läs förklaringen och prova igen om några dagar.";
+}
+const UTMANA = "../utmana-dig/kapitel-5.pdf";
+const lnk = (u, t) => u ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : `<b>${t}</b>`;
+function rek(a, ratt) {
+  const kap = String(a.nr).split(".")[0];
+  if (ratt === a.mal.length) return `<b>Tips:</b> Imponerande! Testa ${lnk("../na-toppen/kapitel-" + kap + ".pdf", "Nå toppen")} för kapitel ${kap}.`;
+  return `<b>Tips:</b> Läs förklaringarna nedan. Träna sedan med ${lnk(UTMANA, "Utmana dig")} för kapitel ${kap}.`;
+}
+function ratta() {
+  const obes = DATA.flatMap(a => a.mal.map((m, i) => id(a.nr, i))).filter(k => !(k in svar));
+  if (obes.length && !confirmFri(obes.length)) return;
+  let rattTot = 0, stamde = 0, merAn = 0, trodde = 0;
+  let html = "";
+  DATA.forEach(a => {
+    let ratt = 0, rader = "";
+    a.mal.forEach((m, i) => {
+      const k = id(a.nr, i), r = svar[k] === 0, s = skatt[k];
+      if (r) { ratt++; rattTot++; }
+      if ((r && s === 2) || (!r && s === 0)) stamde++;
+      if (r && s < 2) merAn++;
+      if (!r && s === 2) trodde++;
+      rader += `<tr><td>${m.mal}</td><td><span class="etk e${s}">${SK[s]}</span></td><td>${r ? "✔ Rätt" : "✘ Fel"}</td><td>${kommentar(s, r)}</td></tr>`;
+      const f = document.getElementById("f-" + k); f.classList.add("visa");
+      f.querySelectorAll("label").forEach(l => { const j = +l.dataset.j; if (j === 0) l.classList.add("ratt"); else if (svar[k] === j) l.classList.add("fel"); });
+      f.querySelectorAll("input").forEach(x => x.disabled = true);
+    });
+    html += `<div class="kort"><h2><b>${a.nr}</b>${a.namn} · ${ratt} av ${a.mal.length} rätt</h2>
+      <table><tr><th>Mål</th><th>Din känsla</th><th>Svar</th><th>Kommentar</th></tr>${rader}</table><div class="rek">${rek(a, ratt)}</div></div>`;
+  });
+  document.getElementById("del3").innerHTML = `<div class="summa">
+    <div><b>${rattTot} / ${tot}</b>rätt svar</div><div><b>${stamde}</b>gånger stämde din känsla</div>
+    <div><b>${merAn}</b>gånger kunde du mer än du trodde</div><div><b>${trodde}</b>gånger trodde du att du kunde</div></div>
+    <p class="info" style="margin-top:0">Rätt och fel syns också vid frågorna längre ned, med en förklaring.</p>` + html;
+  visa(3);
+}
+function confirmFri(n) {
+  const el = document.getElementById("kvarFr");
+  if (el) { el.remove(); return true; }
+  const p = document.createElement("p"); p.id = "kvarFr"; p.className = "info";
+  p.textContent = `Du har ${n} fråga(or) kvar. Tryck på Rätta en gång till om du vill rätta ändå.`;
+  document.getElementById("ratta").after(p); return false;
+}
+function visa(n) {
+  ["s1", "s2", "s3"].forEach((s, i) => document.getElementById(s).classList.toggle("akt", i === n - 1));
+  document.getElementById("del1").classList.toggle("dold", n !== 1);
+  document.getElementById("till2").classList.toggle("dold", n !== 1);
+  document.getElementById("kvar").classList.toggle("dold", n !== 1);
+  document.getElementById("del2").classList.toggle("dold", n === 1);
+  document.getElementById("ratta").classList.toggle("dold", n !== 2);
+  document.getElementById("del3").classList.toggle("dold", n !== 3);
+  document.getElementById("om").classList.toggle("dold", n !== 3);
+  const fr = document.getElementById("kvarFr"); if (fr && n !== 2) fr.remove();
+  if (n === 3) document.getElementById("del2").before(document.getElementById("del3"));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.getElementById("till2").onclick = () => { del2(); visa(2); };
+document.getElementById("ratta").onclick = ratta;
+document.getElementById("om").onclick = () => { location.reload(); };
+del1();
+</script></body></html>
