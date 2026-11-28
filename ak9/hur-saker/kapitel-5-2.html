@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="icon" href="../../bilder/kompass-liten.png"><link rel="apple-touch-icon" href="../../bilder/appikon/ikon-180.png"><link rel="manifest" href="../../manifest.webmanifest"><title>Hur säker är jag? 2 Åk 9 · Kapitel 5 Sannolikhet och statistik</title>
+<style>
+:root{--g:#8C2219;--gm:#D9483B;--gl:#F6D5D0;--gvl:#FCF0EE;--rod:#E07A5F;--gul:#E9B949;--txt:#292A28;--gra:#5F6368;--bg:#F4F3EF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Carlito,Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,var(--gm),var(--g));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:16px}
+header small{opacity:.85;font-weight:bold;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+header h1{margin:4px 0 6px;font-size:30px}
+header p{margin:0;opacity:.95}
+.steg{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.steg span{background:#fff;border:1.5px solid var(--gl);border-radius:99px;padding:5px 14px;font-size:14px;color:var(--gra)}
+.steg span.akt{background:var(--g);border-color:var(--g);color:#fff;font-weight:bold}
+.kort{background:#fff;border:1.5px solid var(--gl);border-left:7px solid var(--gm);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.kort h2{margin:0 0 8px;font-size:20px;color:var(--g)}
+.kort h2 b{background:var(--g);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px}
+.mrad{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--gvl);flex-wrap:wrap}
+.mrad:first-of-type{border-top:0}
+.mrad .t{flex:1 1 260px}
+.knappar{display:flex;gap:6px;flex-wrap:wrap}
+.knappar button{border:1.5px solid var(--gl);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:15px;cursor:pointer;color:var(--txt)}
+.knappar button:hover{border-color:var(--gm)}
+.knappar button.val[data-v="2"]{background:var(--g);border-color:var(--g);color:#fff}
+.knappar button.val[data-v="1"]{background:#E9B949;border-color:#C6962A;color:#292A28}
+.knappar button.val[data-v="0"]{background:#E07A5F;border-color:#B95E44;color:#fff}
+.fraga{padding:10px 0;border-top:1px solid var(--gvl)}
+.fraga:first-of-type{border-top:0}
+.fraga .q{font-weight:bold;margin-bottom:6px}
+.fraga .q i{font-weight:normal;color:var(--gra);font-size:14px;display:block}
+.alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}
+.alt label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--gl);border-radius:10px;padding:7px 10px;cursor:pointer;background:#fff}
+.alt label:hover{border-color:var(--gm)}
+.alt input{accent-color:var(--g);width:18px;height:18px}
+.alt label.ratt{border-color:#3B8B3B;background:#EAF5E6}
+.alt label.ratt::after{content:"✔";margin-left:auto;color:#3B8B3B;font-weight:bold}
+.alt label.fel::after{content:"✘";margin-left:auto;color:#C0392B;font-weight:bold}
+.alt label.fel{border-color:#C0392B;background:#FCEDE8}
+.fork{margin-top:6px;background:#FFF6DE;border-left:4px solid var(--gul);border-radius:8px;padding:6px 10px;font-size:15px;display:none}
+.visa .fork{display:block}
+.huvudknapp{display:block;margin:6px auto 22px;background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 26px;font:inherit;font-weight:bold;font-size:18px;cursor:pointer}
+.huvudknapp:disabled{background:#AEB3B0;cursor:not-allowed}
+.info{text-align:center;color:var(--gra);font-size:15px;margin-top:-8px;margin-bottom:18px}
+.dold{display:none}
+.summa{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.summa div{background:#fff;border:1.5px solid var(--gl);border-radius:14px;padding:12px;text-align:center}
+.summa b{display:block;font-size:30px;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:7px 6px;border-top:1px solid var(--gvl);text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;color:var(--gra);letter-spacing:.03em}
+.etk{display:inline-block;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:bold;white-space:nowrap}
+.e2{background:var(--gl);color:var(--g)}.e1{background:#FBEBC0;color:#7A5A10}.e0{background:#FADAD0;color:#8C3A22}
+.rek a{color:var(--g);font-weight:bold}
+.rek{margin-top:8px;background:var(--gvl);border-radius:10px;padding:8px 12px;font-size:15px}
+.rek b{color:var(--g)}
+.tillbaka{display:inline-block;margin:0 0 10px;color:var(--g);font-weight:bold;text-decoration:none;font-size:15px}
+footer a{color:var(--gra)}
+footer{text-align:center;color:var(--gra);font-size:13px;padding:10px 0 24px}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.08;margin:0 .12em}.br>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .18em}
+.bild{margin:6px 0 8px;overflow-x:auto}.bild table{width:auto;border:1.5px solid var(--gl)}.bild td,.bild th{border:1px solid var(--gl);text-align:center;padding:4px 12px}
+@media (max-width:520px){table{font-size:13.5px}td,th{padding:6px 3px}header h1{font-size:24px}.knappar button{padding:6px 8px;font-size:14px}}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px}h1,h2{font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.3px}</style></head><body><div class="wrap">
+<header><small>Åk 9 · Kapitel 5 Sannolikhet och statistik</small><h1>Hur säker är jag? 2</h1>
+<p>Först skattar du hur säker du är på varje mål. Sedan svarar du på en fråga per mål. Till sist ser du om din känsla stämde och vad du ska träna mer på. Inget sparas.</p></header>
+<div class="steg"><span id="s1" class="akt">1 Skatta dig själv</span><span id="s2">2 Kontrollfrågor</span><span id="s3">3 Resultat</span></div>
+
+<section id="del1"></section>
+<button class="huvudknapp" id="till2" disabled>Gå vidare till frågorna</button>
+<p class="info" id="kvar"></p>
+
+<section id="del2" class="dold"></section>
+<button class="huvudknapp dold" id="ratta">Rätta</button>
+
+<section id="del3" class="dold"></section>
+<button class="huvudknapp dold" id="om">Börja om</button>
+<footer>Mattekompassen</footer>
+</div>
+<script>
+const DATA = [{"nr": "5.1", "namn": "Sannolikhet och träddiagram", "mal": [{"mal": "Räkna ut sannolikheten för en händelse i bråkform, decimalform och procentform", "q": "I en klass med 30 elever har 12 glasögon. En elev väljs slumpvis. Hur stor är sannolikheten att eleven har glasögon?", "alt": ["0,4", "0,12", "0,6", "12 %"], "fork": "<span class=\"br\"><span>12</span><span>30</span></span> = 0,4 = 40 %.", "bild": ""}, {"mal": "Rita ett träddiagram för två händelser", "q": "Du kastar en tärning och singlar en slant. Hur många vägar har träddiagrammet?", "alt": ["12", "8", "7", "2"], "fork": "Tärningen ger 6 grenar och varje gren delar sig i 2: 6 · 2 = 12.", "bild": ""}, {"mal": "Multiplicera längs grenarna och addera olika vägar", "q": "Sannolikheten för regn är 0,4 på lördag och 0,4 på söndag, oberoende av varandra. Hur stor är sannolikheten för regn båda dagarna?", "alt": ["0,16", "0,8", "0,4", "0,6"], "fork": "Båda dagarna: multiplicera längs grenarna, 0,4 · 0,4 = 0,16. 0,8 blir mer än varje dag för sig, och det kan inte stämma.", "bild": ""}], "tb": "https://drive.google.com/file/d/1eaa0yJzwDQCxSYYfg3NJWu7DNjRDEk1E/view", "lek": "https://drive.google.com/file/d/12Hf60XCyUN_l5d_a1d7jiCF69-yqzGE5/view", "ts": ""}, {"nr": "5.2", "namn": "Komplementhändelser och minst en", "mal": [{"mal": "Förklara vad en komplementhändelse är", "q": "Vad är komplementhändelsen till ”båda tärningarna visar sexa”?", "alt": ["minst en tärning visar inte sexa", "ingen tärning visar sexa", "båda visar etta", "exakt en tärning visar sexa"], "fork": "Komplementet är allt som inte är ”båda sexor”. ”Ingen sexa” missar fallen där bara en tärning visar sexa.", "bild": ""}, {"mal": "Räkna ut sannolikheten för att något inte händer", "q": "Sannolikheten att en buss är försenad är 0,12. Hur stor är sannolikheten att den inte är försenad?", "alt": ["0,88", "0,12", "1,12", "0,78"], "fork": "P(inte försenad) = 1 − 0,12 = 0,88.", "bild": ""}, {"mal": "Räkna ut sannolikheten för ”minst en” med hjälp av ”ingen”", "q": "Du kastar två tärningar. Hur stor är sannolikheten att få minst en sexa?", "alt": ["<span class=\"br\"><span>11</span><span>36</span></span>", "<span class=\"br\"><span>2</span><span>6</span></span>", "<span class=\"br\"><span>1</span><span>36</span></span>", "<span class=\"br\"><span>10</span><span>36</span></span>"], "fork": "P(ingen sexa) = <span class=\"br\"><span>5</span><span>6</span></span> · <span class=\"br\"><span>5</span><span>6</span></span> = <span class=\"br\"><span>25</span><span>36</span></span>. P(minst en) = 1 − <span class=\"br\"><span>25</span><span>36</span></span> = <span class=\"br\"><span>11</span><span>36</span></span>. <span class=\"br\"><span>2</span><span>6</span></span> räknar dubbelsexan två gånger.", "bild": ""}], "tb": "https://drive.google.com/file/d/1BJF_VTup-5vu6baX6X1f8ax435mIPGQk/view", "lek": "https://drive.google.com/file/d/1c-ZNtQMPnKYLn2VDvrzuqgIjPB3B_1ka/view", "ts": ""}, {"nr": "5.3", "namn": "Sannolikhet ur statistik", "mal": [{"mal": "Förklara skillnaden mellan teoretisk och statistisk sannolikhet", "q": "Vilken sannolikhet kan räknas ut teoretiskt, utan statistik?", "alt": ["Att få krona när man singlar slant", "Att ett häftstift landar på sidan", "Att en fotbollsspelare gör mål på straff", "Att det regnar i morgon"], "fork": "Myntets två sidor är lika sannolika. För de andra måste man använda försök eller statistik.", "bild": ""}, {"mal": "Uppskatta en sannolikhet med hjälp av relativ frekvens", "q": "En smörgås tappades 80 gånger och landade med smöret nedåt 52 gånger. Uppskatta sannolikheten för smöret nedåt.", "alt": ["0,65", "0,52", "0,35", "0,5"], "fork": "Relativ frekvens: <span class=\"br\"><span>52</span><span>80</span></span> = 0,65.", "bild": ""}, {"mal": "Räkna ut ett förväntat antal", "q": "Sannolikheten för rött ljus vid ett trafikljus är 0,3. Hannes passerar ljuset 40 gånger. Ungefär hur många gånger kan han vänta sig rött?", "alt": ["12", "30", "13", "28"], "fork": "Förväntat antal = sannolikheten · antalet försök = 0,3 · 40 = 12.", "bild": ""}], "tb": "https://drive.google.com/file/d/19NM2QwOdg4GnYlvY3QNZ0hCOEUF5Q8l1/view", "lek": "https://drive.google.com/file/d/1oycIt5wEaEuZl50dFIF71llYxv1fz8dM/view", "ts": ""}, {"nr": "5.4", "namn": "Permutationer och fakultet", "mal": [{"mal": "Använda multiplikationsprincipen för att räkna ut antal sätt", "q": "En meny har 3 förrätter och 5 varmrätter. Hur många kombinationer av en förrätt och en varmrätt finns det?", "alt": ["15", "8", "125", "243"], "fork": "Multiplikationsprincipen: 3 · 5 = 15.", "bild": ""}, {"mal": "Räkna ut på hur många sätt saker kan ordnas", "q": "På hur många sätt kan 5 olika böcker ställas i en rad?", "alt": ["120", "25", "5", "15"], "fork": "5 · 4 · 3 · 2 · 1 = 120. Den första platsen har 5 val, nästa 4 och så vidare.", "bild": ""}, {"mal": "Räkna med fakultet, till exempel 5!", "q": "Vad är <span class=\"br\"><span>4!</span><span>2!</span></span>?", "alt": ["12", "2", "6", "24"], "fork": "4! = 24 och 2! = 2. <span class=\"br\"><span>24</span><span>2</span></span> = 12. Eller: <span class=\"br\"><span>4 · 3 · 2 · 1</span><span>2 · 1</span></span> = 4 · 3.", "bild": ""}], "tb": "https://drive.google.com/file/d/1-BT_TGZ2czIlf2N0jDC05vUmnzF3mSlv/view", "lek": "https://drive.google.com/file/d/1zf_VjHt5S7uhTXgH9O4wpZIR4Zu2hEh8/view", "ts": ""}, {"nr": "5.5", "namn": "Histogram och klassindelning", "mal": [{"mal": "Dela in mätvärden i klasser", "q": "Mätvärden mellan 150 och 189 cm delas in i klasser med klassbredden 10. Hur många klasser blir det?", "alt": ["4", "10", "40", "3"], "fork": "150–159, 160–169, 170–179 och 180–189.", "bild": ""}, {"mal": "Göra en frekvenstabell med klasser", "q": "Längderna 152, 158, 161, 163, 167, 171 och 174 cm delas in i klasserna 150–159, 160–169 och 170–179. Vad är frekvensen för 160–169?", "alt": ["3", "2", "4", "7"], "fork": "161, 163 och 167 ligger i klassen 160–169.", "bild": ""}, {"mal": "Rita och tolka ett histogram", "q": "I ett histogram över åldrar är stapeln för klassen 20–29 år högst. Vad betyder det?", "alt": ["Flest värden ligger mellan 20 och 29", "Medelvärdet är 29", "Alla värden ligger mellan 20 och 29", "Medianen är 20"], "fork": "Stapelns höjd visar frekvensen i klassen. Den vanligaste klassen kallas typklass.", "bild": ""}], "tb": "https://drive.google.com/file/d/1I1_3M4AtbnAC7o3Wj51FFpHLmS_2yF5N/view", "lek": "https://drive.google.com/file/d/1N47UorhOBR7imXb3E0nHERBqIb7Oyh91/view", "ts": ""}, {"nr": "5.6", "namn": "Stam-blad-diagram", "mal": [{"mal": "Rita ett stam-blad-diagram", "q": "Stam-blad-diagrammet visar 9 värden. Hur många av värdena är större än 45?", "alt": ["3", "2", "4", "5"], "fork": "Värdena är 32, 35, 38, 40, 41, 41, 46, 53 och 57. Större än 45: 46, 53 och 57.", "bild": "<table><tr><th>Stam</th><th>Blad</th></tr><tr><td>3</td><td style=\"text-align:left;letter-spacing:.3em\">2 5 8</td></tr><tr><td>4</td><td style=\"text-align:left;letter-spacing:.3em\">0 1 1 6</td></tr><tr><td>5</td><td style=\"text-align:left;letter-spacing:.3em\">3 7</td></tr></table>"}, {"mal": "Läsa av median, typvärde och variationsbredd i ett stam-blad-diagram", "q": "Använd diagrammet ovan. Vad är typvärdet?", "alt": ["41", "4", "1", "40"], "fork": "Bladet 1 står två gånger på stammen 4, alltså finns 41 två gånger. Typvärdet är ett värde, inte en stam.", "bild": ""}, {"mal": "Räkna ut medelvärdet från ett stam-blad-diagram", "q": "Använd diagrammet ovan. Summan av värdena är 383. Vad är medelvärdet?", "alt": ["ungefär 42,6", "41", "38,3", "ungefär 47,9"], "fork": "<span class=\"br\"><span>383</span><span>9</span></span> ≈ 42,6. Dela med antalet värden (9).", "bild": ""}], "tb": "https://drive.google.com/file/d/1mBfa_qaw2YG_IvwzPI_ETspB_poUcUOO/view", "lek": "https://drive.google.com/file/d/1zItCZVE0fq4Iq12IFLNyVMhI1ZUVmGZE/view", "ts": ""}, {"nr": "5.7", "namn": "Kvartiler och lådagram", "mal": [{"mal": "Hitta nedre och övre kvartil", "q": "Värdena är 2, 4, 5, 8, 10, 12, 15. Vad är övre kvartilen?", "alt": ["12", "13,5", "10", "15"], "fork": "Medianen är 8. Den övre halvan är 10, 12 och 15. Medianen av den halvan är 12.", "bild": ""}, {"mal": "Räkna ut kvartilavståndet", "q": "I ett lådagram är nedre kvartilen 15, medianen 22 och övre kvartilen 31. Vad är kvartilavståndet?", "alt": ["16", "9", "7", "46"], "fork": "Kvartilavståndet = övre kvartilen − nedre kvartilen = 31 − 15 = 16. Medianen behövs inte.", "bild": ""}, {"mal": "Rita och läsa av ett lådagram", "q": "I ett lådagram är det vänstra morrhåret mycket längre än det högra. Vad betyder det?", "alt": ["De lägsta värdena är mer utspridda än de högsta", "Det finns fler låga värden än höga", "Medelvärdet är lågt", "Lådagrammet är fel ritat"], "fork": "Varje morrhår innehåller lika många värden (en fjärdedel). Ett långt morrhår betyder att de värdena är utspridda.", "bild": ""}], "tb": "https://drive.google.com/file/d/1mvVQl6rtn5_epsi7nmQ0sJaxGG84aC1i/view", "lek": "https://drive.google.com/file/d/1xrQm0xTRz4HQsYjo2D4WW1_-Cb_7wmxb/view", "ts": ""}, {"nr": "5.8", "namn": "Spel, odds och simulering", "mal": [{"mal": "Avgöra om ett spel är rättvist", "q": "Ett spel kostar 5 kr. Du singlar slant och får 10 kr om det blir krona. Är spelet rättvist?", "alt": ["Ja, du får i genomsnitt tillbaka 5 kr per spel, lika mycket som insatsen", "Nej, du förlorar alltid", "Nej, du vinner i längden", "Det beror bara på tur"], "fork": "Förväntad vinst: 0,5 · 10 = 5 kr. Det är lika med insatsen, alltså rättvist.", "bild": ""}, {"mal": "Räkna ut förväntad vinst i ett spel eller lotteri", "q": "En lott kostar 20 kr. Sannolikheten att vinna 200 kr är 0,05. Vad är den förväntade vinsten per lott?", "alt": ["10 kr", "200 kr", "−10 kr", "180 kr"], "fork": "0,05 · 200 = 10 kr i genomsnitt per lott. Det är mindre än priset 20 kr, så i längden förlorar man 10 kr per lott.", "bild": ""}, {"mal": "Förklara vad odds och spelodds betyder", "q": "Spelodds 4,0. Du satsar 50 kr och vinner. Hur mycket vinner du utöver insatsen?", "alt": ["150 kr", "200 kr", "54 kr", "12,5 kr"], "fork": "Du får tillbaka 50 · 4,0 = 200 kr. Insatsen 50 kr ingår, så vinsten är 150 kr.", "bild": ""}], "tb": "https://drive.google.com/file/d/1YPb2oTEQpR_c7UJC0ElykVD55aW--s_S/view", "lek": "https://drive.google.com/file/d/1ifVHP_qb6jo1QIPdGvv4oPJoYiPsl0E-/view", "ts": ""}, {"nr": "5.9", "namn": "Fördjupning: standardavvikelse och normalfördelning", "mal": [{"mal": "Räkna ut avvikelser från medelvärdet", "q": "Medelvärdet är 50. Vad är avvikelsen för värdet 43?", "alt": ["−7", "7", "93", "43"], "fork": "Avvikelse = värdet − medelvärdet = 43 − 50 = −7. Värden under medelvärdet får negativ avvikelse.", "bild": ""}, {"mal": "Jämföra spridning med hjälp av standardavvikelse", "q": "Vilken datamängd har störst standardavvikelse?", "alt": ["2, 10, 18", "9, 10, 11", "10, 10, 10", "8, 10, 12"], "fork": "Alla har medelvärdet 10. I 2, 10, 18 ligger värdena längst från medelvärdet. 10, 10, 10 har standardavvikelsen 0.", "bild": ""}, {"mal": "Använda 68 %- och 95 %-regeln för en normalfördelning", "q": "En normalfördelning har medelvärdet 170 cm och standardavvikelsen 8 cm. Ungefär hur stor andel är längre än 186 cm?", "alt": ["ungefär 2,5 %", "5 %", "16 %", "32 %"], "fork": "186 = 170 + 2 · 8. Mellan 154 och 186 ligger 95 %. De 5 % som är kvar delas lika på båda sidorna: 2,5 %.", "bild": ""}], "tb": "https://drive.google.com/file/d/11uoP4wiUdbftcxXfcVgkhl-lR0Mx75hP/view", "lek": "https://drive.google.com/file/d/1nJAv-xdZWqaFGvnrBV8xI2B9i9-iFR5W/view", "ts": ""}];
+const SK = ["Osäker", "Ganska säker", "Säker"];
+const skatt = {}, svar = {}, ordning = {};
+const id = (a, m) => a + "-" + m;
+const tot = DATA.reduce((s, a) => s + a.mal.length, 0);
+function blanda(n) { const r = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+
+function del1() {
+  document.getElementById("del1").innerHTML = DATA.map(a => `<div class="kort"><h2><b>${a.nr}</b>${a.namn}</h2>` +
+    a.mal.map((m, i) => `<div class="mrad"><div class="t">Jag kan ${m.mal.charAt(0).toLowerCase() + m.mal.slice(1)}.</div>
+      <div class="knappar" data-k="${id(a.nr, i)}">${[2, 1, 0].map(v => `<button data-v="${v}">${SK[v]}</button>`).join("")}</div></div>`).join("") + `</div>`).join("");
+  document.querySelectorAll(".knappar").forEach(k => k.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    k.querySelectorAll("button").forEach(x => x.classList.remove("val")); b.classList.add("val");
+    skatt[k.dataset.k] = +b.dataset.v; kollaDel1();
+  }));
+  kollaDel1();
+}
+function kollaDel1() {
+  const n = Object.keys(skatt).length;
+  document.getElementById("till2").disabled = n < tot;
+  document.getElementById("kvar").textContent = n < tot ? `Du har skattat ${n} av ${tot} mål.` : "Bra! Nu kan du gå vidare.";
+}
+function del2() {
+  document.getElementById("del2").innerHTML = DATA.map(a => `<div class="kort"><h2><b>${a.nr}</b>${a.namn}</h2>` +
+    a.mal.map((m, i) => { const k = id(a.nr, i); ordning[k] = blanda(m.alt.length);
+      return `<div class="fraga" id="f-${k}"><div class="q">${m.q}<i>Mål: ${m.mal}</i></div>${m.bild ? `<div class="bild">${m.bild}</div>` : ""}
+      <div class="alt">${ordning[k].map(j => `<label data-j="${j}"><input type="radio" name="${k}" value="${j}"><span>${m.alt[j]}</span></label>`).join("")}</div>
+      <div class="fork">${m.fork}</div></div>`; }).join("") + `</div>`).join("");
+  document.querySelectorAll("#del2 input").forEach(inp => inp.addEventListener("change", () => { svar[inp.name] = +inp.value; }));
+}
+function kommentar(s, r) {
+  if (r && s === 2) return "Du kan det, och du visste det. Bra koll!";
+  if (r) return "Rätt! Du kan mer än du trodde.";
+  if (s === 2) return "Här trodde du att du kunde. Läs förklaringen och titta på lektionen igen.";
+  if (s === 1) return "Du var lite osäker, och det här behöver du öva mer på.";
+  return "Du kände rätt: det här behöver du öva mer på.";
+}
+const UTMANA = "";
+const lnk = (u, t) => u ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : `<b>${t}</b>`;
+function rek(a, ratt) {
+  if (ratt === a.mal.length) return `<b>Tips:</b> Du klarade allt i ${a.nr}. Prova ${lnk(UTMANA, "Utmana dig")} för kapitel ${String(a.nr).split(".")[0]}.`;
+  if (ratt === a.mal.length - 1) return `<b>Tips:</b> Läs förklaringen till frågan du missade och gör ${lnk(a.tb, "Tillbakablick " + a.nr)}.`;
+  return `<b>Tips:</b> Titta på ${lnk(a.lek, "lektionen " + a.nr + " " + a.namn)} igen och träna med ${lnk(a.ts, "Trygg start " + a.nr)}.`;
+}
+function ratta() {
+  const obes = DATA.flatMap(a => a.mal.map((m, i) => id(a.nr, i))).filter(k => !(k in svar));
+  if (obes.length && !confirmFri(obes.length)) return;
+  let rattTot = 0, stamde = 0, merAn = 0, trodde = 0;
+  let html = "";
+  DATA.forEach(a => {
+    let ratt = 0, rader = "";
+    a.mal.forEach((m, i) => {
+      const k = id(a.nr, i), r = svar[k] === 0, s = skatt[k];
+      if (r) { ratt++; rattTot++; }
+      if ((r && s === 2) || (!r && s === 0)) stamde++;
+      if (r && s < 2) merAn++;
+      if (!r && s === 2) trodde++;
+      rader += `<tr><td>${m.mal}</td><td><span class="etk e${s}">${SK[s]}</span></td><td>${r ? "✔ Rätt" : "✘ Fel"}</td><td>${kommentar(s, r)}</td></tr>`;
+      const f = document.getElementById("f-" + k); f.classList.add("visa");
+      f.querySelectorAll("label").forEach(l => { const j = +l.dataset.j; if (j === 0) l.classList.add("ratt"); else if (svar[k] === j) l.classList.add("fel"); });
+      f.querySelectorAll("input").forEach(x => x.disabled = true);
+    });
+    html += `<div class="kort"><h2><b>${a.nr}</b>${a.namn} · ${ratt} av ${a.mal.length} rätt</h2>
+      <table><tr><th>Mål</th><th>Din känsla</th><th>Svar</th><th>Kommentar</th></tr>${rader}</table><div class="rek">${rek(a, ratt)}</div></div>`;
+  });
+  document.getElementById("del3").innerHTML = `<div class="summa">
+    <div><b>${rattTot} / ${tot}</b>rätt svar</div><div><b>${stamde}</b>gånger stämde din känsla</div>
+    <div><b>${merAn}</b>gånger kunde du mer än du trodde</div><div><b>${trodde}</b>gånger trodde du att du kunde</div></div>
+    <p class="info" style="margin-top:0">Rätt och fel syns också vid frågorna längre ned, med en förklaring.</p>` + html;
+  visa(3);
+}
+function confirmFri(n) {
+  const el = document.getElementById("kvarFr");
+  if (el) { el.remove(); return true; }
+  const p = document.createElement("p"); p.id = "kvarFr"; p.className = "info";
+  p.textContent = `Du har ${n} fråga(or) kvar. Tryck på Rätta en gång till om du vill rätta ändå.`;
+  document.getElementById("ratta").after(p); return false;
+}
+function visa(n) {
+  ["s1", "s2", "s3"].forEach((s, i) => document.getElementById(s).classList.toggle("akt", i === n - 1));
+  document.getElementById("del1").classList.toggle("dold", n !== 1);
+  document.getElementById("till2").classList.toggle("dold", n !== 1);
+  document.getElementById("kvar").classList.toggle("dold", n !== 1);
+  document.getElementById("del2").classList.toggle("dold", n === 1);
+  document.getElementById("ratta").classList.toggle("dold", n !== 2);
+  document.getElementById("del3").classList.toggle("dold", n !== 3);
+  document.getElementById("om").classList.toggle("dold", n !== 3);
+  const fr = document.getElementById("kvarFr"); if (fr && n !== 2) fr.remove();
+  if (n === 3) document.getElementById("del2").before(document.getElementById("del3"));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.getElementById("till2").onclick = () => { del2(); visa(2); };
+document.getElementById("ratta").onclick = ratta;
+document.getElementById("om").onclick = () => { location.reload(); };
+del1();
+</script></body></html>
