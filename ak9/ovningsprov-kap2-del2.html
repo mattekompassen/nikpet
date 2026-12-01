@@ -365,7 +365,7 @@ const app = document.getElementById('app');
 function kortHtml(u) {
   return `<section class="kort" id="u${u.nr}" data-nr="${u.nr}"><div class="fh"><span class="nr">${u.nr}</span><div class="fq">${u.q}</div><span class="pts">(${u.d.reduce((a, d) => a + MAX[d.id], 0)} p)</span></div>
     <div class="innehall">${u.fig ? `<figure>${u.fig()}</figure>` : ''}${u.d.map(d => `<div class="del" data-d="${d.id}">${d.h()}<div class="fbplats"></div></div>`).join('')}
-    ${u.tecken ? tecken(u.tecken, u.tectxt) : ''}</div></section>`;
+    ${u.tectxt ? `<p class="liten">${u.tectxt}</p>` : ''}</div></section>`;
 }
 function rita() {
   app.innerHTML = `<div class="hero"><h1>Övningsprov kapitel 2 – del II</h1><p>Samband och förändring · Åk 9 · 10 uppgifter · 25 poäng</p><p>Du får använda miniräknare. Räkna på papper och skriv svaret här.</p></div>

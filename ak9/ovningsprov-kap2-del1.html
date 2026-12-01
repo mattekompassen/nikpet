@@ -349,7 +349,7 @@ const U = [
       r: s => (+s[0] === 1 && +s[1] === 1) ? 1 : 0, f: 'B: y = 3x − 2', w: 'x = 1 ger 3 · 1 − 2 = 1, x = 2 ger 3 · 2 − 2 = 4 osv. y ökar med 3 när x ökar med 1.' }] },
   { nr: 12, q: 'Priset på en jacka sänktes först med 50 % och efter några veckor med ytterligare 50 %. ”Då får man jackan gratis”, tänker Ella. Tänker hon rätt?', d: [
     { id: '12', h: () => `${val('12', 0, JANEJ)}<p class="liten">Vilken motivering stämmer?</p>${val('12', 1, MOT12, true)}`, r: s => motiv('12', s, MOT12, 1, 1), f: 'Nej. Efter båda sänkningarna kostar jackan 25 % av ursprungspriset.', w: 'Den andra sänkningen är 50 % av det nya priset: 0,5 · 0,5 = 0,25.' }] },
-  { nr: 13, q: 'Amir tjänar 28 000 kr i månaden. Lönen höjs först med 3 % och sedan med 2 %. Teckna ett uttryck som visar Amirs lön efter de båda höjningarna. (Du behöver inte räkna ut lönen.)', tecken: ['·', '(', ')'], tectxt: 'Skriv gånger med · eller *', d: [
+  { nr: 13, q: 'Amir tjänar 28 000 kr i månaden. Lönen höjs först med 3 % och sedan med 2 %. Teckna ett uttryck som visar Amirs lön efter de båda höjningarna. (Du behöver inte räkna ut lönen.)', tecken: ['·', '(', ')'], tectxt: 'Skriv gånger med *', d: [
     { id: '13', h: () => `<div class="rad">${inp('13', 0, { c: 'bred', mode: 'text', ph: 'Skriv ditt uttryck', al: 'Uttryck' })} kr</div>`, r: s => uttryck13(s[0]) ? 1 : 0, f: '1,03 · 1,02 · 28 000 kr', w: 'Höjning 3 % ger faktorn 1,03 och höjning 2 % ger 1,02. Multiplicera lönen med båda.' }] },
   { nr: 14, q: 'Vilken förändringsfaktor motsvarar en ökning med 100 %?', d: [
     { id: '14', h: () => `<div class="rad">${inp('14', 0, { c: 'sm' })}</div>`, r: s => eq(s[0], 2) ? 1 : 0, f: '2', w: '100 % + 100 % = 200 % = 2.' }] },
@@ -376,7 +376,7 @@ const app = document.getElementById('app');
 function kortHtml(u) {
   return `<section class="kort" id="u${u.nr}" data-nr="${u.nr}"><div class="fh"><span class="nr">${u.nr}</span><div class="fq">${u.q}</div><span class="pts">(${u.d.reduce((a, d) => a + MAX[d.id], 0)} p)</span></div>
     <div class="innehall">${u.fig ? `<figure>${u.fig()}</figure>` : ''}${u.d.map(d => `<div class="del" data-d="${d.id}">${d.h()}<div class="fbplats"></div></div>`).join('')}
-    ${u.tecken ? tecken(u.tecken, u.tectxt) : ''}</div></section>`;
+    ${u.tectxt ? `<p class="liten">${u.tectxt}</p>` : ''}</div></section>`;
 }
 function rita() {
   app.innerHTML = `<div class="hero"><h1>Övningsprov kapitel 2 – del I</h1><p>Samband och förändring · Åk 9 · 15 uppgifter · 29 poäng</p><p>Skriv bara svaret. Där det står motivera väljer du den förklaring som stämmer.</p></div>
