@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Läs av resultatkoder – Mattekompassen</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="bilder/kompass-liten.png">
+<style>
+:root{--ink:#38524C;--l:#8FA9B5;--vl:#CBDCED;--txt:#1E2B3A;--mut:#5B6472;--bg:#F4F3EF;--ok:#256B4C;--okbg:#DDF1E5;--nej:#A3241C;--nejbg:#F9E1DE;--halvbg:#FFF0C7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid #DDE3E1}
+header .wrap{display:flex;align-items:center;gap:9px;min-height:56px;font-weight:800}
+header img{width:28px;height:28px}
+h1{font-family:Fraunces,Georgia,serif;font-size:28px;margin:22px 0 4px;color:var(--ink)}
+.sub{color:var(--mut);margin:0 0 14px;max-width:760px}
+.kort{background:#fff;border:1px solid #DDE3E1;border-radius:16px;padding:16px 18px;margin:14px 0}
+textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;border:2px solid var(--vl);border-radius:12px;padding:10px 12px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--l)}
+.knapp{font:inherit;font-weight:700;border:0;border-radius:11px;padding:10px 18px;background:var(--ink);color:#fff;cursor:pointer;min-height:44px}
+.knapp.sek{background:#fff;color:var(--ink);border:2px solid var(--vl)}
+.knappar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tips{font-size:14px;color:var(--mut);margin:8px 0 0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+th,td{border:1px solid #E1E5E3;padding:5px 7px;text-align:center;white-space:nowrap}
+thead th{background:#EEF3F1;position:sticky;top:0}
+th.namn,td.namn{text-align:left;position:sticky;left:0;background:#fff;z-index:1;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+thead th.namn{background:#EEF3F1;z-index:2}
+td.ok{background:var(--okbg);color:var(--ok);font-weight:700}
+td.nej{background:var(--nejbg);color:var(--nej);font-weight:700}
+td.halv{background:var(--halvbg);font-weight:700}
+td.sum{font-weight:800}
+tr.klass td{background:#F6F8F7;font-weight:700;border-top:2px solid #C9D3CF}
+tr.klass td.namn{background:#F6F8F7}
+.avs th{font-size:12px;color:var(--mut);font-weight:600}
+.fel{color:var(--nej);font-size:14px}
+.sammanf{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:6px}
+.ruta{background:#F6F8F7;border-radius:12px;padding:12px 14px}
+.ruta b{display:block;font-size:15px}
+.bar{height:9px;background:#E3EAE7;border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.svag li{margin:4px 0}
+h2{font-size:19px;margin:4px 0 8px}
+.liten{font-size:13.5px;color:var(--mut)}
+</style></head><body>
+<header><div class="wrap"><img src="bilder/kompass-liten.png" alt="" onerror="this.remove()">Mattekompassen · Läs av resultatkoder</div></header>
+<main class="wrap">
+<h1>Läs av resultatkoder</h1>
+<p class="sub">Klistra in elevernas koder från Google Classroom, en per rad. Du kan låta namnet stå kvar på raden, till exempel <i>Ali Hassan 4K7Q-…</i>. Allt räknas ut här i webbläsaren och ingenting sparas eller skickas.</p>
+<div class="kort">
+  <textarea id="in" placeholder="Klistra in koder här, en per rad"></textarea>
+  <div class="knappar"><button class="knapp" id="las">Läs av</button><button class="knapp sek" id="rensa">Rensa</button><button class="knapp sek" id="kopiera" hidden>Kopiera tabellen (till kalkylark)</button></div>
+  <p class="tips">Tips: Ställ uppgiften i Classroom som en <b>fråga med kort svar</b>. Då kan du se alla elevers svar i en lista och kopiera dem hit.</p>
+</div>
+<div id="ut"></div>
+</main>
+<script>// Gemensamt för elevsidor och lärarens kodläsare (las-kod.html).
+// Resultatkoden: poäng per deluppgift (som bitar) + dag + antal försök + prov-id + kontrollsumma,
+// skrivet med Crockford-base32 (inga I, L, O, U). Ingenting skickas någonstans.
+const MK = (() => {
+  const ALF = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const START = Date.UTC(2026, 0, 1);
+  // Mask så att koden ser slumpmässig ut (annars börjar alla fullpoängskoder med ZZZZ).
+  const MASK = 0x9E3779B97F4A7C15D1B54A32n;
+  const mask = n => MASK & ((1n << BigInt(n + 15)) - 1n);
+  // delar: [id, maxpoäng, avsnitt, kort beskrivning för läraren]
+  const TESTER = {
+    1: {
+      namn: 'Åk 9 · Kapitel 2 · Övningsprov del I', kort: 'Åk 9 kap 2, del I',
+      avs: { '2.1': 'Procent', '2.2': 'Förändringsfaktor', '2.3': 'Funktioner', '2.4': 'Linjära funktioner' },
+      delar: [
+        ['1a', 1, '2.1', '4 % av 6 000 kr'], ['1b', 1, '2.1', 'Hur många % (10 000 av 40 000)'],
+        ['2a', 1, '2.2', 'Förändringsfaktor, minskning 8 %'], ['2b', 1, '2.2', 'Förändringsfaktor, ökning 2,5 %'],
+        ['3', 3, '2.3', 'Koordinater A–F'],
+        ['4a', 2, '2.3', 'Proportionell? (graf)'], ['4b', 2, '2.3', 'Medelhastighet ur graf'],
+        ['5', 1, '2.4', 'Går linjen genom punkten?'],
+        ['6a', 1, '2.1', 'Ökning i procentenheter'], ['6b', 1, '2.1', 'Ökning i procent'],
+        ['7', 1, '2.1', 'Andel i procent (60 av 250)'],
+        ['8', 1, '2.2', 'Uttryck för sänkt pris'],
+        ['9', 2, '2.3', 'Proportionellt pris? (färg)'],
+        ['10a', 1, '2.4', 'k-värde ur graf'], ['10b', 1, '2.4', 'm-värde ur graf'], ['10c', 1, '2.4', 'Funktionen ur graf'],
+        ['11a', 2, '2.3', 'Fyll i tabellen'], ['11b', 1, '2.4', 'Välj samband till tabellen'],
+        ['12', 2, '2.2', 'Två sänkningar med 50 %'],
+        ['13', 1, '2.2', 'Teckna lön efter två höjningar'],
+        ['14', 1, '2.2', 'Förändringsfaktor, ökning 100 %'],
+        ['15', 1, '2.2', '400 kr höjt med 10 %']
+      ]
+    },
+    2: {
+      namn: 'Åk 9 · Kapitel 2 · Övningsprov del II', kort: 'Åk 9 kap 2, del II',
+      avs: { '2.1': 'Procent', '2.2': 'Förändringsfaktor', '2.4': 'Linjära funktioner', '2.5': 'Tillämpning av linjära funktioner' },
+      delar: [
+        ['16a', 1, '2.5', 'Teckna funktion (klätterhall)'], ['16b', 2, '2.5', 'Kostnad för 25 gånger'],
+        ['17', 2, '2.1', 'Prissänkning i procent'],
+        ['18', 3, '2.2', 'Värdeminskning 12 % i 4 år'],
+        ['19', 2, '2.4', 'Skärning med x-axeln'],
+        ['20a', 2, '2.2', 'Areaökning (20 % och 30 %)'], ['20b', 1, '2.2', 'Visa att ordningen inte spelar roll'],
+        ['21', 2, '2.1', 'Flaggans area i m²'],
+        ['22', 2, '2.1', 'Andelens ökning i procent'],
+        ['23', 2, '2.1', 'Dricks i procent av matens pris'],
+        ['24a', 1, '2.5', 'Teckna funktion (moms)'], ['24b', 2, '2.5', 'Pris inkl. moms ur momsen'],
+        ['25', 3, '2.4', 'k, m och y ur två punkter']
+      ]
+    }
+  };
+  function chk(n) {
+    let h = 2166136261;
+    for (const c of n.toString(36) + '|mk') { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+    return BigInt(h & 1023);
+  }
+  const dagNu = () => Math.max(0, Math.floor((Date.now() - START) / 864e5));
+  function koda(id, poang, dag, forsok) {
+    const t = TESTER[id]; let bits = 0n, n = 0;
+    t.delar.forEach((d, i) => {
+      const k = Math.min(poang[i] || 0, d[1]);
+      for (let j = 0; j < d[1]; j++) { if (j < k) bits |= 1n << BigInt(n); n++; }
+    });
+    const hog = ((bits << 15n) | (BigInt(Math.min(forsok, 7)) << 12n) | BigInt(dag & 4095)) ^ mask(n);
+    const payload = (hog << 6n) | BigInt(id);
+    let tot = (payload << 10n) | chk(payload), s = '';
+    const len = Math.ceil((n + 31) / 5);
+    for (let i = 0; i < len; i++) { s = ALF[Number(tot & 31n)] + s; tot >>= 5n; }
+    return s.match(/.{1,4}/g).join('-');
+  }
+  function avkoda(str) {
+    const s = String(str).toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
+    if (s.length < 8) return { fel: 'För kort kod' };
+    let tot = 0n;
+    for (const c of s) { const v = ALF.indexOf(c); if (v < 0) return { fel: 'Ogiltigt tecken i koden' }; tot = tot * 32n + BigInt(v); }
+    const payload = tot >> 10n;
+    if (chk(payload) !== (tot & 1023n)) return { fel: 'Koden stämmer inte (felskriven?)' };
+    const id = Number(payload & 63n), t = TESTER[id];
+    if (!t) return { fel: 'Okänt prov' };
+    const n = t.delar.reduce((a, d) => a + d[1], 0), hog = (payload >> 6n) ^ mask(n);
+    const dag = Number(hog & 4095n), forsok = Number((hog >> 12n) & 7n);
+    let bits = hog >> 15n; const poang = [];
+    t.delar.forEach(d => { let k = 0; for (let j = 0; j < d[1]; j++) { if (bits & 1n) k++; bits >>= 1n; } poang.push(k); });
+    if (bits) return { fel: 'Koden stämmer inte' };
+    return { id, t, dag, datum: new Date(START + dag * 864e5), forsok, poang,
+      summa: poang.reduce((a, b) => a + b, 0), max: t.delar.reduce((a, d) => a + d[1], 0) };
+  }
+  return { TESTER, koda, avkoda, dagNu };
+})();
+</script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const KODRE = /[0-9A-Za-z]{4}(?:-[0-9A-Za-z]{1,4}){1,5}/g;
+const fmtDag = d => d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+let tsv = '';
+function las() {
+  const rader = $('in').value.split(/\n/).map(r => r.trim()).filter(Boolean);
+  const elever = [], fel = [];
+  let nr = 0;
+  for (const r of rader) {
+    const koder = r.match(KODRE); if (!koder) continue;
+    for (const k of koder) {
+      nr++;
+      const res = MK.avkoda(k);
+      const namn = r.replace(KODRE, '').replace(/[:;,\t]+/g, ' ').trim() || 'Elev ' + nr;
+      if (res.fel) fel.push(`${namn}: ${k} – ${res.fel}`); else elever.push(Object.assign(res, { namn, kod: k.toUpperCase() }));
+    }
+  }
+  const ut = $('ut');
+  if (!elever.length) { ut.innerHTML = `<div class="kort">${fel.length ? `<p class="fel">${fel.join('<br>')}</p>` : '<p>Hittade inga koder. Klistra in koder i rutan ovanför.</p>'}</div>`; $('kopiera').hidden = true; return; }
+  // gruppera per prov
+  const grupper = {};
+  for (const e of elever) (grupper[e.id] = grupper[e.id] || []).push(e);
+  let html = fel.length ? `<div class="kort"><p class="fel"><b>Kunde inte läsas:</b><br>${fel.join('<br>')}</p></div>` : '';
+  tsv = '';
+  for (const id in grupper) {
+    const lista = grupper[id], t = MK.TESTER[id], D = t.delar, max = lista[0].max;
+    const dubbl = new Set(lista.map(e => e.kod).filter((k, i, a) => a.indexOf(k) !== i));
+    html += `<div class="kort"><h2>${t.namn} · ${lista.length} ${lista.length === 1 ? 'elev' : 'elever'}</h2>`;
+    // sammanfattning per avsnitt
+    const avs = Object.keys(t.avs).map(a => {
+      let f = 0, m = 0; lista.forEach(e => D.forEach((d, i) => { if (d[2] === a) { f += e.poang[i]; m += d[1]; } }));
+      return { a, p: f / m };
+    });
+    const andel = D.map((d, i) => lista.reduce((s, e) => s + e.poang[i], 0) / (d[1] * lista.length));
+    const svagast = D.map((d, i) => [d, andel[i]]).filter(x => x[1] < .6).sort((a, b) => a[1] - b[1]).slice(0, 6);
+    const medel = lista.reduce((s, e) => s + e.summa, 0) / lista.length;
+    html += `<div class="sammanf"><div class="ruta"><b>Medel ${medel.toFixed(1).replace('.', ',')} av ${max} poäng</b><span class="liten">${lista.filter(e => e.summa >= max * .8).length} elever har minst 80 %</span></div>
+      ${avs.map(x => `<div class="ruta"><b>${x.a} ${t.avs[x.a]}</b><div class="bar"><i style="width:${x.p * 100}%"></i></div><span class="liten">${Math.round(x.p * 100)} % av poängen</span></div>`).join('')}</div>
+      ${svagast.length ? `<p style="margin:12px 0 4px"><b>Svårast för gruppen</b> (under 60 % rätt):</p><ul class="svag">${svagast.map(([d, p]) => `<li>Uppgift ${d[0]}: ${d[3]} (${d[2]}) – ${Math.round(p * 100)} %</li>`).join('')}</ul>` : ''}`;
+    // tabell
+    const kol = D.map(d => `<th title="${d[3]} (${d[2]})">${d[0]}</th>`).join('');
+    html += `<div class="scroll" style="margin-top:12px"><table><thead><tr class="avs"><th class="namn"></th><th></th><th></th><th></th>${D.map(d => `<th>${d[2]}</th>`).join('')}</tr>
+      <tr><th class="namn">Elev</th><th>Poäng</th><th>Datum</th><th>Försök</th>${kol}</tr></thead><tbody>`;
+    tsv += [t.namn].join('\t') + '\n' + ['Elev', 'Poäng', 'Max', 'Datum', 'Försök', ...D.map(d => d[0])].join('\t') + '\n';
+    for (const e of lista.slice().sort((a, b) => a.namn.localeCompare(b.namn, 'sv'))) {
+      html += `<tr><td class="namn" title="${e.kod}">${esc(e.namn)}${dubbl.has(e.kod) ? ' <span class="fel" title="Samma kod finns flera gånger">⚠</span>' : ''}</td><td class="sum">${e.summa}/${max}</td><td>${fmtDag(e.datum)}</td><td>${e.forsok}</td>
+        ${D.map((d, i) => { const p = e.poang[i]; return `<td class="${p === d[1] ? 'ok' : p ? 'halv' : 'nej'}">${d[1] > 1 ? p : p ? '✓' : '✗'}</td>`; }).join('')}</tr>`;
+      tsv += [e.namn, e.summa, max, e.datum.toISOString().slice(0, 10), e.forsok, ...e.poang].join('\t') + '\n';
+    }
+    html += `<tr class="klass"><td class="namn">Andel rätt</td><td>${Math.round(medel / max * 100)} %</td><td></td><td></td>${andel.map(a => `<td>${Math.round(a * 100)}</td>`).join('')}</tr></tbody></table></div>
+      <p class="liten">✓ = rätt, ✗ = fel. Uppgifter värda 2–3 poäng visar elevens poäng. Håll musen över en kolumn för att se vad uppgiften handlar om. Försök = hur många gånger eleven rättat provet; poängen gäller alltid första försöket.</p></div>`;
+    tsv += '\n';
+  }
+  ut.innerHTML = html;
+  $('kopiera').hidden = false;
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+$('las').onclick = las;
+$('rensa').onclick = () => { $('in').value = ''; $('ut').innerHTML = ''; $('kopiera').hidden = true; };
+$('kopiera').onclick = async function () { try { await navigator.clipboard.writeText(tsv); this.textContent = 'Kopierad ✓ – klistra in i Google Kalkylark'; } catch (e) { this.textContent = 'Kunde inte kopiera'; } };
+})();
+</script>
+</body></html>
