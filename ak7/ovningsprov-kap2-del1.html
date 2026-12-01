@@ -121,7 +121,7 @@ footer{color:var(--mut);font-size:13.5px;text-align:center;padding:26px 16px 40p
   .tag{display:none}
 }
 </style></head><body>
-<header class="topp"><div class="wrap"><a class="logo" href="../index.html"><img src="../bilder/kompass-liten.png" alt="" onerror="this.remove()"><span>Mattekompassen<small>Örtagårdsskolan 7–9</small></span></a><span class="tag">Åk 7 · Kapitel 2</span></div></header>
+<header class="topp"><div class="wrap"><span class="logo"><img src="../bilder/kompass-liten.png" alt="" onerror="this.remove()"><span>Mattekompassen<small>Örtagårdsskolan 7–9</small></span></span><span class="tag">Åk 7 · Kapitel 2</span></div></header>
 <main class="wrap" id="app"></main>
 <footer>Mattekompassen · Örtagårdsskolan 7–9</footer>
 <script>// Gemensamt för elevsidor och lärarens kodläsare (las-kod.html).
@@ -530,8 +530,8 @@ function visaRattning() {
   const svaga = Object.keys(T.avs).filter(a => per[a][0] < per[a][1]).sort((a, b) => per[a][0] / per[a][1] - per[b][0] / per[b][1]);
   const felUppg = a => U.filter(u => u.d.some(d => AVS[d.id] === a && p[T.delar.findIndex(x => x[0] === d.id)] < MAX[d.id])).map(u => `<a href="#u${u.nr}">${u.nr}</a>`).join(', ');
   const tips = svaga.length ? `<div class="trana"><h3>Det här kan du träna på</h3><ul>${svaga.map(a => `<li><b>${a} ${T.avs[a]}</b> (uppgift ${felUppg(a)}). ${TIPS[a]}</li>`).join('')}</ul>
-      <p class="liten" style="margin-top:8px">Titta på <a href="lektioner.html">Lektioner</a> för avsnitten och träna mer i <a href="trana.html">Interaktiva övningar</a>.</p></div>`
-    : `<div class="trana"><h3>Starkt jobbat! 🎉</h3><p style="margin:0">Du klarade allt. Vill du ha mer utmaning? Prova <a href="utmana-dig.html">Utmana dig</a> och <a href="na-toppen.html">Nå toppen</a>.</p></div>`;
+      <p class="liten" style="margin-top:8px">Titta på <b>Lektioner</b> för avsnitten och träna mer i <b>Interaktiva övningar</b>.</p></div>`
+    : `<div class="trana"><h3>Starkt jobbat! 🎉</h3><p style="margin:0">Du klarade allt. Vill du ha mer utmaning? Prova <b>Utmana dig</b> och <b>Nå toppen</b>.</p></div>`;
   const f = S.forsta, fs = f.p.reduce((a, b) => a + b, 0);
   const kod = MK.koda(PROV, f.p, f.dag, S.forsok);
   const omText = S.forsok > 1 ? `<p class="liten">Det här är ditt försök ${S.forsok}. Koden till läraren visar ditt <b>första</b> försök (${fs} av ${max} poäng).</p>` : '';
