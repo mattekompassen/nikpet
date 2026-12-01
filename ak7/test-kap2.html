@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Övningsprov kapitel 2, del I – åk 7 – Mattekompassen</title>
+<title>Test kapitel 2 – åk 7 – Mattekompassen</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -192,6 +192,21 @@ const MK = (() => {
         ['14', 1, '2.1', 'Det andra talet (summa 35)'],
         ['15', 1, '2.3', 'Rektangelns omkrets']
       ]
+    },
+    4: {
+      namn: 'Åk 7 · Kapitel 2 · Test (algebra)', kort: 'Åk 7 kap 2, test',
+      avs: { '2.1': 'Algebraiska uttryck', '2.2': 'Mönster', '2.3': 'Förenkling av uttryck', '2.4': 'Ekvationer', '2.5': 'Problemlösning med ekvation', '2.6': 'Obekanta i båda leden' },
+      delar: [
+        ['1', 1, '2.1', 'Omkrets med 2b + 2h'],
+        ['2a', 1, '2.2', 'Tändstickor, figur 4'], ['2b', 1, '2.2', 'Tändstickor, figur 6'], ['2c', 1, '2.2', 'Tändstickor, figur 8'],
+        ['3a', 1, '2.2', 'Talföljd (dubbling)'], ['3b', 1, '2.2', 'Talföljd (−1, −2, −3 …)'],
+        ['4a', 1, '2.2', 'Tre första talen i 5n − 2'], ['4b', 1, '2.2', 'Differensen i 5n − 2'],
+        ['5a', 1, '2.3', 'Förenkla 4y + 3y'], ['5b', 1, '2.3', 'Förenkla 9x − 12x'], ['5c', 1, '2.3', 'Förenkla 6x + 4 + 3x − 7'], ['5d', 1, '2.3', 'Förenkla a + b − 3a − 2b + 4b'],
+        ['6', 1, '2.4', 'Lös 3x − 12 = 48'], ['7', 1, '2.4', 'Lös 14 = y/4 − 6'],
+        ['8', 1, '2.5', 'Tänkt tal (÷3, +8)'], ['9', 2, '2.5', 'Systrarnas åldrar'],
+        ['10', 1, '2.6', 'Lös 20 − 5y = 3y − 4'],
+        ['11a', 1, '2.6', 'Teckna ekvation (påsar)'], ['11b', 1, '2.6', 'Kulor i påsarna']
+      ]
     }
   };
   function chk(n) {
@@ -233,9 +248,60 @@ const MK = (() => {
   return { TESTER, koda, avkoda, dagNu };
 })();
 </script>
+<script>// Figurer till Test åk 7 kap 2. Används både av webbsidan (inlagd av bygg.py) och av PDF:en (pdf-ak7-test.js).
+const FIG = (() => {
+  const GRON = '#5A8D7A', MORK = '#3A6D5A';
+  function kort() {
+    const W = 330, H = 210, x0 = 20, y0 = 14, w = 240, h = 160;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Vykort som är 15 cm brett och 10 cm högt">
+      <rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="6" fill="#F4F9F6" stroke="${MORK}" stroke-width="2.5"/>
+      <rect x="${x0 + w - 52}" y="${y0 + 14}" width="38" height="44" fill="none" stroke="${GRON}" stroke-width="2" stroke-dasharray="4 3"/>
+      <line x1="${x0 + w / 2 + 10}" y1="${y0 + 20}" x2="${x0 + w / 2 + 10}" y2="${y0 + h - 20}" stroke="#BFE6D2" stroke-width="2"/>
+      ${[0, 1, 2].map(i => `<line x1="${x0 + w / 2 + 26}" y1="${y0 + 82 + i * 22}" x2="${x0 + w - 16}" y2="${y0 + 82 + i * 22}" stroke="#BFE6D2" stroke-width="2"/>`).join('')}
+      <circle cx="${x0 + 52}" cy="${y0 + 52}" r="20" fill="#F2C94C"/>
+      <path d="M${x0 + 14} ${y0 + 130} q25 -22 50 0 t50 0" fill="none" stroke="#86C7AA" stroke-width="4"/>
+      <text x="${x0 + w / 2}" y="${y0 + h + 22}" text-anchor="middle" style="font:700 15px Inter,Arial,sans-serif;fill:#1E2B3A">15 cm</text>
+      <text x="${x0 + w + 10}" y="${y0 + h / 2 + 5}" style="font:700 15px Inter,Arial,sans-serif;fill:#1E2B3A">10 cm</text></svg>`;
+  }
+  function sexhorningar(n, ox, oy, r) {
+    const dx = Math.sqrt(3) * r, kanter = new Map();
+    for (let i = 0; i < n; i++) {
+      const cx = ox + i * dx, cy = oy, p = [];
+      for (let k = 0; k < 6; k++) { const a = (-90 + 60 * k) * Math.PI / 180; p.push([+(cx + r * Math.cos(a)).toFixed(1), +(cy + r * Math.sin(a)).toFixed(1)]); }
+      for (let k = 0; k < 6; k++) { const a = p[k], b = p[(k + 1) % 6], key = [a, b].map(q => q.join(',')).sort().join('|'); kanter.set(key, [a, b]); }
+    }
+    let s = '';
+    for (const [a, b] of kanter.values()) {
+      const t = .12, ax = a[0] + (b[0] - a[0]) * t, ay = a[1] + (b[1] - a[1]) * t, bx = b[0] - (b[0] - a[0]) * t, by = b[1] - (b[1] - a[1]) * t;
+      s += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#D9B47A" stroke-width="5" stroke-linecap="round"/><circle cx="${bx}" cy="${by}" r="3.6" fill="#C0392B"/>`;
+    }
+    return { s, w: (n - 1) * dx + dx };
+  }
+  function stickor() {
+    const r = 34, y = 52; let s = '', x = 30;
+    [1, 2, 3].forEach(n => { const f = sexhorningar(n, x, y, r); s += f.s + `<text x="${x + f.w / 2 - Math.sqrt(3) * r / 2}" y="${y + r + 30}" text-anchor="middle" style="font:700 14px Inter,Arial,sans-serif;fill:#1E2B3A">Figur ${n}</text>`; x += f.w + 40; });
+    return `<svg viewBox="0 0 ${x} ${y + r + 40}" width="${x}" role="img" aria-label="Sexhörningar av tändstickor: figur 1, 2 och 3">${s}</svg>`;
+  }
+  function pase(x, y, namn) {
+    return `<path d="M${x + 14} ${y + 26} q-14 30 -6 66 q4 14 22 14 h44 q18 0 22 -14 q8 -36 -6 -66 z" fill="#E9DCC2" stroke="#A8916A" stroke-width="2"/>
+      <path d="M${x + 14} ${y + 26} q32 -14 62 0" fill="none" stroke="#A8916A" stroke-width="2"/><path d="M${x + 22} ${y + 22} q22 -12 46 0" fill="none" stroke="#5B4A33" stroke-width="2.5"/>
+      <text x="${x + 45}" y="${y + 128}" text-anchor="middle" style="font:800 16px Inter,Arial,sans-serif;fill:#1E2B3A">${namn}</text>`;
+  }
+  const FARG = ['#E74C3C', '#3498DB', '#2ECC71', '#F1C40F', '#9B59B6', '#E67E22'];
+  const kulor = (x, y, n, per) => Array.from({ length: n }, (_, i) => `<circle cx="${x + (i % per) * 19}" cy="${y + Math.floor(i / per) * 19}" r="7.5" fill="${FARG[i % 6]}" stroke="rgba(0,0,0,.25)"/>`).join('');
+  function pasar() {
+    let s = pase(10, 6, 'A') + `<text x="112" y="72" style="font:700 24px Inter,Arial,sans-serif;fill:#1E2B3A">+</text>` + kulor(140, 58, 4, 2);
+    s += `<text x="190" y="74" style="font:700 26px Inter,Arial,sans-serif;fill:#1E2B3A">=</text>`;
+    s += pase(240, 6, 'B') + `<text x="342" y="72" style="font:700 24px Inter,Arial,sans-serif;fill:#1E2B3A">+</text>` + kulor(372, 30, 13, 5);
+    return `<svg viewBox="0 0 470 140" width="470" role="img" aria-label="Påse A och 4 kulor väger lika mycket som påse B och 13 kulor">${s}</svg>`;
+  }
+  return { kort, stickor, pasar };
+})();
+if (typeof module !== 'undefined') module.exports = FIG;
+</script>
 <script>
 (() => {
-const PROV = 3, NYCKEL = 'mk-ovningsprov-ak7-kap2-del1';
+const PROV = 4, NYCKEL = 'mk-test-ak7-kap2';
 const T = MK.TESTER[PROV];
 
 // ---------- hjälpare ----------
@@ -321,7 +387,6 @@ function fig4() {
 }
 
 // ---------- uppgifterna ----------
-// Uttryck med flera variabler: "5x + 2y", "2y+5x", "(5x + 2y) kr" -> {x:5, y:2, '':0}
 function uttr(v) {
   let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/(kr|cm|st)$/, '').replace(/[·*×⋅]/g, '');
   if (/^\(.*\)$/.test(s) && !/\).*\(/.test(s)) s = s.slice(1, -1);
@@ -335,83 +400,53 @@ function uttr(v) {
   return ut;
 }
 const lika = (v, mal) => { const u = uttr(v); if (!u) return false; const k = new Set([...Object.keys(u), ...Object.keys(mal)]); for (const n of k) if (Math.abs((u[n] || 0) - (mal[n] || 0)) > 1e-9) return false; return true; };
-function figT() {
-  const r = 9, g = 26, W = 620, H = 130, y0 = 80; let s = '';
-  const dot = (x, y) => s += `<circle cx="${x}" cy="${y}" r="${r * .55}" fill="#5A8D7A"/>`;
-  const cx = [70, 215, 395];
-  [1, 2, 3].forEach((n, i) => {
-    for (let j = -n; j <= n; j++) dot(cx[i] + j * g * .75, y0);
-    for (let j = 1; j <= n; j++) dot(cx[i], y0 - j * g * .75);
-    s += `<text x="${cx[i]}" y="${H - 8}" text-anchor="middle" style="font-weight:700;font-size:14px">Figur ${n}</text>`;
-  });
-  s += `<text x="545" y="${y0 + 10}" text-anchor="middle" style="font-weight:800;font-size:34px;fill:#3A4350">?</text><text x="545" y="${H - 8}" text-anchor="middle" style="font-weight:700;font-size:14px">Figur 4</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Prickfigurer formade som ett upp och nedvänt T">${s}</svg>`;
-}
+const tal1 = v => tal(String(v ?? '').replace(/(år|st|cm)$/i, '').trim());
+const ekv = (id, txt, svar, w, e) => ({ id, h: () => `<div class="rad">${txt} &nbsp; ${inp(id, 0, { c: 'sm' })}</div>`, r: s => eq(s[0], svar) ? 1 : 0, f: String(svar).replace('.', ','), w, e });
 const U = [
-  { nr: 1, q: 'En glass kostar x kr och en läsk kostar y kr.', d: [
-    { id: '1a', h: () => `<div class="rad">a)&nbsp; Teckna ett uttryck för vad man får betala för fem glassar och två läsk.</div><div class="rad">${inp('1a', 0, { c: 'bred', mode: 'text', ph: 'Skriv ditt uttryck', al: 'Uttryck' })} kr</div>`,
-      r: s => lika(s[0], { x: 5, y: 2 }) ? 1 : 0, f: '(5x + 2y) kr', w: 'Fem glassar kostar 5x kr och två läsk 2y kr. Tillsammans 5x + 2y.',
-      e: s => lika(s[0], { x: 2, y: 5 }) ? 'Du har bytt plats: x är glassens pris och det är fem glassar.' : /^\s*\d+\s*$/.test(s[0] || '') ? 'Vi vet inte priserna, så svaret ska vara ett uttryck med x och y.' : '' },
-    { id: '1b', h: () => `<div class="del-d">b)&nbsp; Vad betyder uttrycket x − y i det här fallet?</div>${val('1b', 0, ['Vad en glass och en läsk kostar tillsammans.', 'Hur mycket mer en läsk kostar än en glass.', 'Hur mycket mer en glass kostar än en läsk.', 'Hur många glassar man får för en läsk.'], true)}`,
-      r: s => +s[0] === 2 ? 1 : 0, f: 'Hur mycket mer en glass kostar än en läsk.', w: 'x − y är skillnaden mellan glassens pris och läskens pris.' }] },
-  { nr: 2, q: 'Förenkla uttrycken.', d: [
-    { id: '2a', h: () => `<div class="rad">a)&nbsp; 9b − b = ${inp('2a', 0, { mode: 'text', al: 'Svar a' })}</div>`, r: s => lika(s[0], { b: 8 }) ? 1 : 0, f: '8b', w: '9b − 1b = 8b.', e: s => eq(s[0], 9) || lika(s[0], { b: 9 }) ? 'b betyder 1b. 9b − 1b = 8b.' : '' },
-    { id: '2b', h: () => `<div class="rad">b)&nbsp; −4x − 2x = ${inp('2b', 0, { mode: 'text', al: 'Svar b' })}</div>`, r: s => lika(s[0], { x: -6 }) ? 1 : 0, f: '−6x', w: 'Du är skyldig 4 och blir skyldig 2 till: −4 − 2 = −6.', e: s => lika(s[0], { x: -2 }) || lika(s[0], { x: 2 }) ? 'Båda termerna är negativa: −4 − 2 = −6.' : '' },
-    { id: '2c', h: () => `<div class="rad">c)&nbsp; 6z − 10z + 4z = ${inp('2c', 0, { mode: 'text', al: 'Svar c' })}</div>`, r: s => eq(s[0], 0) || lika(s[0], {}) ? 1 : 0, f: '0', w: '6 − 10 + 4 = 0, så det blir 0z = 0.' }] },
-  { nr: 3, q: 'Vilket tal saknas i talföljden?', d: [
-    { id: '3', h: () => `<table class="tab"><tr><td>5</td><td>13</td><td>21</td><td>${inp('3', 0, { c: 'sm', al: 'Talet som saknas' })}</td><td>37</td><td>45</td></tr></table>`, r: s => eq(s[0], 29) ? 1 : 0, f: '29', w: 'Talen ökar med 8 varje gång: 21 + 8 = 29.' }] },
-  { nr: 4, q: 'Lös ekvationerna.', d: [
-    { id: '4a', h: () => `<div class="rad">a)&nbsp; x + x = 34 &nbsp; x = ${inp('4a', 0, { c: 'sm' })}</div>`, r: s => eq(s[0], 17) ? 1 : 0, f: 'x = 17', w: 'x + x = 2x. 2x = 34 ger x = 17.', e: s => eq(s[0], 34) || eq(s[0], 68) ? 'x + x = 2x, så 2x = 34.' : '' },
-    { id: '4b', h: () => `<div class="rad">b)&nbsp; 8y − y = 56 &nbsp; y = ${inp('4b', 0, { c: 'sm' })}</div>`, r: s => eq(s[0], 8) ? 1 : 0, f: 'y = 8', w: '8y − y = 7y. 7y = 56 ger y = 8.', e: s => eq(s[0], 7) ? '8y − y = 7y (inte 8). 7y = 56.' : '' },
-    { id: '4c', h: () => `<div class="rad">c)&nbsp; 9z = 0 &nbsp; z = ${inp('4c', 0, { c: 'sm' })}</div>`, r: s => eq(s[0], 0) ? 1 : 0, f: 'z = 0', w: '9 · 0 = 0.', e: s => eq(s[0], 9) || eq(s[0], -9) ? 'Vad ska man multiplicera 9 med för att få 0?' : '' }] },
-  { nr: 5, q: 'Figurerna är byggda av prickar enligt ett mönster.', fig: figT, d: [
-    { id: '5a', h: () => `<div class="del-d">a)&nbsp; Vilket av uttrycken visar hur antalet prickar i figur n kan räknas ut?</div>${val('5a', 0, ['A: 4n + 1', 'B: 4n', 'C: 2n + 2', 'D: 3n + 1', 'E: n + 3'])}`,
-      r: s => +s[0] === 3 ? 1 : 0, f: 'D: 3n + 1', w: 'Figurerna har 4, 7 och 10 prickar. Det blir 3 fler varje gång och en prick i mitten.' },
-    { id: '5b', h: () => `<div class="del-d">b)&nbsp; Vilken motivering stämmer?</div>${val('5b', 0, ['Figur 1 har 4 prickar, så uttrycket ska börja med 4.', 'n = 1 ger 3 · 1 + 1 = 4 och n = 2 ger 3 · 2 + 1 = 7, som i figurerna.', 'Det är tre armar, så man räknar 3 + n.', 'Antalet prickar fördubblas varje gång.'], true)}`,
-      r: s => +s[0] === 1 ? 1 : 0, f: 'n = 1 ger 4, n = 2 ger 7 osv.', w: 'Sätt in figurens nummer i uttrycket och kontrollera att det stämmer med figurerna.' }] },
-  { nr: 6, q: 'Vilket av uttrycken visar ett tal som är', d: [
-    { id: '6a', h: () => `<div class="del-d">a)&nbsp; 7 större än x</div>${val('6a', 0, ['7x', 'x − 7', 'x + 7', br('x', '3'), '3x'])}`, r: s => +s[0] === 2 ? 1 : 0, f: 'x + 7', w: '7 större betyder att man lägger till 7.' },
-    { id: '6b', h: () => `<div class="del-d">b)&nbsp; en tredjedel så stort som x</div>${val('6b', 0, ['7x', 'x − 7', 'x + 7', br('x', '3'), '3x'])}`, r: s => +s[0] === 3 ? 1 : 0, f: 'x/3', w: 'En tredjedel så stort betyder att man delar med 3.' }] },
-  { nr: 7, q: 'Titta på talföljden.', d: [
-    { id: '7a', h: () => `<div class="del-d">a)&nbsp; Vilket är nästa tal i talföljden?</div><table class="tab"><tr><td>5</td><td>10</td><td>20</td><td>40</td><td>${inp('7a', 0, { c: 'sm', al: 'Nästa tal' })}</td></tr></table>`, r: s => eq(s[0], 80) ? 1 : 0, f: '80', w: 'Varje tal är dubbelt så stort som talet innan: 40 · 2 = 80.', e: s => eq(s[0], 60) ? 'Talen ökar inte med lika mycket varje gång. Jämför 10 med 5 och 20 med 10.' : '' },
-    { id: '7b', h: () => `<div class="del-d">b)&nbsp; Hur är talföljden uppbyggd?</div>${val('7b', 0, ['Man lägger till 5 varje gång.', 'Varje tal är dubbelt så stort som talet innan.', 'Man lägger till 10 varje gång.', 'Varje tal är 5 gånger så stort som talet innan.'], true)}`, r: s => +s[0] === 1 ? 1 : 0, f: 'Varje tal är dubbelt så stort som talet innan.', w: '5 · 2 = 10, 10 · 2 = 20, 20 · 2 = 40.' }] },
-  { nr: 8, q: 'Maja och Isak har sammanlagt t kort. Maja har b kort. Vad betyder uttrycket t − b?', d: [
-    { id: '8', h: () => val('8', 0, ['Hur många kort Maja har.', 'Hur många kort de har tillsammans.', 'Hur många kort Isak har.', 'Hur många fler kort Maja har än Isak.'], true), r: s => +s[0] === 2 ? 1 : 0, f: 'Hur många kort Isak har.', w: 'Alla kort minus Majas kort blir Isaks kort.' }] },
-  { nr: 9, q: 'Lös ekvationerna.', d: [
-    { id: '9a', h: () => `<div class="rad">a)&nbsp; ${br('y', '5')} = 6 &nbsp; y = ${inp('9a', 0, { c: 'sm' })}</div>`, r: s => eq(s[0], 30) ? 1 : 0, f: 'y = 30', w: 'Vilket tal delat med 5 blir 6? 6 · 5 = 30.', e: s => nara0(s[0], 1.2) ? 'Du har delat. Här ska du göra tvärtom: y = 6 · 5.' : '' },
-    { id: '9b', h: () => `<div class="rad">b)&nbsp; 70 − x = 52 &nbsp; x = ${inp('9b', 0, { c: 'sm' })}</div>`, r: s => eq(s[0], 18) ? 1 : 0, f: 'x = 18', w: '70 − 18 = 52.', e: s => eq(s[0], 122) ? 'Kontrollera: 70 − 122 blir inte 52. Vad ska man ta bort från 70 för att få 52?' : '' },
-    { id: '9c', h: () => `<div class="rad">c)&nbsp; 4z = z &nbsp; z = ${inp('9c', 0, { c: 'sm' })}</div>`, r: s => eq(s[0], 0) ? 1 : 0, f: 'z = 0', w: '4 · 0 = 0. Det är det enda tal som fungerar.', e: s => eq(s[0], 4) || eq(s[0], 1) ? 'Pröva: 4 · ' + (tal(s[0]) || '') + ' blir inte ' + (tal(s[0]) || '') + '. Vilket tal blir samma när man tar det 4 gånger?' : '' }] },
-  { nr: 10, q: 'Beräkna värdet av uttrycket 20 − 6x för', d: [
-    { id: '10a', h: () => `<div class="rad">a)&nbsp; x = 1 &nbsp; ${inp('10a', 0, { c: 'sm' })}</div>`, r: s => eq(s[0], 14) ? 1 : 0, f: '14', w: '20 − 6 · 1 = 14.' },
-    { id: '10b', h: () => `<div class="rad">b)&nbsp; x = 0 &nbsp; ${inp('10b', 0, { c: 'sm' })}</div>`, r: s => eq(s[0], 20) ? 1 : 0, f: '20', w: '20 − 6 · 0 = 20 − 0 = 20.', e: s => eq(s[0], 14) || eq(s[0], 0) ? '6x betyder 6 · x. 6 · 0 = 0.' : '' },
-    { id: '10c', h: () => `<div class="rad">c)&nbsp; x = 3 &nbsp; ${inp('10c', 0, { c: 'sm' })}</div>`, r: s => eq(s[0], 2) ? 1 : 0, f: '2', w: '20 − 6 · 3 = 20 − 18 = 2.', e: s => eq(s[0], 42) ? 'Multiplikation först: 6 · 3 = 18, sedan 20 − 18.' : eq(s[0], -43) || eq(s[0], 57) ? '6x med x = 3 betyder 6 · 3, inte 63.' : '' }] },
-  { nr: 11, q: 'Någon har förenklat ett uttryck, men det har blivit fel.', d: [
-    { id: '11a', h: () => `<div style="font-family:ui-monospace,Menlo,Consolas,monospace;background:#F6F8F7;border-radius:10px;padding:8px 14px;margin:6px 0;line-height:1.8">5x − 2y + 3y − 3x + 4y =<br>= 5x + 3x − 2y + 3y + 4y =<br>= 8x + 5y</div><div class="del-d">a)&nbsp; Vad är det för fel?</div>${val('11a', 0, ['På rad 2 står det +3y men det ska vara −3y.', 'På rad 2 står det +3x men det ska vara −3x.', 'På rad 3 ska det stå 8x − 5y.', 'Man får inte flytta om termerna.'], true)}`,
-      r: s => +s[0] === 1 ? 1 : 0, f: 'På rad 2 står det +3x men det ska vara −3x.', w: 'Tecknet framför en term följer med när man flyttar den: −3x är fortfarande −3x.' },
-    { id: '11b', h: () => `<div class="rad">b)&nbsp; Vilket är det rätta svaret? ${inp('11b', 0, { c: 'bred', mode: 'text', ph: 'Skriv ditt uttryck', al: 'Rätt svar' })}</div>`, r: s => lika(s[0], { x: 2, y: 5 }) ? 1 : 0, f: '2x + 5y', w: '5x − 3x = 2x och −2y + 3y + 4y = 5y.', e: s => lika(s[0], { x: 8, y: 5 }) ? 'Det är samma fel som i förenklingen: −3x ska dras bort.' : '' }] },
-  { nr: 12, q: 'I en fruktskål ligger x äpplen, y päron och z bananer. Antalet äpplen är tre gånger så stort som antalet päron och bananer tillsammans. Hur kan detta tecknas som en ekvation?', d: [
-    { id: '12', h: () => val('12', 0, ['x = 3y + z', 'x = 3(y + z)', '3x = y + z', 'x + 3 = y + z']), r: s => +s[0] === 1 ? 1 : 0, f: 'x = 3(y + z)', w: 'Päron och bananer tillsammans är y + z. Tre gånger så många: 3(y + z).',
-      e: s => +s[0] === 0 ? '3y + z är tre gånger päronen men bara en gång bananerna. Parentesen behövs.' : +s[0] === 2 ? 'Det betyder att päron och bananer är tre gånger så många som äpplena. Det är tvärtom.' : '' }] },
-  { nr: 13, q: 'Vilket tal saknas?', d: [
-    { id: '13a', h: () => `<div class="del-d">a)</div><table class="tab"><tr><td>−15</td><td>−10</td><td>${inp('13a', 0, { c: 'sm', al: 'Talet som saknas i a' })}</td><td>0</td><td>5</td><td>10</td></tr></table><p class="liten">Varför?</p>${val('13a', 1, ['Talen ökar med 5 varje gång.', 'Talen minskar med 5 varje gång.', 'Talen dubbleras varje gång.'])}`,
-      r: s => eq(s[0], -5) && +s[1] === 0 ? 1 : 0, f: '−5 (talen ökar med 5)', w: '−10 + 5 = −5 och −5 + 5 = 0.', e: s => eq(s[0], 5) ? 'Talet ligger mellan −10 och 0, så det är negativt.' : '' },
-    { id: '13b', h: () => `<div class="del-d">b)</div><table class="tab"><tr><td>2</td><td>3</td><td>5</td><td>9</td><td>${inp('13b', 0, { c: 'sm', al: 'Talet som saknas i b' })}</td><td>33</td></tr></table><p class="liten">Varför?</p>${val('13b', 1, ['Talen ökar med 4 varje gång.', 'Ökningen fördubblas: +1, +2, +4, +8, +16.', 'Varje tal är dubbelt så stort som talet innan.'], true)}`,
-      r: s => eq(s[0], 17) && +s[1] === 1 ? 1 : 0, f: '17 (ökningen fördubblas: 1, 2, 4, 8, 16)', w: '9 + 8 = 17 och 17 + 16 = 33.', e: s => eq(s[0], 13) ? 'Talen ökar inte med lika mycket varje gång. Titta på skillnaderna: 1, 2, 4 …' : eq(s[0], 18) ? 'Kontrollera mot sista talet: 18 · 2 = 36, inte 33. Titta på skillnaderna.' : '' }] },
-  { nr: 14, q: 'Summan av två tal är 35. Det ena talet är x. Teckna ett uttryck för det andra talet.', d: [
-    { id: '14', h: () => `<div class="rad">${inp('14', 0, { c: 'bred', mode: 'text', ph: 'Skriv ditt uttryck', al: 'Uttryck' })}</div>`, r: s => lika(s[0], { '': 35, x: -1 }) ? 1 : 0, f: '35 − x', w: 'Båda talen tillsammans är 35. Ta bort x så får du det andra talet.', e: s => lika(s[0], { '': -35, x: 1 }) ? 'Ordningen spelar roll vid subtraktion: 35 − x, inte x − 35.' : lika(s[0], { '': 35, x: 1 }) ? 'x + 35 är summan plus x. Det andra talet är det som blir kvar: 35 − x.' : '' }] },
-  { nr: 15, q: 'En rektangel har längden x cm och bredden 6 cm. Teckna ett förenklat uttryck för rektangelns omkrets.', d: [
-    { id: '15', h: () => `<div class="rad">${inp('15', 0, { c: 'bred', mode: 'text', ph: 'Skriv ditt uttryck', al: 'Uttryck' })} cm</div>`, r: s => lika(s[0], { x: 2, '': 12 }) ? 1 : 0, f: '(2x + 12) cm', w: 'Omkretsen är x + 6 + x + 6 = 2x + 12.', e: s => lika(s[0], { x: 1, '': 6 }) ? 'Det är bara två av sidorna. En rektangel har fyra sidor.' : lika(s[0], { x: 6 }) ? '6x är arean. Omkretsen är alla sidor tillsammans.' : /\(/.test(s[0] || '') ? 'Skriv uttrycket förenklat, utan parentes.' : '' }] }
+  { nr: 1, q: 'Omkretsen av en rektangel kan räknas ut med uttrycket 2b + 2h. Använd uttrycket och beräkna omkretsen av det här vykortet.', fig: FIG.kort, d: [
+    { id: '1', h: () => `<div class="rad">Omkretsen: ${inp('1', 0, { c: 'sm' })} cm</div>`, r: s => eq(tal1(s[0]), 50) ? 1 : 0, f: '50 cm', w: '2 · 15 + 2 · 10 = 30 + 20 = 50.',
+      e: s => eq(tal1(s[0]), 25) ? 'Du har bara räknat två sidor. Uttrycket säger 2b + 2h.' : eq(tal1(s[0]), 150) ? '150 är arean. Omkretsen är 2 · 15 + 2 · 10.' : '' }] },
+  { nr: 2, q: 'Hur många tändstickor är det i figur', fig: FIG.stickor, d: [
+    { id: '2a', h: () => `<div class="rad">a)&nbsp; 4? ${inp('2a', 0, { c: 'sm' })} st</div>`, r: s => eq(tal1(s[0]), 21) ? 1 : 0, f: '21 st', w: 'Figurerna har 6, 11 och 16 stickor. Det blir 5 fler för varje ny sexhörning: 16 + 5 = 21.', e: s => eq(tal1(s[0]), 24) ? 'Sexhörningarna delar en sticka. Varje ny sexhörning behöver bara 5 nya stickor.' : '' },
+    { id: '2b', h: () => `<div class="rad">b)&nbsp; 6? ${inp('2b', 0, { c: 'sm' })} st</div>`, r: s => eq(tal1(s[0]), 31) ? 1 : 0, f: '31 st', w: '21 + 5 + 5 = 31. Eller: 5 · 6 + 1 = 31.', e: s => eq(tal1(s[0]), 36) ? 'Sexhörningarna delar en sticka. Varje ny sexhörning behöver bara 5 nya stickor.' : '' },
+    { id: '2c', h: () => `<div class="rad">c)&nbsp; 8? ${inp('2c', 0, { c: 'sm' })} st</div>`, r: s => eq(tal1(s[0]), 41) ? 1 : 0, f: '41 st', w: '5 · 8 + 1 = 41.', e: s => eq(tal1(s[0]), 48) ? 'Sexhörningarna delar en sticka. Varje ny sexhörning behöver bara 5 nya stickor.' : '' }] },
+  { nr: 3, q: 'Vilket tal saknas?', d: [
+    { id: '3a', h: () => `<div class="rad">a)</div><table class="tab"><tr><td>3</td><td>6</td><td>12</td><td>24</td><td>${inp('3a', 0, { c: 'sm', al: 'Talet som saknas i a' })}</td></tr></table>`, r: s => eq(s[0], 48) ? 1 : 0, f: '48', w: 'Varje tal är dubbelt så stort som talet innan: 24 · 2 = 48.', e: s => eq(s[0], 36) || eq(s[0], 30) ? 'Talen ökar inte med lika mycket varje gång. Jämför 6 med 3 och 12 med 6.' : '' },
+    { id: '3b', h: () => `<div class="rad">b)</div><table class="tab"><tr><td>30</td><td>29</td><td>27</td><td>24</td><td>${inp('3b', 0, { c: 'sm', al: 'Talet som saknas i b' })}</td></tr></table>`, r: s => eq(s[0], 20) ? 1 : 0, f: '20', w: 'Talen minskar med 1, 2, 3 och sedan 4: 24 − 4 = 20.', e: s => eq(s[0], 21) ? 'Titta på hur mycket talen minskar: 1, 2, 3 … Nästa gång minskar de med 4.' : '' }] },
+  { nr: 4, q: 'I en talföljd kan talen räknas ut med uttrycket 5n − 2, där n = 1, n = 2 och så vidare.', d: [
+    { id: '4a', h: () => `<div class="rad">a)&nbsp; Vilka är de tre första talen? ${inp('4a', 0, { c: 'sm', al: 'Första talet' })} , ${inp('4a', 1, { c: 'sm', al: 'Andra talet' })} , ${inp('4a', 2, { c: 'sm', al: 'Tredje talet' })}</div>`,
+      r: s => eq(s[0], 3) && eq(s[1], 8) && eq(s[2], 13) ? 1 : 0, f: '3, 8 och 13', w: 'n = 1: 5 · 1 − 2 = 3. n = 2: 5 · 2 − 2 = 8. n = 3: 5 · 3 − 2 = 13.', e: s => eq(s[0], 5) || eq(s[0], 7) ? 'Sätt in n = 1 i uttrycket: 5 · 1 − 2.' : '' },
+    { id: '4b', h: () => `<div class="rad">b)&nbsp; Vilken är differensen i talföljden? ${inp('4b', 0, { c: 'sm' })}</div>`, r: s => eq(s[0], 5) ? 1 : 0, f: '5', w: 'Talen ökar med 5 varje gång: 8 − 3 = 5.', e: s => eq(s[0], 2) || eq(s[0], -2) ? 'Differensen är hur mycket talen ökar varje gång. Jämför 8 och 3.' : '' }] },
+  { nr: 5, q: 'Förenkla uttrycken.', d: [
+    { id: '5a', h: () => `<div class="rad">a)&nbsp; 4y + 3y = ${inp('5a', 0, { mode: 'text' })}</div>`, r: s => lika(s[0], { y: 7 }) ? 1 : 0, f: '7y', w: '4y + 3y = 7y.', e: s => eq(s[0], 7) ? 'Glöm inte variabeln: 7y.' : '' },
+    { id: '5b', h: () => `<div class="rad">b)&nbsp; 9x − 12x = ${inp('5b', 0, { mode: 'text' })}</div>`, r: s => lika(s[0], { x: -3 }) ? 1 : 0, f: '−3x', w: '9 − 12 = −3.', e: s => lika(s[0], { x: 3 }) ? 'Du drar bort mer än du har: 9 − 12 = −3.' : '' },
+    { id: '5c', h: () => `<div class="rad">c)&nbsp; 6x + 4 + 3x − 7 = ${inp('5c', 0, { c: 'bred', mode: 'text' })}</div>`, r: s => lika(s[0], { x: 9, '': -3 }) ? 1 : 0, f: '9x − 3', w: '6x + 3x = 9x och 4 − 7 = −3.', e: s => lika(s[0], { x: 9, '': 3 }) ? 'Kontrollera siffertermerna: 4 − 7 = −3.' : lika(s[0], { x: 6 }) ? 'x-termer och siffertermer kan inte slås ihop.' : '' },
+    { id: '5d', h: () => `<div class="rad">d)&nbsp; a + b − 3a − 2b + 4b = ${inp('5d', 0, { c: 'bred', mode: 'text' })}</div>`, r: s => lika(s[0], { a: -2, b: 3 }) ? 1 : 0, f: '3b − 2a', w: 'a − 3a = −2a och b − 2b + 4b = 3b.', e: s => lika(s[0], { a: 2, b: 3 }) || lika(s[0], { a: -3, b: 3 }) ? 'Kom ihåg att a betyder 1a: 1a − 3a = −2a.' : '' }] },
+  { nr: 6, q: 'Lös ekvationen.', d: [ekv('6', '3x − 12 = 48 &nbsp; x =', 20, '3x = 48 + 12 = 60, så x = 20.', s => eq(s[0], 12) ? 'Lägg till 12 i båda leden först: 3x = 60.' : '')] },
+  { nr: 7, q: 'Lös ekvationen.', d: [ekv('7', `14 = ${br('y', '4')} − 6 &nbsp; y =`, 80, 'Lägg till 6: 20 = y/4. Då är y = 4 · 20 = 80.', s => eq(s[0], 32) ? 'Lägg till 6 i båda leden först: 20 = y/4.' : eq(s[0], 5) ? 'y delat med 4 ska bli 20, så y = 20 · 4.' : '')] },
+  { nr: 8, q: 'Ett tal divideras med 3. Om du sedan adderar 8 får du 20. Vilket är talet?', d: [
+    { id: '8', h: () => `<div class="rad">Talet är ${inp('8', 0, { c: 'sm' })}</div>`, r: s => eq(s[0], 36) ? 1 : 0, f: '36', w: 'x/3 + 8 = 20 ger x/3 = 12, så x = 36.', e: s => eq(s[0], 12) ? '12 är talet delat med 3. Vilket tal delat med 3 blir 12?' : eq(s[0], 84) ? 'Ta bort 8 först (20 − 8 = 12), multiplicera sedan med 3.' : '' }] },
+  { nr: 9, q: 'Två systrar är tillsammans 64 år. Den äldre systern är 6 år äldre än den yngre. Hur gamla är de?', d: [
+    { id: '9', h: () => `<div class="rad">Den yngre är ${inp('9', 0, { c: 'sm', al: 'Den yngres ålder' })} år och den äldre är ${inp('9', 1, { c: 'sm', al: 'Den äldres ålder' })} år.</div>`,
+      r: s => (eq(tal1(s[0]), 29) ? 1 : 0) + (eq(tal1(s[1]), 35) ? 1 : 0), f: '29 år och 35 år', w: 'x + x + 6 = 64 ger 2x = 58, så x = 29. Den äldre är 29 + 6 = 35.',
+      e: s => eq(tal1(s[0]), 35) && eq(tal1(s[1]), 29) ? 'Du har bytt plats på systrarna.' : eq(tal1(s[0]), 32) || eq(tal1(s[1]), 32) ? 'Hälften av 64 är 32, men systrarna är inte lika gamla. Kontrollera att summan blir 64 och skillnaden 6.' : '' }] },
+  { nr: 10, q: 'Lös ekvationen.', d: [ekv('10', '20 − 5y = 3y − 4 &nbsp; y =', 3, 'Lägg till 5y och 4 i båda leden: 24 = 8y, så y = 3.', s => eq(s[0], 12) ? 'Kontrollera: 20 − 5 · 12 blir inte samma som 3 · 12 − 4.' : '')] },
+  { nr: 11, q: 'I påse A är det fyra gånger så många kulor som i påse B. Påse A och 4 kulor är lika många kulor som påse B och 13 kulor.', fig: FIG.pasar, d: [
+    { id: '11a', h: () => `<div class="del-d">a)&nbsp; Vilken ekvation stämmer? x är antalet kulor i påse B.</div>${val('11a', 0, ['x + 4 = 4x + 13', '4x + 4 = x + 13', '4x = x + 13', '4x + 4 + x = 13'])}`,
+      r: s => +s[0] === 1 ? 1 : 0, f: '4x + 4 = x + 13', w: 'Påse A har 4x kulor. 4x + 4 kulor är lika många som x + 13 kulor.', e: s => +s[0] === 0 ? 'Det är påse A som har fyra gånger så många, alltså 4x.' : '' },
+    { id: '11b', h: () => `<div class="rad">b)&nbsp; Påse A: ${inp('11b', 0, { c: 'sm', al: 'Kulor i påse A' })} st &nbsp; Påse B: ${inp('11b', 1, { c: 'sm', al: 'Kulor i påse B' })} st</div>`,
+      r: s => eq(tal1(s[0]), 12) && eq(tal1(s[1]), 3) ? 1 : 0, f: 'A: 12 st, B: 3 st', w: '4x + 4 = x + 13 ger 3x = 9, så x = 3. Påse A: 4 · 3 = 12.', e: s => eq(tal1(s[0]), 3) && eq(tal1(s[1]), 12) ? 'Du har bytt plats: påse A har flest kulor.' : eq(tal1(s[1]), 3) ? 'Påse B stämmer. Påse A har fyra gånger så många.' : '' }] }
 ];
-const nara0 = (v, x) => Math.abs(tal(v) - x) < 1e-9;
 const DELAR = U.flatMap(u => u.d.map(d => Object.assign(d, { u })));
 const MAX = Object.fromEntries(T.delar.map(d => [d[0], d[1]]));
 const AVS = Object.fromEntries(T.delar.map(d => [d[0], d[2]]));
 const TIPS = {
-  '2.1': 'Algebraiska uttryck: x och y står för tal. Teckna uttryck, förstå vad ett uttryck betyder och sätt in värden (multiplikation före subtraktion).',
-  '2.2': 'Mönster och talföljder: titta på skillnaden mellan talen eller hur många gånger större de blir. Kontrollera ditt uttryck genom att sätta in n = 1 och n = 2.',
-  '2.3': 'Förenkla uttryck: slå ihop termer med samma variabel. Tecknet framför en term följer med termen. Kom ihåg att b betyder 1b.',
-  '2.4': 'Ekvationer: tänk "vilket tal gör att det stämmer?" och kontrollera genom att sätta in ditt svar.',
-  '2.5': 'Teckna ekvationer från en text: skriv först vad som är lika, och använd parentes när något ska tas flera gånger.'
+  '2.1': 'Sätt in tal i ett uttryck: byt bokstaven mot talet och räkna multiplikation först.',
+  '2.2': 'Mönster och talföljder: titta på hur mycket talen ökar eller hur många gånger större de blir. Sätt in n = 1, 2, 3 i uttrycket för att få talen.',
+  '2.3': 'Förenkla uttryck: slå ihop termer med samma bokstav, och siffertermer för sig. a betyder 1a, och tecknet framför följer med termen.',
+  '2.4': 'Ekvationer: gör samma sak i båda leden tills x står ensamt. Kontrollera genom att sätta in ditt svar.',
+  '2.5': 'Problemlösning: kalla det du söker för x, skriv en ekvation och lös den. Kontrollera att svaret stämmer med texten.',
+  '2.6': 'Obekanta i båda leden: samla x-termerna i ett led och talen i det andra.'
 };
 
 // ---------- lagring ----------
@@ -427,10 +462,10 @@ function kortHtml(u) {
     ${u.tectxt ? `<p class="liten">${u.tectxt}</p>` : ''}</div></section>`;
 }
 function rita() {
-  app.innerHTML = `<div class="hero"><h1>Övningsprov kapitel 2 – del I</h1><p>Algebra · Åk 7 · 15 uppgifter · 29 poäng</p><p>Skriv bara svaret. Där det står motivera väljer du den förklaring som stämmer.</p></div>
+  app.innerHTML = `<div class="hero"><h1>Test kapitel 2 – Algebra</h1><p>Åk 7 · 11 uppgifter · 20 poäng</p><p>Räkna på papper. Uppgifterna finns också på bladet du har fått. Skriv sedan in dina svar här.</p></div>
     <div class="info"><span aria-hidden="true">🔒</span><span><b>Dina svar sparas bara i den här webbläsaren.</b> Ingenting skickas någonstans. Du kan stänga sidan och fortsätta senare på samma dator.</span></div>
     <div id="resultat"></div>
-    <h2 class="del">Del I</h2><p class="del-sub">Till uppgifterna i del I behöver du endast skriva svar eller motivera.</p>
+    <h2 class="del">Uppgifter</h2><p class="del-sub">Skriv bara svaret. Uträkningarna gör du på papper.</p>
     ${U.map(kortHtml).join('')}
     <div class="slut" id="slut"></div>
     <div style="text-align:center"><button class="lank" id="radera" type="button">Radera allt på den här datorn</button></div>`;
