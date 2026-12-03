@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Övningsprov kapitel 1 del II – åk 8 – Mattekompassen</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../bilder/kompass-liten.png">
+<style>
+:root{--ink:#416B9A;--main:#6189B5;--l:#96B5D9;--vl:#E6EFF9;--w:#F2F7FC;--ram:#CADDF1;--bg:#E9EFF6;--txt:#1E2B3A;--mut:#5B6472;
+--ok:#256B4C;--okbg:#E3F3EA;--okram:#9FD1B6;--nej:#A3241C;--nejbg:#FBE9E7;--nejram:#EDB3AC;--halv:#7A5A00;--halvbg:#FFF4D6;--halvram:#EBCF83}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.topp{background:#fff;border-bottom:1px solid var(--ram)}
+header.topp .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+.logo{display:flex;align-items:center;gap:9px;color:var(--txt);text-decoration:none;font-weight:800;font-size:17px}
+.logo img{width:30px;height:30px}
+.logo small{display:block;font-weight:500;font-size:12px;color:var(--mut);margin-top:-3px}
+.tag{font-size:13.5px;font-weight:700;color:var(--ink);background:var(--vl);border:1px solid var(--ram);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.hero{background:linear-gradient(115deg,var(--ink) 0%,var(--main) 100%);color:#fff;border-radius:20px;padding:22px 24px;margin:20px 0 8px}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:30px;line-height:1.15;margin:0 0 6px}
+.hero p{margin:4px 0;opacity:.95;font-size:16px}
+.info{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--ram);border-radius:14px;padding:12px 16px;margin:12px 0 4px;font-size:15px;color:var(--mut)}
+.info b{color:var(--txt)}
+h2.del{font-family:Fraunces,Georgia,serif;font-size:22px;margin:22px 0 2px;color:var(--ink)}
+.del-sub{margin:0 0 6px;color:var(--mut);font-style:italic;font-size:15px}
+.kort{background:#fff;border:1px solid var(--ram);border-radius:16px;padding:16px 20px 18px;margin:14px 0;position:relative}
+.kort.klar{border-color:var(--l)}
+.fh{display:flex;gap:12px;align-items:flex-start}
+.nr{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--vl);color:var(--ink);font-weight:800;font-size:16px;border:1px solid var(--ram)}
+.kort.klar .nr{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fq{flex:1;padding-top:4px}
+.pts{flex:none;font-size:13px;color:var(--mut);padding-top:7px;white-space:nowrap}
+.innehall{margin-left:46px}
+.del-d{margin:12px 0 0}
+.rad{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+input.svar{font:inherit;font-size:17px;width:7.5em;padding:6px 10px;border:2px solid var(--ram);border-radius:10px;background:var(--w);color:var(--txt)}
+input.svar.bred{width:15em;max-width:100%}
+input.svar.sm{width:4.6em;text-align:center;padding:6px 4px}
+input.svar.xs{width:2.8em;text-align:center;padding:5px 2px}
+.gp{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.gp sup{margin-left:-3px}
+sup input.svar.xs{width:2.4em;font-size:14px;padding:2px;position:relative;top:-12px}
+.bl{display:inline-flex;align-items:center;gap:4px}
+.bl .br input{margin:2px 0}
+.trycktips{background:#fff;border:2px solid var(--l);border-radius:14px;padding:12px 16px;margin:12px 0 4px;font-size:15.5px}
+.trycktips b{color:var(--ink)}
+input.svar:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px var(--vl);background:#fff}
+input.svar:disabled{opacity:1;color:var(--txt);background:#F6F3F4;border-color:#E2DADD}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.opts.lod{flex-direction:column;align-items:stretch}
+.opt{position:relative;display:flex;align-items:center;gap:8px;border:2px solid var(--ram);background:var(--w);border-radius:12px;padding:7px 14px;cursor:pointer;font-weight:500;min-height:44px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:hover{border-color:var(--l)}
+.opt:has(input:focus-visible){box-shadow:0 0 0 3px var(--vl);border-color:var(--main)}
+.opt:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.opt:has(input:disabled){cursor:default}
+.opt .bok{font-weight:800}
+.liten{font-size:14.5px;color:var(--mut);margin:10px 0 2px}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}
+.br>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+figure{margin:10px 0 4px}
+figure svg{display:block;max-width:100%;height:auto}
+svg .g{stroke:#D9E7F0;stroke-width:1}
+svg .ax{stroke:#2B3440;stroke-width:1.6;fill:none}
+svg text{font:12px Inter,system-ui,sans-serif;fill:#3A4350}
+svg .lbl{font-weight:700;fill:var(--ink);font-size:14px}
+table.tab{border-collapse:collapse;margin:6px 0}
+table.tab td,table.tab th{border:1.5px solid #C9BFC3;padding:6px 12px;text-align:center;min-width:52px}
+table.tab th{background:var(--vl);color:var(--ink)}
+.tecken{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.tecken button{font:inherit;font-weight:700;font-size:18px;min-width:44px;height:40px;border-radius:10px;border:2px solid var(--ram);background:#fff;color:var(--ink);cursor:pointer}
+.tecken button:active{background:var(--vl)}
+.tecken span{font-size:13.5px;color:var(--mut)}
+.fb{margin:10px 0 0;padding:10px 14px;border-radius:12px;font-size:15.5px;border:1px solid}
+.fb.ok{background:var(--okbg);border-color:var(--okram)}
+.fb.nej{background:var(--nejbg);border-color:var(--nejram)}
+.fb.halv{background:var(--halvbg);border-color:var(--halvram)}
+.fb .m{font-weight:800}
+.fb.ok .m{color:var(--ok)} .fb.nej .m{color:var(--nej)} .fb.halv .m{color:var(--halv)}
+.fb .why{color:var(--mut);display:block;margin-top:2px}
+.fb .vf{color:var(--txt);font-weight:600}
+.slut{background:#fff;border:1px solid var(--ram);border-radius:16px;padding:18px 20px;margin:20px 0 10px;text-align:center}
+.slut p{margin:0 0 10px}
+.varning{background:var(--halvbg);border:1px solid var(--halvram);border-radius:12px;padding:10px 14px;margin:10px 0;text-align:left}
+.knapp{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:12px 22px;background:var(--ink);color:#fff;cursor:pointer;min-height:48px}
+.knapp:hover{filter:brightness(1.08)}
+.knapp.sek{background:#fff;color:var(--ink);border:2px solid var(--ram)}
+.knappar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.lank{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:8px}
+.status{position:sticky;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--ram);backdrop-filter:blur(6px);z-index:5}
+.status .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.prog{flex:1;max-width:340px}
+.prog small{display:block;font-size:13.5px;color:var(--mut);font-weight:600}
+.bar{height:8px;background:var(--vl);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--main);border-radius:99px;transition:width .3s}
+.status .knapp{padding:9px 18px;min-height:42px;font-size:15.5px}
+/* resultat */
+.res{background:#fff;border:2px solid var(--l);border-radius:20px;padding:20px 22px;margin:20px 0}
+.res h2{font-family:Fraunces,Georgia,serif;font-size:26px;margin:0 0 4px;color:var(--ink)}
+.stor{font-family:Fraunces,Georgia,serif;font-size:46px;font-weight:700;color:var(--ink);line-height:1}
+.stor small{font-size:22px;color:var(--mut)}
+.resgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;margin-top:14px}
+.avs{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:4px 10px;align-items:center;font-size:15.5px;margin-top:8px}
+.avs .bar{height:10px;margin:0}
+.avs b{font-weight:600}
+.avs span.n{text-align:right;font-weight:700;color:var(--ink)}
+.trana{background:var(--w);border:1px solid var(--ram);border-radius:14px;padding:12px 16px;margin-top:10px}
+.trana h3{margin:0 0 6px;font-size:17px}
+.trana ul{margin:0;padding-left:20px}
+.trana li{margin:6px 0;font-size:15.5px}
+.trana a{color:var(--ink);font-weight:600}
+.kod{display:none;background:var(--vl);border:2px dashed var(--l);border-radius:16px;padding:14px 16px;text-align:center}
+.kod h3{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.kod .k{font:700 26px/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--txt);margin:8px 0;word-break:break-all;user-select:all}
+.kod p{font-size:14.5px;color:var(--mut);margin:6px 0}
+.kod .knapp{padding:9px 18px;min-height:42px;font-size:15.5px}
+footer{color:var(--mut);font-size:13.5px;text-align:center;padding:26px 16px 40px}
+@media (max-width:700px){
+  body{font-size:16px}
+  .hero h1{font-size:25px}
+  .hero{padding:18px}
+  .kort{padding:14px 14px 16px}
+  .innehall{margin-left:0}
+  .resgrid{grid-template-columns:1fr}
+  .avs{grid-template-columns:minmax(0,1fr) 80px 44px}
+  .kod .k{font-size:22px}
+  .tag{display:none}
+}
+@media (max-width:520px){table.tab{font-size:14px}main table.tab td,main table.tab th{padding:4px 5px;min-width:34px}.tab input.svar.sm{width:3.4em}}
+</style></head><body>
+<header class="topp"><div class="wrap"><span class="logo"><img src="../bilder/kompass-liten.png" alt="" onerror="this.remove()"><span>Mattekompassen<small>Örtagårdsskolan 7–9</small></span></span><span class="tag">Åk 8 · Kapitel 1 · Del II</span></div></header>
+<main class="wrap" id="app"></main>
+<footer>Mattekompassen · Örtagårdsskolan 7–9</footer>
+<script>// Gemensamt för elevsidor och lärarens kodläsare (las-kod.html).
+// Resultatkoden: poäng per deluppgift (som bitar) + dag + antal försök + prov-id + kontrollsumma,
+// skrivet med Crockford-base32 (inga I, L, O, U). Ingenting skickas någonstans.
+const MK = (() => {
+  const ALF = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const START = Date.UTC(2026, 0, 1);
+  // Mask så att koden ser slumpmässig ut (annars börjar alla fullpoängskoder med ZZZZ).
+  const MASK = 0x9E3779B97F4A7C15D1B54A32n;
+  const mask = n => MASK & ((1n << BigInt(n + 15)) - 1n);
+  // delar: [id, maxpoäng, avsnitt, kort beskrivning för läraren]
+  const TESTER = {
+    1: {
+      namn: 'Åk 9 · Kapitel 2 · Övningsprov del I', kort: 'Åk 9 kap 2, del I',
+      avs: { '2.1': 'Procent', '2.2': 'Förändringsfaktor', '2.3': 'Funktioner', '2.4': 'Linjära funktioner' },
+      delar: [
+        ['1a', 1, '2.1', '4 % av 6 000 kr'], ['1b', 1, '2.1', 'Hur många % (10 000 av 40 000)'],
+        ['2a', 1, '2.2', 'Förändringsfaktor, minskning 8 %'], ['2b', 1, '2.2', 'Förändringsfaktor, ökning 2,5 %'],
+        ['3', 3, '2.3', 'Koordinater A–F'],
+        ['4a', 2, '2.3', 'Proportionell? (graf)'], ['4b', 2, '2.3', 'Medelhastighet ur graf'],
+        ['5', 1, '2.4', 'Går linjen genom punkten?'],
+        ['6a', 1, '2.1', 'Ökning i procentenheter'], ['6b', 1, '2.1', 'Ökning i procent'],
+        ['7', 1, '2.1', 'Andel i procent (60 av 250)'],
+        ['8', 1, '2.2', 'Uttryck för sänkt pris'],
+        ['9', 2, '2.3', 'Proportionellt pris? (färg)'],
+        ['10a', 1, '2.4', 'k-värde ur graf'], ['10b', 1, '2.4', 'm-värde ur graf'], ['10c', 1, '2.4', 'Funktionen ur graf'],
+        ['11a', 2, '2.3', 'Fyll i tabellen'], ['11b', 1, '2.4', 'Välj samband till tabellen'],
+        ['12', 2, '2.2', 'Två sänkningar med 50 %'],
+        ['13', 1, '2.2', 'Teckna lön efter två höjningar'],
+        ['14', 1, '2.2', 'Förändringsfaktor, ökning 100 %'],
+        ['15', 1, '2.2', '400 kr höjt med 10 %']
+      ]
+    },
+    2: {
+      namn: 'Åk 9 · Kapitel 2 · Övningsprov del II', kort: 'Åk 9 kap 2, del II',
+      avs: { '2.1': 'Procent', '2.2': 'Förändringsfaktor', '2.4': 'Linjära funktioner', '2.5': 'Tillämpning av linjära funktioner' },
+      delar: [
+        ['16a', 1, '2.5', 'Teckna funktion (klätterhall)'], ['16b', 2, '2.5', 'Kostnad för 25 gånger'],
+        ['17', 2, '2.1', 'Prissänkning i procent'],
+        ['18', 3, '2.2', 'Värdeminskning 12 % i 4 år'],
+        ['19', 2, '2.4', 'Skärning med x-axeln'],
+        ['20a', 2, '2.2', 'Areaökning (20 % och 30 %)'], ['20b', 1, '2.2', 'Visa att ordningen inte spelar roll'],
+        ['21', 2, '2.1', 'Flaggans area i m²'],
+        ['22', 2, '2.1', 'Andelens ökning i procent'],
+        ['23', 2, '2.1', 'Dricks i procent av matens pris'],
+        ['24a', 1, '2.5', 'Teckna funktion (moms)'], ['24b', 2, '2.5', 'Pris inkl. moms ur momsen'],
+        ['25', 3, '2.4', 'k, m och y ur två punkter']
+      ]
+    },
+    3: {
+      namn: 'Åk 7 · Kapitel 2 · Övningsprov del I', kort: 'Åk 7 kap 2, del I',
+      avs: { '2.1': 'Algebraiska uttryck', '2.2': 'Mönster', '2.3': 'Förenkling av uttryck', '2.4': 'Ekvationer', '2.5': 'Problemlösning med ekvation' },
+      delar: [
+        ['1a', 1, '2.1', 'Teckna uttryck (glass och läsk)'], ['1b', 1, '2.1', 'Vad betyder x − y?'],
+        ['2a', 1, '2.3', 'Förenkla 9b − b'], ['2b', 1, '2.3', 'Förenkla −4x − 2x'], ['2c', 1, '2.3', 'Förenkla 6z − 10z + 4z'],
+        ['3', 1, '2.2', 'Tal som saknas i talföljd'],
+        ['4a', 1, '2.4', 'Lös x + x = 34'], ['4b', 1, '2.4', 'Lös 8y − y = 56'], ['4c', 1, '2.4', 'Lös 9z = 0'],
+        ['5a', 1, '2.2', 'Uttryck för figur n'], ['5b', 1, '2.2', 'Motivera uttrycket'],
+        ['6a', 1, '2.1', '7 större än x'], ['6b', 1, '2.1', 'En tredjedel av x'],
+        ['7a', 1, '2.2', 'Nästa tal (dubbling)'], ['7b', 1, '2.2', 'Hur talföljden är uppbyggd'],
+        ['8', 1, '2.1', 'Vad betyder t − b?'],
+        ['9a', 1, '2.4', 'Lös y/5 = 6'], ['9b', 1, '2.4', 'Lös 70 − x = 52'], ['9c', 1, '2.4', 'Lös 4z = z'],
+        ['10a', 1, '2.1', '20 − 6x för x = 1'], ['10b', 1, '2.1', '20 − 6x för x = 0'], ['10c', 1, '2.1', '20 − 6x för x = 3'],
+        ['11a', 1, '2.3', 'Hitta felet i förenklingen'], ['11b', 1, '2.3', 'Rätt förenkling'],
+        ['12', 1, '2.5', 'Teckna ekvation (fruktskål)'],
+        ['13a', 1, '2.2', 'Talföljd med negativa tal'], ['13b', 1, '2.2', 'Talföljd med växande differens'],
+        ['14', 1, '2.1', 'Det andra talet (summa 35)'],
+        ['15', 1, '2.3', 'Rektangelns omkrets']
+      ]
+    },
+    4: {
+      namn: 'Åk 7 · Kapitel 2 · Test (algebra)', kort: 'Åk 7 kap 2, test',
+      avs: { '2.1': 'Algebraiska uttryck', '2.2': 'Mönster', '2.3': 'Förenkling av uttryck', '2.4': 'Ekvationer', '2.5': 'Problemlösning med ekvation', '2.6': 'Obekanta i båda leden' },
+      delar: [
+        ['1', 1, '2.1', 'Omkrets med 2b + 2h'],
+        ['2a', 1, '2.2', 'Tändstickor, figur 4'], ['2b', 1, '2.2', 'Tändstickor, figur 6'], ['2c', 1, '2.2', 'Tändstickor, figur 8'],
+        ['3a', 1, '2.2', 'Talföljd (dubbling)'], ['3b', 1, '2.2', 'Talföljd (−1, −2, −3 …)'],
+        ['4a', 1, '2.2', 'Tre första talen i 5n − 2'], ['4b', 1, '2.2', 'Differensen i 5n − 2'],
+        ['5a', 1, '2.3', 'Förenkla 4y + 3y'], ['5b', 1, '2.3', 'Förenkla 9x − 12x'], ['5c', 1, '2.3', 'Förenkla 6x + 4 + 3x − 7'], ['5d', 1, '2.3', 'Förenkla a + b − 3a − 2b + 4b'],
+        ['6', 1, '2.4', 'Lös 3x − 12 = 48'], ['7', 1, '2.4', 'Lös 14 = y/4 − 6'],
+        ['8', 1, '2.5', 'Tänkt tal (÷3, +8)'], ['9', 2, '2.5', 'Systrarnas åldrar'],
+        ['10', 1, '2.6', 'Lös 20 − 5y = 3y − 4'],
+        ['11a', 1, '2.6', 'Teckna ekvation (påsar)'], ['11b', 1, '2.6', 'Kulor i påsarna']
+      ]
+    },
+    5: {
+      namn: 'Åk 7 · Kapitel 1 · Övningsprov', kort: 'Åk 7 kap 1, övningsprov',
+      avs: { '1.1': 'Naturliga tal', '1.2': 'Numeriska uttryck', '1.3': 'Hela tal', '1.4': 'Rationella tal', '1.5': 'Räkna med bråk', '1.6': 'Multiplikation och division', '1.7': 'Division med stora och små tal', '1.8': 'Avrundning och överslagsräkning' },
+      delar: [
+        ['1a', 1, '1.1', 'Skriv med siffror (trettiotusen fyrtiosju)'],
+        ['1b', 1, '1.4', 'Skriv med siffror (femton tusendelar)'],
+        ['2a', 1, '1.4', '7/4 i blandad form'],
+        ['2b', 1, '1.4', '2 3/4 i bråkform'],
+        ['2c', 1, '1.4', '23/6 i blandad form'],
+        ['3a', 1, '1.6', '100 · 37'],
+        ['3b', 1, '1.7', '85/10'],
+        ['3c', 1, '1.6', '0,064 · 1 000'],
+        ['4', 2, '1.2', 'Prioriteringsregler (vilken uträkning är rätt)'],
+        ['5a', 1, '1.8', 'Avrunda 2,46'],
+        ['5b', 1, '1.8', 'Avrunda 0,348'],
+        ['5c', 1, '1.8', 'Avrunda 0,0712'],
+        ['5d', 1, '1.8', 'Avrunda 3,958'],
+        ['6a', 1, '1.7', 'Största svaret (dela med tal < 1)'],
+        ['6b', 1, '1.7', 'Förklara (dela med tal < 1)'],
+        ['7a', 1, '1.8', 'Vad 60 / 9,8 betyder'],
+        ['7b', 1, '1.8', 'Överslag 60 / 9,8'],
+        ['8a', 1, '1.1', 'Tal nära 50 000'],
+        ['8b', 1, '1.1', 'Tal delbart med 4'],
+        ['8c', 1, '1.1', 'Delbarhetsregel för 4'],
+        ['9a', 1, '1.8', 'Överslag 5,12 · 19,6'],
+        ['9b', 1, '1.8', 'Överslag summa'],
+        ['9c', 1, '1.8', 'Överslag 418/7,1'],
+        ['10a', 1, '1.6', '64,8 + 135,7'],
+        ['10b', 1, '1.6', '3,25 · 400'],
+        ['10c', 1, '1.7', '214,2 / 6'],
+        ['11a', 1, '1.4', '2 3/5 i decimalform'],
+        ['11b', 1, '1.4', '37/10 i decimalform'],
+        ['11c', 1, '1.4', '7/4 i decimalform'],
+        ['12', 2, '1.1', 'Är 51 ett primtal?'],
+        ['13a', 1, '1.7', 'Talmönster ÷10'],
+        ['13b', 1, '1.7', 'Talmönster ·100'],
+        ['14a', 1, '1.4', 'Differens på tallinjen'],
+        ['14b', 1, '1.4', 'Produkt på tallinjen'],
+        ['14c', 1, '1.4', 'Kvot på tallinjen'],
+        ['15', 1, '1.4', 'Decimaltal i storleksordning'],
+        ['16a', 1, '1.5', '4 2/9 − 1 5/9'],
+        ['16b', 2, '1.5', '2/5 + 3/10 + 3/4'],
+        ['17', 2, '1.7', 'Prissänkning per liter'],
+        ['18a', 1, '1.7', 'Egen text till 24/0,4'],
+        ['18b', 2, '1.7', 'Lös egen uppgift (24/0,4)'],
+        ['19', 3, '1.6', 'Sträcka till skolan'],
+        ['20', 3, '1.6', 'Försäljningspris per växt'],
+        ['21a', 1, '1.2', '(18 + 12)/(21 − 15)'],
+        ['21b', 1, '1.3', '31 − 5 · (12 − 4)'],
+        ['22a', 1, '1.2', 'Teckna uttryck (släpkärra)'],
+        ['22b', 2, '1.2', 'Kostnad för släpkärra'],
+        ['23', 3, '1.7', 'Prissänkning per kg'],
+        ['24', 3, '1.2', 'Pris för en burk läsk'],
+        ['25', 3, '1.7', 'Sträcka med steg (km)']
+      ]
+    }
+  };
+  function chk(n) {
+    let h = 2166136261;
+    for (const c of n.toString(36) + '|mk') { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+    return BigInt(h & 1023);
+  }
+  const dagNu = () => Math.max(0, Math.floor((Date.now() - START) / 864e5));
+  function koda(id, poang, dag, forsok) {
+    const t = TESTER[id]; let bits = 0n, n = 0;
+    t.delar.forEach((d, i) => {
+      const k = Math.min(poang[i] || 0, d[1]);
+      for (let j = 0; j < d[1]; j++) { if (j < k) bits |= 1n << BigInt(n); n++; }
+    });
+    const hog = ((bits << 15n) | (BigInt(Math.min(forsok, 7)) << 12n) | BigInt(dag & 4095)) ^ mask(n);
+    const payload = (hog << 6n) | BigInt(id);
+    let tot = (payload << 10n) | chk(payload), s = '';
+    const len = Math.ceil((n + 31) / 5);
+    for (let i = 0; i < len; i++) { s = ALF[Number(tot & 31n)] + s; tot >>= 5n; }
+    return s.match(/.{1,4}/g).join('-');
+  }
+  function avkoda(str) {
+    const s = String(str).toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
+    if (s.length < 8) return { fel: 'För kort kod' };
+    let tot = 0n;
+    for (const c of s) { const v = ALF.indexOf(c); if (v < 0) return { fel: 'Ogiltigt tecken i koden' }; tot = tot * 32n + BigInt(v); }
+    const payload = tot >> 10n;
+    if (chk(payload) !== (tot & 1023n)) return { fel: 'Koden stämmer inte (felskriven?)' };
+    const id = Number(payload & 63n), t = TESTER[id];
+    if (!t) return { fel: 'Okänt prov' };
+    const n = t.delar.reduce((a, d) => a + d[1], 0), hog = (payload >> 6n) ^ mask(n);
+    const dag = Number(hog & 4095n), forsok = Number((hog >> 12n) & 7n);
+    let bits = hog >> 15n; const poang = [];
+    t.delar.forEach(d => { let k = 0; for (let j = 0; j < d[1]; j++) { if (bits & 1n) k++; bits >>= 1n; } poang.push(k); });
+    if (bits) return { fel: 'Koden stämmer inte' };
+    return { id, t, dag, datum: new Date(START + dag * 864e5), forsok, poang,
+      summa: poang.reduce((a, b) => a + b, 0), max: t.delar.reduce((a, d) => a + d[1], 0) };
+  }
+  return { TESTER, koda, avkoda, dagNu };
+})();
+</script>
+<script>
+(() => {
+const DEL = 2, NYCKEL = 'mk-ovningsprov-ak8-kap1-del2';
+
+// ---------- hjälpare ----------
+const norm = v => String(v ?? '').replace(/[\s ]/g, '').replace(/[−–]/g, '-');
+function tal(v) {
+  let s = norm(v).replace(/^[a-zåäö]=/i, '').replace(/(kr|%|m\/s|procentenheter|procent|st)$/i, '').replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+const eq = (v, x) => Math.abs(tal(v) - x) < 1e-9;
+const NUM = /^[+-]?(\d+\.?\d*|\.\d+)$/;
+function linjar(v) {
+  let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/[·*×⋅]/g, '').replace(/^y=/, '').replace(/=y$/, '');
+  if (!s || !/^[-+0-9.x]+$/.test(s)) return null;
+  let k = 0, m = 0;
+  for (const t of s.match(/[+-]?[^+-]+/g) || []) {
+    if (t.endsWith('x')) { let c = t.slice(0, -1); if (c === '' || c === '+') c = '1'; if (c === '-') c = '-1'; if (!NUM.test(c)) return null; k += parseFloat(c); }
+    else { if (!NUM.test(t)) return null; m += parseFloat(t); }
+  }
+  return { k, m };
+}
+function rakna(s) {
+  let i = 0; const p = () => s[i];
+  const num = () => { const m = /^(\d+(\.\d+)?|\.\d+)/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return parseFloat(m[0]); };
+  const fak = () => { if (p() === '-') { i++; return -fak(); } if (p() === '(') { i++; const v = sum(); if (p() !== ')') throw 0; i++; return v; } return num(); };
+  const prod = () => { let v = fak(); while (p() === '*' || p() === '/') { const o = s[i++], w = fak(); v = o === '*' ? v * w : v / w; } return v; };
+  const sum = () => { let v = prod(); while (p() === '+' || p() === '-') { const o = s[i++], w = prod(); v = o === '+' ? v + w : v - w; } return v; };
+  const v = sum(); if (i !== s.length) throw 0; return v;
+}
+const inp = (id, k, o = {}) => `<input class="svar ${o.c || ''}" data-p="${id}" data-k="${k}" inputmode="${o.mode || 'decimal'}" autocomplete="off" spellcheck="false" aria-label="${o.al || 'Svar'}"${o.ph ? ` placeholder="${o.ph}"` : ''}>`;
+const val = (id, k, alt, lod) => `<div class="opts${lod ? ' lod' : ''}" role="radiogroup">${alt.map((a, i) => `<label class="opt"><input type="radio" name="${id}-${k}" value="${i}" data-p="${id}" data-k="${k}"><span>${a}</span></label>`).join('')}</div>`;
+const br = (t, n) => `<span class="br"><span>${t}</span><span>${n}</span></span>`;
+const tecken = (t, txt) => `<div class="tecken">${t.map(c => `<button type="button" data-t="${c}" aria-label="Skriv ${c}">${c}</button>`).join('')}${txt ? `<span>${txt}</span>` : ''}</div>`;
+const JANEJ = ['Ja', 'Nej'];
+
+// ---------- generiska hjälpare för uppgifter ----------
+const unit = (v, re) => tal(String(v ?? '').replace(re, '').trim());
+const xs = (id, k, al) => inp(id, k, { c: 'xs', al });
+const blandad = (id, k, al) => `<span class="bl">${xs(id, k, al + ', heltal').replace('<input', '<input data-valfri')}<span class="br"><span>${xs(id, k + 1, al + ', täljare')}</span><span>${xs(id, k + 2, al + ', nämnare')}</span></span></span>`;
+const sgd = (a, b) => b ? sgd(b, a % b) : Math.abs(a);
+function bl(s, k) { // blandad form -> {v, enkel}
+  const h = s[k] === '' || s[k] == null ? 0 : tal(s[k]), t = tal(s[k + 1]), n = tal(s[k + 2]);
+  if ([h, t, n].some(isNaN) || !n) return null;
+  return { v: h + t / n, enkel: sgd(t, n) === 1 && t < n };
+}
+function uttr(v) {
+  let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/(kr|cm|st)$/, '').replace(/[·*×⋅]/g, '');
+  if (/^\(.*\)$/.test(s) && !/\).*\(/.test(s)) s = s.slice(1, -1);
+  if (!s || !/^[-+0-9.a-z]+$/.test(s)) return null;
+  const ut = {};
+  for (const t of s.match(/[+-]?[^+-]+/g) || []) {
+    const m = /^([+-]?)(\d*\.?\d*)([a-z]?)$/.exec(t); if (!m || (m[2] === '' && !m[3])) return null;
+    const c = (m[1] === '-' ? -1 : 1) * (m[2] === '' ? 1 : parseFloat(m[2])); if (isNaN(c)) return null;
+    ut[m[3]] = (ut[m[3]] || 0) + c;
+  }
+  return ut;
+}
+const lika = (v, mal) => { const u = uttr(v); if (!u) return false; const k = new Set([...Object.keys(u), ...Object.keys(mal)]); for (const n of k) if (Math.abs((u[n] || 0) - (mal[n] || 0)) > 1e-9) return false; return true; };
+// uttrycksruta: X(id, fore, {x: 3, '': 4}, facit, förklaring, {e})
+const X = (id, fore, mal, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: o.c ?? 'bred', mode: 'text', al: o.al || 'Uttryck' })}${o.efter ? ' ' + o.efter : ''}</div>`, r: s => lika(s[0], mal) ? MAX[id] : 0, f, w, e: o.e });
+// allmänt uttryck: räknas ut numeriskt i några punkter (tillåter x², x^2, 3x, 2(x+1), x/5, ab)
+function uttrV(v, vars, re) {
+  let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/[·×⋅*]/g, '*').replace(/²/g, '^2').replace(/³/g, '^3').replace(/:/g, '/');
+  if (re) s = s.replace(re, '');
+  if (!s || !/^[-+*/^().0-9a-zåäö]+$/.test(s)) return NaN;
+  let i = 0; const p = () => s[i];
+  const atom = () => { const c = p(); if (c === '(') { i++; const v = sum(); if (p() !== ')') throw 0; i++; return v; } const m = /^(\d+(\.\d+)?|\.\d+)/.exec(s.slice(i)); if (m) { i += m[0].length; return parseFloat(m[0]); } if (c && /[a-z]/.test(c) && c in vars) { i++; return vars[c]; } throw 0; };
+  const pot = () => { let b = atom(); if (p() === '^') { i++; b = Math.pow(b, fak()); } return b; };
+  const fak = () => { if (p() === '-') { i++; return -fak(); } if (p() === '+') { i++; return fak(); } return pot(); };
+  const prod = () => { let v = fak(); for (;;) { const c = p(); if (c === '*' || c === '/') { i++; const w = fak(); v = c === '*' ? v * w : v / w; } else if (c && /[0-9a-z.(]/.test(c)) v *= pot(); else return v; } };
+  const sum = () => { let v = prod(); while (p() === '+' || p() === '-') { const o = s[i++], w = prod(); v = o === '+' ? v + w : v - w; } return v; };
+  try { const r = sum(); return i === s.length ? r : NaN; } catch (e) { return NaN; }
+}
+const PUNKTER = [[1.7, 2.3, .6, 3.1], [-2.4, .9, 1.3, -.7], [3.3, -1.1, 2.2, 1.9]];
+const samma = (v, fn, nv, re) => PUNKTER.every(pt => { const o = {}; nv.forEach((c, k) => o[c] = pt[k]); const a = uttrV(v, o, re), b = fn(o); return isFinite(a) && Math.abs(a - b) < 1e-6 * (1 + Math.abs(b)); });
+function forenklat(v, n, re) { // högst n termer, inga parenteser, ingen variabel två gånger i samma term
+  let s = norm(v).toLowerCase(); if (re) s = s.replace(re, '');
+  if (/[()]/.test(s)) return false;
+  const t = s.replace(/^[-+]/, '').split(/[-+]/);
+  return t.length <= n && t.every(x => { const l = x.replace(/\^\d+/g, '').match(/[a-z]/g) || []; return new Set(l).size === l.length; });
+}
+// XU(id, fore, o => värde, ['x'], facit, förklaring, {enkel: antal termer, halv: poäng om rätt men ej förenklat, re, efter, c, e})
+const XU = (id, fore, fn, nv, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: o.c ?? 'bred', mode: 'text', al: o.al || 'Uttryck' })}${o.efter ? ' ' + o.efter : ''}</div>`,
+  r: s => !samma(s[0], fn, nv, o.re) ? 0 : (!o.enkel || forenklat(s[0], o.enkel, o.re)) ? MAX[id] : (o.halv ?? 0), f, w,
+  e: s => samma(s[0], fn, nv, o.re) && o.enkel && !forenklat(s[0], o.enkel, o.re) ? 'Rätt värde, men förenkla så långt det går.' : (o.e ? o.e(s) : '') });
+const T1 = (id, fore, svar, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: o.c || 'sm', mode: o.mode })}${o.efter ? ' ' + o.efter : ''}</div>`, r: s => { const v = o.re ? unit(s[0], o.re) : s[0]; if (eq(v, svar)) return MAX[id]; const d = (o.delv || []).find(([x]) => eq(v, x)); return d ? d[1] : 0; }, f, w, e: o.e });
+const VAL = (id, fore, alt, ratt, f, w, lod, e) => ({ id, h: () => `${fore ? `<div class="del-d">${fore}</div>` : ''}${val(id, 0, alt, lod)}`, r: s => +s[0] === ratt ? 1 : 0, f, w, e });
+
+// bråk- och grundpotensrutor
+const bråk = (id, k, al) => br(xs(id, k, al + ', täljare'), xs(id, k + 1, al + ', nämnare'));
+const bv = (s, k) => { const t = tal(s[k]), n = tal(s[k + 1]); return isNaN(t) || isNaN(n) || !n ? null : { v: t / n, enkel: sgd(t, n) === 1 }; };
+const lik = (a, b) => Math.abs(a - b) < 1e-9;
+// bråkuppgift: enkel = måste vara förkortat; tillåter heltal i blandad form om blandad=true
+const BR = (id, fore, v, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${o.blandad ? blandad(id, 0, 'Svar') : bråk(id, 0, 'Svar')}</div>${o.blandad ? '<p class="liten">Lämna heltalsrutan tom om du inte behöver den.</p>' : ''}`,
+  r: s => { const b = o.blandad ? bl(s, 0) : bv(s, 0); if (!b || !lik(b.v, v)) return 0; const enkel = o.blandad ? (o.blform ? b.enkel : sgd(tal(s[1]), tal(s[2])) === 1) : b.enkel; return enkel || o.oenkelOk ? MAX[id] : (o.delv ?? 0); },
+  f, w, e: s => { const b = o.blandad ? bl(s, 0) : bv(s, 0); return b && lik(b.v, v) ? (o.blform ? 'Rätt värde. Skriv det i blandad form och förkorta.' : 'Rätt värde, men förkorta så långt det går.') : (o.e ? o.e(s, b) : ''); } });
+// grundpotensform: faktor · 10^exp
+const gpH = (id, k) => `<span class="gp">${inp(id, k, { c: "sm", al: "Faktor" })} · 10<sup>${inp(id, k + 1, { c: "xs", mode: "text", al: "Exponent" })}</sup></span>`;
+const gp = (s, k) => { const f = tal(s[k]), e = tal(s[k + 1]); return isNaN(f) || isNaN(e) ? null : { v: f * Math.pow(10, e), ok: f >= 1 && f < 10 }; };
+const GP = (id, fore, v, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${gpH(id, 0)}</div>`,
+  r: s => { let g = gp(s, 0); if (g && (o.alt || []).some(x => Math.abs(g.v - x) < Math.abs(x) * 1e-9)) g = { v, ok: g.ok }; if (!g || Math.abs(g.v - v) > Math.abs(v) * 1e-9) return (o.delv && g && o.delv.some(x => Math.abs(g.v - x) < Math.abs(x) * 1e-9)) ? 1 : 0; return g.ok ? MAX[id] : (MAX[id] > 1 ? 1 : 0); }, f, w,
+  e: s => { const g = gp(s, 0); return g && Math.abs(g.v - v) <= Math.abs(v) * 1e-9 && !g.ok ? 'Rätt värde, men i grundpotensform ska faktorn vara minst 1 och mindre än 10.' : (o.e ? o.e(s, g) : ''); } });
+
+// ---------- kapitlet ----------
+// {"ak": 8, "kap": 1, "namn": "Tal"}
+const T0 = {
+  avs: { '1.1': 'Räkna med bråk', '1.2': 'Addition och subtraktion av bråk', '1.3': 'Multiplikation av bråk', '1.4': 'Division av bråk', '1.5': 'Potenser', '1.6': 'Tiopotenser' },
+  delar: [
+    ['1a', 1, '1.1'], ['1b', 1, '1.1'], ['1c', 1, '1.1'], ['2a', 1, '1.1'], ['2b', 1, '1.1'], ['2c', 1, '1.1'], ['3a', 1, '1.6'], ['3b', 1, '1.6'], ['3c', 1, '1.6'],
+    ['4a', 1, '1.5'], ['4b', 1, '1.6'], ['4c', 1, '1.6'], ['5a', 1, '1.1'], ['5b', 1, '1.1'], ['5c', 1, '1.1'], ['6a', 1, '1.1'], ['6b', 1, '1.1'], ['6c', 1, '1.1'],
+    ['7', 1, '1.6'], ['8', 1, '1.6'], ['9', 1, '1.1'], ['10a', 1, '1.2'], ['10b', 1, '1.3'], ['10c', 1, '1.4'], ['11a', 1, '1.4'], ['11b', 1, '1.4'], ['12a', 1, '1.4'], ['12b', 1, '1.4'],
+    ['13', 1, '1.1'], ['14a', 1, '1.6'], ['14b', 1, '1.6'], ['15', 1, '1.6'],
+    ['16', 2, '1.2'], ['17a', 1, '1.3'], ['17b', 1, '1.4'], ['18', 2, '1.3'], ['19', 2, '1.6'], ['20', 3, '1.3'], ['21a', 2, '1.2'], ['21b', 1, '1.2'], ['22', 3, '1.6'], ['23', 3, '1.1'], ['24', 2, '1.6'], ['25', 2, '1.5']
+  ]
+};
+const SPLIT = 15;
+const PAPPER = '✏️ På papper: skriv din förklaring själv först, som på provet. Välj sedan den förklaring här som liknar din.';
+const BILDER = {"tarta.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZkAAAGZCAYAAABbpUzOAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmRmOWI2NDVlLWEzY2ItNDBjNy04MDMwLTU1YjY5NTlhN2EyMgAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoFVsGk1YuzoMpFH+fclgvdgAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6NzE3MTQ0YmYtNjYzMC00NThiLWE5MzYtOGFhZTc2NTlmMzU4bHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaDJM2QOdhS+YBid4ltJmR2sAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIBYVkh4vYGcC9Yadw+KvCJ6RQNxHT31WyysyVgV3rg6JpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2ih833kQJxzxaRu7+kFTPJOAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggLyfCRhrHNDfZ7UpszExmlufgYtIYUXdFSdzHJpoy4IdkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTpkZjliNjQ1ZS1hM2NiLTQwYzctODAzMC01NWI2OTU5YTdhMjIvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo4ZmUyODJjZi1iMzdiLTQxNTktYjBhMi1mOGM0MTZjZTQwNDByY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggFhWSHi9gZwL1hp3D4q8InpFA3EdPfVbLKzJWBXeuDomiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYINL/625fap8dQlixel1R6CxwwEChf76P+igUfy8Znvv7omN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIJRf1laHBqjduTtAKGe4l/f76F0M4wxG1FlXdH8TaMEQdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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"};
+const UALLA = [
+  { nr: 1, rubrik: ['Del I', 'Till uppgifterna i del I behöver du endast skriva svar eller motivera.'], q: 'Skriv bråken i enklaste form.', d: [
+    BR('1a', `a)&nbsp; ${br('6', '27')} =`, 2 / 9, '2/9', 'Dela täljare och nämnare med 3.'),
+    BR('1b', `b)&nbsp; ${br('18', '30')} =`, 3 / 5, '3/5', 'Dela täljare och nämnare med 6.'),
+    BR('1c', `c)&nbsp; ${br('12', '48')} =`, 1 / 4, '1/4', 'Dela täljare och nämnare med 12.')] },
+  { nr: 2, q: 'Förläng så att nämnaren blir 30.', d: [['a', 3, 5, 18], ['b', 7, 10, 21], ['c', 2, 3, 20]].map(([l, t, n, s]) => ({ id: '2' + l, h: () => `<div class="rad">${l})&nbsp; ${br(t, n)} = ${br(xs('2' + l, 0, 'Täljare'), '30')}</div>`, r: x => eq(x[0], s) ? 1 : 0, f: `${s}/30`, w: `Nämnaren gånger ${30 / n} blir 30. Täljaren ska också gånger ${30 / n}: ${t} · ${30 / n} = ${s}.`, e: x => eq(x[0], t + 30 - n) ? 'Man förlänger genom att multiplicera, inte genom att addera.' : '' })) },
+  { nr: 3, q: 'Skriv i grundpotensform.', d: [
+    GP('3a', 'a)&nbsp; 8 400 =', 8400, '8,4 · 10³', '8 400 = 8,4 · 1 000.'),
+    GP('3b', 'b)&nbsp; 270 000 =', 270000, '2,7 · 10⁵', '270 000 = 2,7 · 100 000.'),
+    GP('3c', 'c)&nbsp; fyra och en halv miljon =', 4500000, '4,5 · 10⁶', 'En miljon = 10⁶. 4,5 miljoner = 4,5 · 10⁶.')] },
+  { nr: 4, q: 'Beräkna.', d: [
+    T1('4a', 'a)&nbsp; 2<sup>4</sup> + 4<sup>2</sup> =', 32, '32', '2⁴ = 16 och 4² = 16. 16 + 16 = 32.', { e: s => eq(s[0], 16) ? 'Båda potenserna är 16. Lägg ihop dem.' : eq(s[0], 14) ? '2⁴ betyder 2 · 2 · 2 · 2, inte 2 · 4.' : '' }),
+    T1('4b', 'b)&nbsp; 10<sup>4</sup> − 10<sup>3</sup> · 3 =', 7000, '7 000', '10 000 − 3 000 = 7 000.', { c: '', e: s => eq(s[0], 27000) ? 'Multiplikation före subtraktion: 10³ · 3 = 3 000.' : '' }),
+    T1('4c', 'c)&nbsp; 5<sup>2</sup> · 10<sup>3</sup> =', 25000, '25 000', '25 · 1 000 = 25 000.', { c: '', e: s => eq(s[0], 10000) ? '5² = 25, inte 10.' : '' })] },
+  { nr: 5, q: 'Skriv bråken i blandad form.', d: [
+    BR('5a', `a)&nbsp; ${br('17', '5')} =`, 17 / 5, '3 2/5', '17 / 5 = 3, rest 2.', { blandad: true, blform: true }),
+    BR('5b', `b)&nbsp; ${br('11', '4')} =`, 11 / 4, '2 3/4', '11 / 4 = 2, rest 3.', { blandad: true, blform: true }),
+    BR('5c', `c)&nbsp; ${br('29', '6')} =`, 29 / 6, '4 5/6', '29 / 6 = 4, rest 5.', { blandad: true, blform: true })] },
+  { nr: 6, q: 'Skriv talen i bråkform.', d: [
+    BR('6a', `a)&nbsp; 2 ${br('3', '8')} =`, 19 / 8, '19/8', '2 hela = 16/8. 16/8 + 3/8 = 19/8.', { oenkelOk: true, e: (s, b) => b && lik(b.v, 5 / 8) ? 'Två hela är 2 · 8 = 16 åttondelar.' : '' }),
+    BR('6b', `b)&nbsp; 3 ${br('2', '5')} =`, 17 / 5, '17/5', '3 hela = 15/5. 15/5 + 2/5 = 17/5.', { oenkelOk: true }),
+    BR('6c', `c)&nbsp; 5 ${br('1', '4')} =`, 21 / 4, '21/4', '5 hela = 20/4. 20/4 + 1/4 = 21/4.', { oenkelOk: true })] },
+  { nr: 7, q: 'Använd siffrorna 4, 1, 0 och 7 en gång var. Skriv ett så stort tal som möjligt i grundpotensform.', d: [
+    { id: '7', h: () => `<div class="rad">${gpH('7', 0)}</div>`, r: s => eq(s[0], 4) && eq(s[1], 7) ? 1 : 0, f: '4 · 10⁷', w: '1 och 0 används i 10. Av 4 och 7 blir 4 · 10⁷ = 40 000 000 större än 7 · 10⁴ = 70 000.', e: s => eq(s[0], 7) && eq(s[1], 4) ? '7 · 10⁴ = 70 000. Prova att sätta 7 i exponenten i stället.' : '' }] },
+  { nr: 8, q: 'Vilka två tiopotenser har differensen 9 000?', d: [
+    { id: '8', h: () => `<div class="rad">10<sup>${xs('8', 0, 'Första exponenten')}</sup> − 10<sup>${xs('8', 1, 'Andra exponenten')}</sup> = 9 000</div>`, r: s => eq(s[0], 4) && eq(s[1], 3) ? 1 : 0, f: '10⁴ − 10³', w: '10 000 − 1 000 = 9 000.' }] },
+  { nr: 9, q: 'I en klass går 14 flickor och 16 pojkar. Hur stor andel av eleverna är pojkar? Svara med ett bråk i enklaste form.', d: [
+    BR('9', '', 8 / 15, '8/15', '16 av 30 elever: 16/30 = 8/15.', { e: (s, b) => b && lik(b.v, 16 / 14) ? 'Jämför med alla elever (30), inte med flickorna.' : b && lik(b.v, 7 / 15) ? 'Det är andelen flickor.' : '' })] },
+  { nr: 10, q: 'Beräkna.', d: [
+    BR('10a', `a)&nbsp; 1 − ${br('2', '9')} =`, 7 / 9, '7/9', '1 = 9/9. 9/9 − 2/9 = 7/9.'),
+    BR('10b', `b)&nbsp; ${br('5', '6')} · 4 =`, 10 / 3, '10/3 = 3 1/3', '5/6 · 4 = 20/6 = 10/3 = 3 1/3.', { blandad: true, e: (s, b) => b && lik(b.v, 5 / 24) ? 'Multiplicera täljaren med 4, inte nämnaren.' : '' }),
+    T1('10c', `c)&nbsp; ${br('6', '7')} / ${br('3', '7')} =`, 2, '2', 'Sex sjundedelar delat med tre sjundedelar: 6 / 3 = 2.', { e: s => eq(s[0], 0.5) ? 'Hur många gånger får 3/7 plats i 6/7?' : '' })] },
+  { nr: 11, q: `Vilka av divisionerna ger ett svar som är större än 1?<div style="margin-top:6px">A: ${br('3', '4')} / ${br('1', '2')} &nbsp;&nbsp; B: ${br('2', '5')} / ${br('4', '5')} &nbsp;&nbsp; C: 0,9 / ${br('3', '5')} &nbsp;&nbsp; D: ${br('1', '3')} / 0,5</div>`, tectxt: PAPPER, d: [
+    VAL('11a', '', ['A och C', 'B och D', 'A och B', 'C och D'], 0, 'A och C', 'I A och C är talet man delar större än talet man delar med.'),
+    VAL('11b', 'Förklara hur du vet det utan att räkna.', ['Talet man delar är större än talet man delar med.', 'Man delar med ett tal som är mindre än 1.', 'Division med bråk ger alltid ett svar större än 1.', 'Det andra bråket har minst nämnare.'], 0, 'Talet man delar är större än talet man delar med.', '3/4 > 1/2 och 0,9 > 3/5. I B och D är det första talet mindre.', true)] },
+  { nr: 12, q: `Vilken av beräkningarna ger det största svaret? &nbsp; A: 3 ${br('1', '4')} · ${br('1', '3')} &nbsp;&nbsp; B: 3 ${br('1', '4')} / ${br('1', '3')}`, tectxt: PAPPER, d: [
+    VAL('12a', '', ['A', 'B'], 1, 'B', 'Division med 1/3 är detsamma som multiplikation med 3.'),
+    VAL('12b', 'Hur kan du avgöra det utan att räkna?', ['Multiplikation med 1/3 gör talet mindre, men division med 1/3 gör det större.', 'Multiplikation ger alltid större svar än division.', 'Division ger alltid mindre svar.', 'Båda ger samma svar.'], 0, 'Multiplikation med 1/3 gör talet mindre, division med 1/3 gör det större.', '3 1/4 · 1/3 är en tredjedel av 3 1/4. 3 1/4 / 1/3 är tre gånger så mycket.', true)] },
+  { nr: 13, q: 'Använd siffrorna 3, 1, 1, 0 och 0 en gång var. Skriv ett bråk som ligger så nära en tredjedel som möjligt.', d: [
+    { id: '13', h: () => `<div class="rad">${br(xs('13', 0, 'Täljare'), xs('13', 1, 'Nämnare'))}</div>`, r: s => { const d = norm(s[0]) + norm(s[1]); return d.split('').sort().join('') === '00113' && eq(s[0], 31) && eq(s[1], 100) ? 1 : 0; }, f: '31/100', w: '31/100 = 0,31 ligger närmast 0,333… av de bråk man kan skriva med siffrorna.', e: s => { const d = norm(s[0]) + norm(s[1]); return d.split('').sort().join('') !== '00113' ? 'Använd alla fem siffrorna, en gång var.' : ''; } }] },
+  { nr: 14, q: 'Skriv talen i vanlig form.', d: [
+    T1('14a', 'a)&nbsp; 3,2 · 10<sup>4</sup> =', 32000, '32 000', '3,2 · 10 000 = 32 000.', { c: '' }),
+    T1('14b', 'b)&nbsp; 7 · 10<sup>6</sup> =', 7000000, '7 000 000', '7 · 1 000 000.', { c: '' })] },
+  { nr: 15, q: 'Vilket tal är störst?', d: [
+    VAL('15', '', ['2,5 · 10<sup>5</sup>', '25 · 10<sup>3</sup>', '0,3 · 10<sup>6</sup>'], 2, '0,3 · 10⁶ (= 300 000)', '250 000, 25 000 och 300 000.')] },
+  { nr: 16, rubrik: ['Del II', 'På provet ska du redovisa dina lösningar. Räkna och redovisa på papper, och skriv bara svaret här.'], q: `Beräkna ${br('5', '6')} + ${br('1', '4')} + ${br('2', '3')}. Skriv svaret i blandad form.`, d: [
+    BR('16', '', 7 / 4, '1 3/4', '10/12 + 3/12 + 8/12 = 21/12 = 1 9/12 = 1 3/4.', { blandad: true, blform: true, delv: 1, e: (s, b) => b && lik(b.v, 8 / 13) ? 'Man lägger inte ihop nämnarna. Gör om till samma nämnare (12).' : '' })] },
+  { nr: 17, q: 'Beräkna.', d: [
+    BR('17a', `a)&nbsp; ${br('3', '4')} · ${br('2', '9')} =`, 1 / 6, '1/6', '3 · 2 = 6 och 4 · 9 = 36. 6/36 = 1/6.', { oenkelOk: true }),
+    BR('17b', `b)&nbsp; ${br('5', '6')} / ${br('2', '3')} =`, 5 / 4, '1 1/4', '5/6 · 3/2 = 15/12 = 5/4 = 1 1/4.', { blandad: true, oenkelOk: true, e: (s, b) => b && lik(b.v, 5 / 9) ? 'Du har multiplicerat. Vid division vänder du på det andra bråket.' : '' })] },
+  { nr: 18, q: `Av en tårta finns ${br('3', '4')} kvar. Lisa äter ${br('2', '3')} av det som finns kvar. Hur stor andel av hela tårtan finns sedan kvar?`, fig: () => `<img src="${BILDER['tarta.png']}" alt="En tårta där tre fjärdedelar finns kvar." style="width:150px;height:auto">`, d: [
+    BR('18', '', 1 / 4, '1/4', 'Lisa äter 2/3 · 3/4 = 1/2. Kvar: 3/4 − 1/2 = 1/4.', { oenkelOk: true, e: (s, b) => b && lik(b.v, 1 / 2) ? 'Lisa äter halva tårtan. Hur mycket finns kvar av 3/4?' : b && lik(b.v, 1 / 12) ? '2/3 gäller det som finns kvar (3/4), inte hela tårtan.' : '' })] },
+  { nr: 19, q: 'Talet 4 · 10<sup>5</sup> är skrivet i grundpotensform. Vilket tal ska du addera för att exponenten 5 ska ändras till 6? Svara i grundpotensform.', d: [
+    GP('19', '', 3600000, '3,6 · 10⁶ (eller 6 · 10⁵)', 'Om faktorn 4 ska vara kvar: 4 · 10⁶ − 4 · 10⁵ = 4 000 000 − 400 000 = 3 600 000 = 3,6 · 10⁶. Det räcker också att addera 6 · 10⁵, då blir summan 1 · 10⁶.', { alt: [600000] })] },
+  { nr: 20, q: `Ella säger: ”Av mina veckopengar sparar jag en fjärdedel. Av det som är kvar lägger jag ${br('2', '5')} på godis.” Hur stor andel av veckopengen har hon sedan kvar? Svara i bråkform.`, d: [
+    BR('20', '', 9 / 20, '9/20', 'Kvar efter sparandet: 3/4. Godis: 2/5 · 3/4 = 3/10. Kvar: 3/4 − 3/10 = 15/20 − 6/20 = 9/20.', { oenkelOk: true, e: (s, b) => b && lik(b.v, 7 / 20) ? 'Godiset är 2/5 av det som är kvar (3/4), inte av hela.' : b && lik(b.v, 3 / 10) ? '3/10 är godiset. Hur mycket är kvar?' : '' })] },
+  { nr: 21, q: `En gård är 480 ha (hektar). Av gården är ${br('1', '4')} skog, ${br('1', '3')} åker och ${br('1', '6')} betesmark. Resten är myr.`, d: [
+    T1('21a', 'a)&nbsp; Hur många hektar är myr?', 120, '120 ha', 'Skog 120 ha, åker 160 ha, bete 80 ha. 480 − 360 = 120 ha.', { efter: 'ha', re: /ha$|hektar$/i, e: s => eq(s[0], 360) ? '360 ha är skog, åker och bete. Resten är myr.' : '' }),
+    BR('21b', 'b)&nbsp; Hur stor andel av gården är myr?', 1 / 4, '1/4', '3/12 + 4/12 + 2/12 = 9/12. Kvar: 3/12 = 1/4.', { oenkelOk: true })] },
+  { nr: 22, q: 'Avståndet från jorden till Jupiter är ungefär 6 · 10<sup>8</sup> km. Tänk dig att en rymdfarkost håller hastigheten 40 000 km/h. Hur lång tid skulle resan ta? Svara i år med en decimal.', d: [
+    T1('22', '', 1.7, '1,7 år', '6 · 10⁸ / 40 000 = 15 000 h = 625 dygn. 625 / 365 ≈ 1,7 år.', { efter: 'år', re: /år$/i, delv: [[1.71, 2]], e: s => eq(s[0], 15000) ? '15 000 är timmar. Räkna om till dygn och år.' : eq(s[0], 625) ? '625 är dygn. Dela med 365.' : '' })] },
+  { nr: 23, q: 'Klockan 08.00 slår två lampor om samtidigt. Den ena lampan slår om var 42:a sekund och den andra var 56:e sekund. Vad är klockan när lamporna slår om samtidigt nästa gång?', d: [
+    { id: '23', h: () => `<div class="rad">Klockan ${inp('23', 0, { c: 'xs', al: 'timme' })} . ${inp('23', 1, { c: 'xs', al: 'minut' })} . ${inp('23', 2, { c: 'xs', al: 'sekund' })} &nbsp;<span class="liten">(timme . minut . sekund)</span></div>`, r: s => eq(s[0], 8) && eq(s[1], 2) && eq(s[2], 48) ? 3 : 0, f: '08.02.48', w: 'Minsta tal som både 42 och 56 går jämnt upp i är 168. 168 s = 2 min 48 s.', e: s => eq(s[1], 39) && eq(s[2], 12) ? '42 · 56 = 2 352 s fungerar också, men det finns en tidigare gång: 168 s.' : '' }] },
+  { nr: 24, q: 'Hur många andetag tar du under ett år om du andas 16 gånger per minut? Svara i grundpotensform och avrunda faktorn till en decimal.', d: [
+    GP('24', '', 8.4e6, '8,4 · 10⁶', '16 · 60 · 24 · 365 = 8 409 600 ≈ 8,4 · 10⁶.', { delv: [8409600], e: (s, g) => g && Math.abs(g.v - 8409600) < 1 ? 'Rätt uträkning. Avrunda faktorn till en decimal: 8,4 · 10⁶.' : g && Math.abs(g.v - 23040) < 1 ? 'Det är ett dygn. Ta gånger 365.' : '' })] },
+  { nr: 25, q: 'Antalet bakterier i en odling fördubblas varje timme. Från början finns 1 000 bakterier. Hur många finns efter 10 timmar? Svara i grundpotensform och avrunda faktorn till en decimal.', d: [
+    GP('25', '', 1e6, '1,0 · 10⁶', '1 000 · 2¹⁰ = 1 000 · 1 024 = 1 024 000 ≈ 1,0 · 10⁶.', { delv: [1024000], e: (s, g) => g && Math.abs(g.v - 1024000) < 1 ? 'Rätt uträkning. Avrunda faktorn till en decimal: 1,0 · 10⁶.' : g && Math.abs(g.v - 20000) < 1 ? 'Fördubbling betyder gånger 2 tio gånger: 2¹⁰ = 1 024.' : '' })] }
+];
+const TIPS = {
+  '1.1': 'Bråk: förkorta genom att dela täljare och nämnare med samma tal, förläng genom att multiplicera. Blandad form: hur många hela får plats, och vad blir över?',
+  '1.2': 'Addition och subtraktion av bråk: gör om till samma nämnare först. Nämnarna läggs inte ihop.',
+  '1.3': 'Multiplikation av bråk: täljare gånger täljare och nämnare gånger nämnare. ”2/3 av” betyder 2/3 gånger.',
+  '1.4': 'Division av bråk: multiplicera med det inverterade bråket. Delar man med ett tal mindre än 1 blir svaret större.',
+  '1.5': 'Potenser: 2⁴ betyder 2 · 2 · 2 · 2. Räkna potenser före multiplikation och addition.',
+  '1.6': 'Tiopotenser och grundpotensform: faktorn ska vara minst 1 och mindre än 10. 10⁶ är en miljon.'
+};
+
+const U = UALLA.filter(u => DEL === 1 ? u.nr <= SPLIT : u.nr > SPLIT);
+const IDS = new Set(U.flatMap(u => u.d.map(d => d.id)));
+const T = Object.assign({}, T0, { delar: T0.delar.filter(d => IDS.has(d[0])) });
+T.avs = Object.fromEntries(Object.entries(T0.avs).filter(([a]) => T.delar.some(d => d[2] === a)));
+
+const DELAR = U.flatMap(u => u.d.map(d => Object.assign(d, { u })));
+const MAX = Object.fromEntries(T.delar.map(d => [d[0], d[1]]));
+const AVS = Object.fromEntries(T.delar.map(d => [d[0], d[2]]));
+
+// ---------- lagring ----------
+let S = { svar: {}, forsta: null, sist: null, forsok: 0, rattad: false };
+try { const r = JSON.parse(localStorage.getItem(NYCKEL)); if (r && r.svar) S = Object.assign(S, r); } catch (e) {}
+const spara = () => { try { localStorage.setItem(NYCKEL, JSON.stringify(S)); } catch (e) {} };
+
+// ---------- rendering ----------
+const app = document.getElementById('app');
+function kortHtml(u) {
+  return `${u.rubrik ? `<h2 class="del">${u.rubrik[0]}</h2><p class="del-sub">${u.rubrik[1]}</p>` : ''}<section class="kort" id="u${u.nr}" data-nr="${u.nr}"><div class="fh"><span class="nr">${u.nr}</span><div class="fq">${u.q}</div><span class="pts">(${u.d.reduce((a, d) => a + MAX[d.id], 0)} p)</span></div>
+    <div class="innehall">${u.tectxt ? `<p class="liten" style="margin:4px 0 6px">${u.tectxt}</p>` : ''}${u.fig ? `<figure>${u.fig()}</figure>` : ''}${u.d.map(d => `<div class="del" data-d="${d.id}">${d.h()}<div class="fbplats"></div></div>`).join('')}</div></section>`;
+}
+function rita() {
+  app.innerHTML = `<div class="hero"><h1>Övningsprov kapitel 1 – del II</h1><p>Tal · Åk 8 · Del ${DEL === 1 ? 'I' : 'II'} · ${U.length} uppgifter · ${T.delar.reduce((a, d) => a + d[1], 0)} poäng</p><p>Samma uppgifter som i det tryckta övningsprovet, men några ser lite annorlunda ut här så att datorn kan rätta dem. Rätta själv och se vad du behöver träna mer på.</p></div>
+    <div class="trycktips"><b>📄 Använd det tryckta övningsprovet också.</b> Provet görs på papper. Räkna och skriv dina lösningar på papper, precis som på provet. Skriv sedan bara svaret här och rätta. <b>Obs!</b> I några uppgifter väljer du här en förklaring i stället för att skriva den. På provet skriver du förklaringen själv, så skriv den på papper först.</div>
+    <div class="info"><span aria-hidden="true">🔒</span><span><b>Dina svar sparas bara i den här webbläsaren.</b> Ingenting skickas någonstans, inte heller till läraren. Du kan stänga sidan och fortsätta senare på samma dator.</span></div>
+    <div id="resultat"></div>
+    ${U.map(kortHtml).join('')}
+    <div class="slut" id="slut"></div>
+    <div style="text-align:center"><button class="lank" id="radera" type="button">Radera allt på den här datorn</button></div>`;
+  document.body.insertAdjacentHTML('beforeend', '');
+  // återställ svar
+  for (const d of DELAR) (S.svar[d.id] || []).forEach((v, k) => {
+    if (v == null || v === '') return;
+    const els = app.querySelectorAll(`[data-p="${d.id}"][data-k="${k}"]`);
+    els.forEach(el => { if (el.type === 'radio') el.checked = el.value === String(v); else el.value = v; });
+  });
+  koppla();
+  if (S.rattad) visaRattning(); else { visaSlut(); uppdatera(); }
+}
+function las(id) {
+  const ut = [];
+  app.querySelectorAll(`[data-p="${id}"]`).forEach(el => {
+    const k = +el.dataset.k;
+    if (el.type === 'radio') { if (el.checked) ut[k] = el.value; else if (ut[k] === undefined) ut[k] = ''; }
+    else ut[k] = el.value.trim();
+  });
+  return ut;
+}
+const besvarad = u => u.d.every(d => { const s = las(d.id), opt = new Set([...app.querySelectorAll(`[data-p="${d.id}"][data-valfri]`)].map(e => +e.dataset.k)); return s.length && s.every((v, k) => opt.has(k) || (v !== '' && v != null)); });
+function uppdatera() {
+  let n = 0;
+  for (const u of U) { const b = besvarad(u); if (b) n++; app.querySelector('#u' + u.nr).classList.toggle('klar', b); }
+  const st = document.getElementById('status');
+  if (st) { st.querySelector('small').textContent = `${n} av ${U.length} uppgifter besvarade`; st.querySelector('.bar i').style.width = (n / U.length * 100) + '%'; }
+  return n;
+}
+function koppla() {
+  app.querySelectorAll('[data-p]').forEach(el => {
+    const h = () => { S.svar[el.dataset.p] = las(el.dataset.p); spara(); uppdatera(); };
+    el.addEventListener(el.type === 'radio' ? 'change' : 'input', h);
+  });
+  // knappar för − · ( ) x: skriver i den senast valda rutan i samma uppgift (mobilens sifferknappar saknar dem)
+  app.querySelectorAll('.kort').forEach(k => {
+    let sist = null;
+    k.querySelectorAll('input.svar').forEach(i => i.addEventListener('focus', () => sist = i));
+    k.querySelectorAll('.tecken button').forEach(b => {
+      b.onpointerdown = e => e.preventDefault();
+      b.onclick = () => {
+        const i = sist || k.querySelector('input.svar'); if (!i || i.disabled) return;
+        const a = i.selectionStart ?? i.value.length, z = i.selectionEnd ?? a;
+        i.value = i.value.slice(0, a) + b.dataset.t + i.value.slice(z);
+        i.focus(); i.setSelectionRange(a + 1, a + 1); i.dispatchEvent(new Event('input'));
+      };
+    });
+  });
+  document.getElementById('radera').onclick = function () {
+    if (this.dataset.s !== '1') { this.dataset.s = '1'; this.textContent = 'Är du säker? Klicka igen för att radera dina svar och ditt resultat.'; return; }
+    try { localStorage.removeItem(NYCKEL); } catch (e) {}
+    S = { svar: {}, forsta: null, sist: null, forsok: 0, rattad: false }; rita(); scrollTo(0, 0);
+  };
+}
+function visaSlut(varna) {
+  const ej = U.filter(u => !besvarad(u)).map(u => u.nr);
+  document.getElementById('slut').innerHTML = `<p><b>Klar?</b> När du rättar ser du dina rätt och fel och vad du behöver träna mer på.</p>
+    ${varna && ej.length ? `<div class="varning">Du har inte svarat helt på ${ej.length === 1 ? 'uppgift' : 'uppgifterna'} <b>${ej.join(', ')}</b>.<div class="knappar" style="justify-content:flex-start"><button class="knapp sek" id="tillbaka" type="button">Gå till uppgift ${ej[0]}</button><button class="knapp" id="anda" type="button">Rätta ändå</button></div></div>`
+      : `<div class="knappar"><button class="knapp" id="ratta" type="button">Rätta provet</button></div>`}`;
+  if (!document.getElementById('status')) document.body.insertAdjacentHTML('beforeend', `<div class="status" id="status"><div class="wrap"><div class="prog"><small></small><div class="bar"><i></i></div></div><button class="knapp" type="button" id="ratta2">Rätta provet</button></div></div>`);
+  const g = () => { if (U.every(besvarad)) ratta(); else { visaSlut(true); document.getElementById('slut').scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
+  const r = document.getElementById('ratta'); if (r) r.onclick = g;
+  document.getElementById('ratta2').onclick = g;
+  const t = document.getElementById('tillbaka'); if (t) t.onclick = () => { const k = document.getElementById('u' + ej[0]); k.scrollIntoView({ behavior: 'smooth', block: 'start' }); const i = k.querySelector('input,label'); i && i.focus({ preventScroll: true }); };
+  const a = document.getElementById('anda'); if (a) a.onclick = ratta;
+}
+function poang() { return T.delar.map(([id]) => { const d = DELAR.find(x => x.id === id); return Math.min(d.r(S.svar[id] || las(id)), MAX[id]); }); }
+function ratta() {
+  for (const d of DELAR) S.svar[d.id] = las(d.id);
+  const p = poang();
+  S.forsok++;
+  S.sist = { p, dag: MK.dagNu() };
+  if (!S.forsta) S.forsta = { p, dag: MK.dagNu() };
+  S.rattad = true; spara();
+  visaRattning();
+  document.getElementById('resultat').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+const tipsFel = (d, id) => { const t = d.e && d.e(S.svar[id] || []); return t ? `<span class="why vf">💡 ${t}</span>` : ''; };
+const fmt = n => String(n).replace('-', '−');
+function visaRattning() {
+  const st = document.getElementById('status'); if (st) st.remove();
+  app.querySelectorAll('[data-p]').forEach(el => el.disabled = true);
+  app.querySelectorAll('.tecken').forEach(el => el.style.display = 'none');
+  const p = S.sist.p, summa = p.reduce((a, b) => a + b, 0), max = T.delar.reduce((a, d) => a + d[1], 0);
+  // återkoppling per deluppgift
+  T.delar.forEach(([id], i) => {
+    const d = DELAR.find(x => x.id === id), m = MAX[id], f = p[i];
+    const cls = f === m ? 'ok' : f ? 'halv' : 'nej';
+    const txt = f === m ? `✓ Rätt` : f ? `Delvis rätt` : `✗ Inte rätt`;
+    app.querySelector(`[data-d="${id}"] .fbplats`).innerHTML = `<div class="fb ${cls}"><span class="m">${txt} · ${f} av ${m} p</span>${f === m ? (d.alltid ? `<span class="why">${d.alltid}</span>` : '') : ` &nbsp;Rätt svar: <b>${d.f}</b>${tipsFel(d, id)}<span class="why">${d.w}</span>`}</div>`;
+  });
+  // per avsnitt
+  const per = {};
+  T.delar.forEach(([id, m, a], i) => { per[a] = per[a] || [0, 0]; per[a][0] += p[i]; per[a][1] += m; });
+  const avsRader = Object.keys(T.avs).map(a => `<b>${a} ${T.avs[a]}</b><div class="bar"><i style="width:${per[a][0] / per[a][1] * 100}%"></i></div><span class="n">${per[a][0]}/${per[a][1]}</span>`).join('');
+  const svaga = Object.keys(T.avs).filter(a => per[a][0] < per[a][1]).sort((a, b) => per[a][0] / per[a][1] - per[b][0] / per[b][1]);
+  const felUppg = a => U.filter(u => u.d.some(d => AVS[d.id] === a && p[T.delar.findIndex(x => x[0] === d.id)] < MAX[d.id])).map(u => `<a href="#u${u.nr}">${u.nr}</a>`).join(', ');
+  const tips = svaga.length ? `<div class="trana"><h3>Det här kan du träna på</h3><ul>${svaga.map(a => `<li><b>${a} ${T.avs[a]}</b> (uppgift ${felUppg(a)}). ${TIPS[a]}</li>`).join('')}</ul>
+      <p class="liten" style="margin-top:8px">Titta på <b>Lektioner</b> för avsnitten och träna mer i <b>Interaktiva övningar</b>.</p></div>`
+    : `<div class="trana"><h3>Starkt jobbat! 🎉</h3><p style="margin:0">Du klarade allt. Vill du ha mer utmaning? Prova <b>Utmana dig</b> och <b>Nå toppen</b>.</p></div>`;
+  const omText = S.forsok > 1 ? `<p class="liten">Det här är ditt försök ${S.forsok}. Första gången fick du ${S.forsta.p.reduce((a, b) => a + b, 0)} av ${max} poäng.</p>` : '';
+  document.getElementById('resultat').innerHTML = `<section class="res" aria-live="polite"><h2>Ditt resultat</h2>
+    <div class="stor">${summa}<small> av ${max} poäng</small></div>${omText}
+    <div class="resgrid"><div><h3 style="margin:10px 0 0;font-size:17px">Per avsnitt</h3><div class="avs">${avsRader}</div></div><div>${tips}</div></div>
+    <p class="liten">Titta på dina svar nedanför. Där ser du rätt svar och en förklaring till det du inte klarade. Jämför med dina lösningar på papper.</p>
+    <div class="knappar"><a class="knapp sek" href="#u1" style="text-decoration:none">Se dina svar</a><button class="knapp sek" id="om" type="button">Gör om provet</button></div></section>`;
+  document.getElementById('om').onclick = () => { S.svar = {}; S.rattad = false; spara(); rita(); scrollTo(0, 0); };
+  document.getElementById('slut').innerHTML = `<p>Du har rättat provet. Ditt resultat och vad du kan träna på finns <a href="#resultat">högst upp</a>.</p>`;
+}
+rita();
+})();
+</script>
+</body></html>
