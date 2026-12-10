@@ -128,9 +128,11 @@ function kommentar(s, r) {
   return "Det här tränar du på i Öva. Du klarar det!";
 }
 const UTMANA = "";
+const ENLEKTION = false;
 const lnk = (u, t) => u ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : `<b>${t}</b>`;
 function rek(a, ratt) {
   const kap = String(a.nr).split(".")[0];
+  if (ENLEKTION && ratt === a.mal.length) return `<b>Tips:</b> Du klarade allt i ${a.nr}! Gå vidare till nästa lektion. När du gjort alla lektionerna kan du prova ${lnk("trygg-start-kapitel-" + kap + ".html", "Hur säker är jag? för hela kapitlet")}.`;
   if (ratt === a.mal.length) return `<b>Tips:</b> Du klarade allt i ${a.nr}! Är du redo för nästa steg? Prova ${lnk("kapitel-" + kap + ".html", "Hur säker är jag? 1")} för kapitel ${kap}.`;
   return `<b>Tips:</b> Träna med ${lnk("../trygg-start-ova-" + a.nr + ".html", "Öva " + a.nr + " " + a.namn)}` + (a.ts ? ` och läs i ${lnk(a.ts, "Trygg start-häftet")}.` : ".");
 }
@@ -194,12 +196,13 @@ function kollaVal() {
 document.getElementById("lk").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
   valda.has(b.dataset.nr) ? valda.delete(b.dataset.nr) : valda.add(b.dataset.nr); kollaVal(); });
 document.getElementById("alla").onclick = () => { if (valda.size === DATA.length) valda.clear(); else DATA.forEach(a => valda.add(a.nr)); kollaVal(); };
-document.getElementById("starta").onclick = () => {
+function starta() {
   DATA = DATA.filter(a => valda.has(a.nr)); tot = DATA.reduce((s, a) => s + a.mal.length, 0);
   ["val", "starta"].forEach(i => document.getElementById(i).classList.add("dold"));
   ["del1", "till2", "kvar"].forEach(i => document.getElementById(i).classList.remove("dold"));
   del1(); window.scrollTo({ top: 0 });
-};
+}
+document.getElementById("starta").onclick = starta;
 function las(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(t.replace(/−/g, " minus ").replace(/·/g, " gånger ").replace(/\//g, " delat med ")); u.lang = "sv-SE"; u.rate = 0.9; speechSynthesis.speak(u); }
 function bråkText(el) { const c = el.cloneNode(true); c.querySelectorAll(".br").forEach(b => { const [t, n] = b.children; b.textContent = ` ${t.textContent} ${({2:"halvor",3:"tredjedelar",4:"fjärdedelar",10:"tiondelar"})[+n.textContent] || ("delat med " + n.textContent)} `; }); c.querySelectorAll("i,.stod,.led").forEach(x => x.remove()); return c.textContent; }
@@ -210,5 +213,6 @@ document.getElementById("del2").addEventListener("click", e => {
     las(bråkText(f.querySelector(".q")) + ". " + alt); }
 });
 if (!window.speechSynthesis) document.head.insertAdjacentHTML("beforeend", "<style>.las{display:none}</style>");
+if (ENLEKTION) { valda.add(DATA[0].nr); starta(); }
 kollaVal();
 </script></body></html>
