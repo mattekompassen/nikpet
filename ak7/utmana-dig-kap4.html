@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Utmana dig kapitel 4 interaktiv – åk 7 – Mattekompassen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../bilder/kompass-liten.png">
+<link rel="apple-touch-icon" href="../bilder/appikon/ikon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#F4F3EF">
+<style>
+
+:root{--ink:#3A6D5A;--main:#5A8D7A;--l:#86C7AA;--vl:#E2F4EA;--w:#F1FAF5;--ram:#BFE6D2;--bg:#E8F0E9;--txt:#1E2B3A;--mut:#5B6472;
+--ok:#256B4C;--okbg:#E3F3EA;--okram:#9FD1B6;--nej:#A3241C;--nejbg:#FBE9E7;--nejram:#EDB3AC;--halv:#7A5A00;--halvbg:#FFF4D6;--halvram:#EBCF83}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.topp{background:#fff;border-bottom:1px solid var(--ram)}
+header.topp .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+.logo{display:flex;align-items:center;gap:9px;color:var(--txt);text-decoration:none;font-weight:800;font-size:17px}
+.logo img{width:30px;height:30px}
+.logo small{display:block;font-weight:500;font-size:12px;color:var(--mut);margin-top:-3px}
+.tag{font-size:13.5px;font-weight:700;color:var(--ink);background:var(--vl);border:1px solid var(--ram);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.hero{background:linear-gradient(115deg,var(--ink) 0%,var(--main) 100%);color:#fff;border-radius:20px;padding:22px 24px;margin:20px 0 8px}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:30px;line-height:1.15;margin:0 0 6px}
+.hero p{margin:4px 0;opacity:.95;font-size:16px}
+.info{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--ram);border-radius:14px;padding:12px 16px;margin:12px 0 4px;font-size:15px;color:var(--mut)}
+.info b{color:var(--txt)}
+h2.del{font-family:Fraunces,Georgia,serif;font-size:22px;margin:22px 0 2px;color:var(--ink)}
+.del-sub{margin:0 0 6px;color:var(--mut);font-style:italic;font-size:15px}
+.kort{background:#fff;border:1px solid var(--ram);border-radius:16px;padding:16px 20px 18px;margin:14px 0;position:relative}
+.kort.klar{border-color:var(--l)}
+.fh{display:flex;gap:12px;align-items:flex-start}
+.nr{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--vl);color:var(--ink);font-weight:800;font-size:16px;border:1px solid var(--ram)}
+.kort.klar .nr{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fq{flex:1;padding-top:4px}
+.pts{flex:none;font-size:13px;color:var(--mut);padding-top:7px;white-space:nowrap}
+.innehall{margin-left:46px}
+.del-d{margin:12px 0 0}
+.rad{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+input.svar{font:inherit;font-size:17px;width:7.5em;padding:6px 10px;border:2px solid var(--ram);border-radius:10px;background:var(--w);color:var(--txt)}
+input.svar.bred{width:15em;max-width:100%}
+input.svar.sm{width:4.6em;text-align:center;padding:6px 4px}
+input.svar.xs{width:2.8em;text-align:center;padding:5px 2px}
+.gp{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.gp sup{margin-left:-3px}
+sup input.svar.xs{width:2.4em;font-size:14px;padding:2px;position:relative;top:-12px}
+.bl{display:inline-flex;align-items:center;gap:4px}
+.bl .br input{margin:2px 0}
+.trycktips{background:#fff;border:2px solid var(--l);border-radius:14px;padding:12px 16px;margin:12px 0 4px;font-size:15.5px}
+.trycktips b{color:var(--ink)}
+input.svar:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px var(--vl);background:#fff}
+input.svar:disabled{opacity:1;color:var(--txt);background:#F6F3F4;border-color:#E2DADD}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.opts.lod{flex-direction:column;align-items:stretch}
+.opt{position:relative;display:flex;align-items:center;gap:8px;border:2px solid var(--ram);background:var(--w);border-radius:12px;padding:7px 14px;cursor:pointer;font-weight:500;min-height:44px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:hover{border-color:var(--l)}
+.opt:has(input:focus-visible){box-shadow:0 0 0 3px var(--vl);border-color:var(--main)}
+.opt:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.opt:has(input:disabled){cursor:default}
+.opt .bok{font-weight:800}
+.liten{font-size:14.5px;color:var(--mut);margin:10px 0 2px}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}
+.br>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+figure{margin:10px 0 4px}
+figure svg{display:block;max-width:100%;height:auto}
+svg .g{stroke:#D9E7F0;stroke-width:1}
+svg .ax{stroke:#2B3440;stroke-width:1.6;fill:none}
+svg text{font:12px Inter,system-ui,sans-serif;fill:#3A4350}
+svg .lbl{font-weight:700;fill:var(--ink);font-size:14px}
+table.tab{border-collapse:collapse;margin:6px 0}
+table.tab td,table.tab th{border:1.5px solid #C9BFC3;padding:6px 12px;text-align:center;min-width:52px}
+table.tab th{background:var(--vl);color:var(--ink)}
+.tecken{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.tecken button{font:inherit;font-weight:700;font-size:18px;min-width:44px;height:40px;border-radius:10px;border:2px solid var(--ram);background:#fff;color:var(--ink);cursor:pointer}
+.tecken button:active{background:var(--vl)}
+.tecken span{font-size:13.5px;color:var(--mut)}
+.fb{margin:10px 0 0;padding:10px 14px;border-radius:12px;font-size:15.5px;border:1px solid}
+.fb.ok{background:var(--okbg);border-color:var(--okram)}
+.fb.nej{background:var(--nejbg);border-color:var(--nejram)}
+.fb.halv{background:var(--halvbg);border-color:var(--halvram)}
+.fb .m{font-weight:800}
+.fb.ok .m{color:var(--ok)} .fb.nej .m{color:var(--nej)} .fb.halv .m{color:var(--halv)}
+.fb .why{color:var(--mut);display:block;margin-top:2px}
+.fb .vf{color:var(--txt);font-weight:600}
+.slut{background:#fff;border:1px solid var(--ram);border-radius:16px;padding:18px 20px;margin:20px 0 10px;text-align:center}
+.slut p{margin:0 0 10px}
+.varning{background:var(--halvbg);border:1px solid var(--halvram);border-radius:12px;padding:10px 14px;margin:10px 0;text-align:left}
+.knapp{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:12px 22px;background:var(--ink);color:#fff;cursor:pointer;min-height:48px}
+.knapp:hover{filter:brightness(1.08)}
+.knapp.sek{background:#fff;color:var(--ink);border:2px solid var(--ram)}
+.knappar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.lank{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:8px}
+.status{position:sticky;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--ram);backdrop-filter:blur(6px);z-index:5}
+.status .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.prog{flex:1;max-width:340px}
+.prog small{display:block;font-size:13.5px;color:var(--mut);font-weight:600}
+.bar{height:8px;background:var(--vl);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--main);border-radius:99px;transition:width .3s}
+.status .knapp{padding:9px 18px;min-height:42px;font-size:15.5px}
+/* resultat */
+.res{background:#fff;border:2px solid var(--l);border-radius:20px;padding:20px 22px;margin:20px 0}
+.res h2{font-family:Fraunces,Georgia,serif;font-size:26px;margin:0 0 4px;color:var(--ink)}
+.stor{font-family:Fraunces,Georgia,serif;font-size:46px;font-weight:700;color:var(--ink);line-height:1}
+.stor small{font-size:22px;color:var(--mut)}
+.resgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;margin-top:14px}
+.avs{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:4px 10px;align-items:center;font-size:15.5px;margin-top:8px}
+.avs .bar{height:10px;margin:0}
+.avs b{font-weight:600}
+.avs span.n{text-align:right;font-weight:700;color:var(--ink)}
+.trana{background:var(--w);border:1px solid var(--ram);border-radius:14px;padding:12px 16px;margin-top:10px}
+.trana h3{margin:0 0 6px;font-size:17px}
+.trana ul{margin:0;padding-left:20px}
+.trana li{margin:6px 0;font-size:15.5px}
+.trana a{color:var(--ink);font-weight:600}
+.kod{display:none;background:var(--vl);border:2px dashed var(--l);border-radius:16px;padding:14px 16px;text-align:center}
+.kod h3{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.kod .k{font:700 26px/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--txt);margin:8px 0;word-break:break-all;user-select:all}
+.kod p{font-size:14.5px;color:var(--mut);margin:6px 0}
+.kod .knapp{padding:9px 18px;min-height:42px;font-size:15.5px}
+footer{color:var(--mut);font-size:13.5px;text-align:center;padding:26px 16px 40px}
+@media (max-width:700px){
+  body{font-size:16px}
+  .hero h1{font-size:25px}
+  .hero{padding:18px}
+  .kort{padding:14px 14px 16px}
+  .innehall{margin-left:0}
+  .resgrid{grid-template-columns:1fr}
+  .avs{grid-template-columns:minmax(0,1fr) 80px 44px}
+  .kod .k{font-size:22px}
+  .tag{display:none}
+}
+@media (max-width:520px){table.tab{font-size:14px}main table.tab td,main table.tab th{padding:4px 5px;min-width:34px}.tab input.svar.sm{width:3.4em}}
+
+/* tillägg för övningsläget */
+.tagg{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--vl);border:1px solid var(--ram);border-radius:999px;padding:1px 9px;margin-bottom:4px}
+h2.avsnitt{font-family:Fraunces,Georgia,serif;font-size:23px;margin:30px 0 0;color:var(--ink);padding-bottom:4px;border-bottom:2px solid var(--ram)}
+.kort.klar.direkt{border-color:var(--okram)}
+.kort.klar.direkt .nr{background:var(--ok);border-color:var(--ok)}
+.kort.klar.hjalp .nr{background:var(--halv);border-color:var(--halv)}
+.verktyg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.verktyg .knapp{padding:8px 18px;min-height:42px;font-size:15.5px}
+.verktyg .knapp.sek{padding:6px 14px}
+.led{display:none;background:#FFF9E8;border:1px solid var(--halvram);border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:15.5px}
+.led.syns{display:block}
+.del.ok input.svar{border-color:var(--okram);background:var(--okbg)}
+.del.fel input.svar{border-color:var(--nejram)}
+.mini{font-size:14px;color:var(--mut);margin:8px 0 0}
+.pris{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.pris span{display:inline-flex;flex-direction:column;align-items:center;min-width:110px;background:var(--w);border:2px solid var(--ram);border-radius:12px;padding:8px 12px;font-weight:600}
+.pris span i{font-style:normal;font-size:28px;line-height:1.2}
+.pris span b{color:var(--ink);font-size:17px}
+.hand{font-family:"Comic Sans MS","Segoe Print",cursive;background:#FFFDF5;border:1px dashed #D8CFA8;border-radius:10px;padding:8px 14px;display:inline-block;line-height:1.7}
+.tva{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+.mitt{text-align:center;font-size:19px;margin:10px 0}
+table.magi td{width:52px;height:46px;padding:2px}
+table.magi input.svar.xs{width:2.9em}
+</style></head><body>
+<header class="topp"><div class="wrap"><span class="logo"><img src="../bilder/kompass-liten.png" alt="" onerror="this.remove()"><span>Mattekompassen<small>Örtagårdsskolan 7–9</small></span></span><span class="tag">Åk 7 · Kapitel 4 · Utmana dig</span></div></header>
+<main class="wrap" id="app"></main>
+<footer>Mattekompassen · Örtagårdsskolan 7–9</footer>
+<script>
+(() => {
+const TYP = 'utm', NYCKEL = 'mk-ova-utm-ak7-kap4';
+const MAX = new Proxy({}, { get: () => 1 });
+// ---------- rättningshjälpare (samma som i de interaktiva övningsproven) ----------
+
+const norm = v => String(v ?? '').replace(/[\s ]/g, '').replace(/[−–]/g, '-');
+function tal(v) {
+  let s = norm(v).replace(/^[a-zåäö]=/i, '').replace(/(kr|%|m\/s|procentenheter|procent|st)$/i, '').replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+const eq = (v, x) => Math.abs(tal(v) - x) < 1e-9;
+const NUM = /^[+-]?(\d+\.?\d*|\.\d+)$/;
+function linjar(v) {
+  let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/[·*×⋅]/g, '').replace(/^y=/, '').replace(/=y$/, '');
+  if (!s || !/^[-+0-9.x]+$/.test(s)) return null;
+  let k = 0, m = 0;
+  for (const t of s.match(/[+-]?[^+-]+/g) || []) {
+    if (t.endsWith('x')) { let c = t.slice(0, -1); if (c === '' || c === '+') c = '1'; if (c === '-') c = '-1'; if (!NUM.test(c)) return null; k += parseFloat(c); }
+    else { if (!NUM.test(t)) return null; m += parseFloat(t); }
+  }
+  return { k, m };
+}
+function rakna(s) {
+  let i = 0; const p = () => s[i];
+  const num = () => { const m = /^(\d+(\.\d+)?|\.\d+)/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return parseFloat(m[0]); };
+  const fak = () => { if (p() === '-') { i++; return -fak(); } if (p() === '(') { i++; const v = sum(); if (p() !== ')') throw 0; i++; return v; } return num(); };
+  const prod = () => { let v = fak(); while (p() === '*' || p() === '/') { const o = s[i++], w = fak(); v = o === '*' ? v * w : v / w; } return v; };
+  const sum = () => { let v = prod(); while (p() === '+' || p() === '-') { const o = s[i++], w = prod(); v = o === '+' ? v + w : v - w; } return v; };
+  const v = sum(); if (i !== s.length) throw 0; return v;
+}
+const inp = (id, k, o = {}) => `<input class="svar ${o.c || ''}" data-p="${id}" data-k="${k}" inputmode="${o.mode || 'decimal'}" autocomplete="off" spellcheck="false" aria-label="${o.al || 'Svar'}"${o.ph ? ` placeholder="${o.ph}"` : ''}>`;
+const val = (id, k, alt, lod) => `<div class="opts${lod ? ' lod' : ''}" role="radiogroup">${alt.map((a, i) => `<label class="opt"><input type="radio" name="${id}-${k}" value="${i}" data-p="${id}" data-k="${k}"><span>${a}</span></label>`).join('')}</div>`;
+const br = (t, n) => `<span class="br"><span>${t}</span><span>${n}</span></span>`;
+const tecken = (t, txt) => `<div class="tecken">${t.map(c => `<button type="button" data-t="${c}" aria-label="Skriv ${c}">${c}</button>`).join('')}${txt ? `<span>${txt}</span>` : ''}</div>`;
+const JANEJ = ['Ja', 'Nej'];
+
+// ---------- generiska hjälpare för uppgifter ----------
+const unit = (v, re) => tal(String(v ?? '').replace(re, '').trim());
+const xs = (id, k, al) => inp(id, k, { c: 'xs', al });
+const blandad = (id, k, al) => `<span class="bl">${xs(id, k, al + ', heltal').replace('<input', '<input data-valfri')}<span class="br"><span>${xs(id, k + 1, al + ', täljare')}</span><span>${xs(id, k + 2, al + ', nämnare')}</span></span></span>`;
+const sgd = (a, b) => b ? sgd(b, a % b) : Math.abs(a);
+function bl(s, k) { // blandad form -> {v, enkel}
+  const h = s[k] === '' || s[k] == null ? 0 : tal(s[k]), t = tal(s[k + 1]), n = tal(s[k + 2]);
+  if ([h, t, n].some(isNaN) || !n) return null;
+  return { v: h + t / n, enkel: sgd(t, n) === 1 && t < n };
+}
+function uttr(v) {
+  let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/(kr|cm|st)$/, '').replace(/[·*×⋅]/g, '');
+  if (/^\(.*\)$/.test(s) && !/\).*\(/.test(s)) s = s.slice(1, -1);
+  if (!s || !/^[-+0-9.a-z]+$/.test(s)) return null;
+  const ut = {};
+  for (const t of s.match(/[+-]?[^+-]+/g) || []) {
+    const m = /^([+-]?)(\d*\.?\d*)([a-z]?)$/.exec(t); if (!m || (m[2] === '' && !m[3])) return null;
+    const c = (m[1] === '-' ? -1 : 1) * (m[2] === '' ? 1 : parseFloat(m[2])); if (isNaN(c)) return null;
+    ut[m[3]] = (ut[m[3]] || 0) + c;
+  }
+  return ut;
+}
+const lika = (v, mal) => { const u = uttr(v); if (!u) return false; const k = new Set([...Object.keys(u), ...Object.keys(mal)]); for (const n of k) if (Math.abs((u[n] || 0) - (mal[n] || 0)) > 1e-9) return false; return true; };
+// uttrycksruta: X(id, fore, {x: 3, '': 4}, facit, förklaring, {e})
+const X = (id, fore, mal, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: o.c ?? 'bred', mode: 'text', al: o.al || 'Uttryck' })}${o.efter ? ' ' + o.efter : ''}</div>`, r: s => lika(s[0], mal) ? MAX[id] : 0, f, w, e: o.e });
+// allmänt uttryck: räknas ut numeriskt i några punkter (tillåter x², x^2, 3x, 2(x+1), x/5, ab)
+function uttrV(v, vars, re) {
+  let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/[·×⋅*]/g, '*').replace(/²/g, '^2').replace(/³/g, '^3').replace(/:/g, '/');
+  if (re) s = s.replace(re, '');
+  if (!s || !/^[-+*/^().0-9a-zåäö]+$/.test(s)) return NaN;
+  let i = 0; const p = () => s[i];
+  const atom = () => { const c = p(); if (c === '(') { i++; const v = sum(); if (p() !== ')') throw 0; i++; return v; } const m = /^(\d+(\.\d+)?|\.\d+)/.exec(s.slice(i)); if (m) { i += m[0].length; return parseFloat(m[0]); } if (c && /[a-z]/.test(c) && c in vars) { i++; return vars[c]; } throw 0; };
+  const pot = () => { let b = atom(); if (p() === '^') { i++; b = Math.pow(b, fak()); } return b; };
+  const fak = () => { if (p() === '-') { i++; return -fak(); } if (p() === '+') { i++; return fak(); } return pot(); };
+  const prod = () => { let v = fak(); for (;;) { const c = p(); if (c === '*' || c === '/') { i++; const w = fak(); v = c === '*' ? v * w : v / w; } else if (c && /[0-9a-z.(]/.test(c)) v *= pot(); else return v; } };
+  const sum = () => { let v = prod(); while (p() === '+' || p() === '-') { const o = s[i++], w = prod(); v = o === '+' ? v + w : v - w; } return v; };
+  try { const r = sum(); return i === s.length ? r : NaN; } catch (e) { return NaN; }
+}
+const PUNKTER = [[1.7, 2.3, .6, 3.1], [-2.4, .9, 1.3, -.7], [3.3, -1.1, 2.2, 1.9]];
+const samma = (v, fn, nv, re) => PUNKTER.every(pt => { const o = {}; nv.forEach((c, k) => o[c] = pt[k]); const a = uttrV(v, o, re), b = fn(o); return isFinite(a) && Math.abs(a - b) < 1e-6 * (1 + Math.abs(b)); });
+function forenklat(v, n, re) { // högst n termer, inga parenteser, ingen variabel två gånger i samma term
+  let s = norm(v).toLowerCase(); if (re) s = s.replace(re, '');
+  if (/[()]/.test(s)) return false;
+  const t = s.replace(/^[-+]/, '').split(/[-+]/);
+  return t.length <= n && t.every(x => { const l = x.replace(/\^\d+/g, '').match(/[a-z]/g) || []; return new Set(l).size === l.length; });
+}
+// XU(id, fore, o => värde, ['x'], facit, förklaring, {enkel: antal termer, halv: poäng om rätt men ej förenklat, re, efter, c, e})
+const XU = (id, fore, fn, nv, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: o.c ?? 'bred', mode: 'text', al: o.al || 'Uttryck' })}${o.efter ? ' ' + o.efter : ''}</div>`,
+  r: s => !samma(s[0], fn, nv, o.re) ? 0 : (!o.enkel || forenklat(s[0], o.enkel, o.re)) ? MAX[id] : (o.halv ?? 0), f, w,
+  e: s => samma(s[0], fn, nv, o.re) && o.enkel && !forenklat(s[0], o.enkel, o.re) ? 'Rätt värde, men förenkla så långt det går.' : (o.e ? o.e(s) : '') });
+const T1 = (id, fore, svar, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: o.c || 'sm', mode: o.mode })}${o.efter ? ' ' + o.efter : ''}</div>`, r: s => { const v = o.re ? unit(s[0], o.re) : s[0]; if (eq(v, svar)) return MAX[id]; const d = (o.delv || []).find(([x]) => eq(v, x)); return d ? d[1] : 0; }, f, w, e: o.e });
+const VAL = (id, fore, alt, ratt, f, w, lod, e) => ({ id, h: () => `${fore ? `<div class="del-d">${fore}</div>` : ''}${val(id, 0, alt, lod)}`, r: s => +s[0] === ratt ? 1 : 0, f, w, e });
+
+// bråk- och grundpotensrutor
+const bråk = (id, k, al) => br(xs(id, k, al + ', täljare'), xs(id, k + 1, al + ', nämnare'));
+const bv = (s, k) => { const t = tal(s[k]), n = tal(s[k + 1]); return isNaN(t) || isNaN(n) || !n ? null : { v: t / n, enkel: sgd(t, n) === 1 }; };
+const lik = (a, b) => Math.abs(a - b) < 1e-9;
+// bråkuppgift: enkel = måste vara förkortat; tillåter heltal i blandad form om blandad=true
+const BR = (id, fore, v, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${o.blandad ? blandad(id, 0, 'Svar') : bråk(id, 0, 'Svar')}</div>${o.blandad ? '<p class="liten">Lämna heltalsrutan tom om du inte behöver den.</p>' : ''}`,
+  r: s => { const b = o.blandad ? bl(s, 0) : bv(s, 0); if (!b || !lik(b.v, v)) return 0; const enkel = o.blandad ? (o.blform ? b.enkel : sgd(tal(s[1]), tal(s[2])) === 1) : b.enkel; return enkel || o.oenkelOk ? MAX[id] : (o.delv ?? 0); },
+  f, w, e: s => { const b = o.blandad ? bl(s, 0) : bv(s, 0); return b && lik(b.v, v) ? (o.blform ? 'Rätt värde. Skriv det i blandad form och förkorta.' : 'Rätt värde, men förkorta så långt det går.') : (o.e ? o.e(s, b) : ''); } });
+// grundpotensform: faktor · 10^exp
+const gpH = (id, k) => `<span class="gp">${inp(id, k, { c: "sm", al: "Faktor" })} · 10<sup>${inp(id, k + 1, { c: "xs", mode: "text", al: "Exponent" })}</sup></span>`;
+const gp = (s, k) => { const f = tal(s[k]), e = tal(s[k + 1]); return isNaN(f) || isNaN(e) ? null : { v: f * Math.pow(10, e), ok: f >= 1 && f < 10 }; };
+const GP = (id, fore, v, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${gpH(id, 0)}</div>`,
+  r: s => { let g = gp(s, 0); if (g && (o.alt || []).some(x => Math.abs(g.v - x) < Math.abs(x) * 1e-9)) g = { v, ok: g.ok }; if (!g || Math.abs(g.v - v) > Math.abs(v) * 1e-9) return (o.delv && g && o.delv.some(x => Math.abs(g.v - x) < Math.abs(x) * 1e-9)) ? 1 : 0; return g.ok ? MAX[id] : (MAX[id] > 1 ? 1 : 0); }, f, w,
+  e: s => { const g = gp(s, 0); return g && Math.abs(g.v - v) <= Math.abs(v) * 1e-9 && !g.ok ? 'Rätt värde, men i grundpotensform ska faktorn vara minst 1 och mindre än 10.' : (o.e ? o.e(s, g) : ''); } });
+
+
+// ---------- gemensamma figurer (SVG/HTML) för alla kapitel ----------
+const pris = v => `<div class="pris">${v.map(([n, p]) => `<span>${n}<b>${p}</b></span>`).join('')}</div>`;
+// bråkbild: rektanglar med n delar, k färgade
+function bit(k, n, x, y) { let s = ''; const w = 26, h = 54; for (let i = 0; i < n; i++) s += `<rect x="${x + i * w}" y="${y}" width="${w}" height="${h}" fill="${i < k ? 'var(--l)' : '#fff'}" stroke="#2B3440" stroke-width="1.6"/>`; return [s, x + n * w]; }
+function brakbild(delar) { let s = '', x = 6; for (const d of delar) { if (typeof d === 'string') { s += `<text x="${x + 14}" y="44" text-anchor="middle" style="font-size:26px;font-weight:700">${d}</text>`; x += 28; } else { const [t, nx] = bit(d[0], d[1], x, 6); s += t; x = nx + 10; } } return `<svg viewBox="0 0 ${x} 66" width="${x}" role="img" aria-label="Bråkbild">${s}</svg>`; }
+// rutmönster: figs = [[[kolumn, rad], ...], ...] (rad uppåt). Etikett "Figur 1, 2, 3"
+function rutor(figs, o = {}) {
+  const r = o.r || 22, gap = 34; let x = 10, s = '', H = Math.max(...figs.map(f => Math.max(...f.map(p => p[1])) - Math.min(...f.map(p => p[1])) + 1)) * r;
+  figs.forEach((f, i) => {
+    const c0 = Math.min(...f.map(p => p[0])), r0 = Math.min(...f.map(p => p[1])), w = (Math.max(...f.map(p => p[0])) - c0 + 1) * r;
+    for (const [c, rr] of f) s += `<rect x="${x + (c - c0) * r}" y="${10 + H - (rr - r0 + 1) * r}" width="${r}" height="${r}" fill="${o.fyll || 'var(--vl)'}" stroke="${o.kant || 'var(--ink)'}" stroke-width="1.5"/>`;
+    s += `<text x="${x + w / 2}" y="${H + 34}" text-anchor="middle" style="font-size:14px">${o.namn ? o.namn[i] : 'Figur ' + (i + 1)}</text>`; x += w + gap;
+  });
+  return `<svg viewBox="0 0 ${x} ${H + 44}" width="${x}" role="img" aria-label="Mönster av rutor">${s}</svg>`;
+}
+// prickar/mynt i rader: figs = [[antal per rad, ...], ...]
+function prickar(figs, o = {}) {
+  const d = o.d || 18; let x = 10, s = '', H = Math.max(...figs.map(f => f.length)) * d;
+  figs.forEach((f, i) => { const w = Math.max(...f) * d; f.forEach((n, rad) => { for (let k = 0; k < n; k++) s += `<circle cx="${x + k * d + d / 2}" cy="${10 + H - rad * d - d / 2}" r="${d / 2 - 2}" fill="${o.fyll || '#E9C46A'}" stroke="#8A6D1F" stroke-width="1.2"/>`; });
+    s += `<text x="${x + w / 2}" y="${H + 32}" text-anchor="middle" style="font-size:14px">Figur ${i + 1}</text>`; x += w + 34; });
+  return `<svg viewBox="0 0 ${x} ${H + 42}" width="${x}" role="img" aria-label="Mönster">${s}</svg>`;
+}
+// påsar med okänt antal kulor: [påse, kulor] = [påse, kulor]
+function pasar(v, h, namn = ['A', 'B']) {
+  const pase = (x, t) => `<path d="M${x + 10} 40h70l8 80H${x}z" fill="#F3E6C8" stroke="#8B7550" stroke-width="2"/><path d="M${x + 22} 26h46l12 14H${x + 10}z" fill="#E6D3A8" stroke="#8B7550" stroke-width="2"/><text x="${x + 45}" y="146" text-anchor="middle" class="lbl">${t}</text>`;
+  const kulor = (x, n) => { let s = ''; const per = n > 8 ? 4 : n; for (let i = 0; i < n; i++) s += `<circle cx="${x + (i % per) * 20 + 10}" cy="${110 - Math.floor(i / per) * 20}" r="8" fill="${['#4A90C2', '#E07A5F', '#E9B949', '#2E6B2E'][i % 4]}" stroke="#333"/>`; return [s, x + Math.min(n, per) * 20]; };
+  let s = pase(10, namn[0]); let [k1, x1] = kulor(150, v); s += `<text x="125" y="90" class="lbl" style="font-size:24px">+</text>` + k1;
+  s += `<text x="${x1 + 20}" y="90" class="lbl" style="font-size:24px">=</text>` + pase(x1 + 50, namn[1]); let [k2, x2] = kulor(x1 + 190, h); s += `<text x="${x1 + 160}" y="90" class="lbl" style="font-size:24px">+</text>` + k2;
+  return `<svg viewBox="0 0 ${x2 + 10} 156" width="${x2 + 10}" role="img" aria-label="Två påsar med kulor">${s}</svg>`;
+}
+// rektangel med mått
+const rekt = (b, h, bt, ht, o = {}) => { const W = o.w || 160, H = Math.round(W * h / b); return `<svg viewBox="0 0 ${W + 90} ${H + 40}" width="${W + 90}" role="img" aria-label="Rektangel"><rect x="10" y="10" width="${W}" height="${H}" fill="${o.fyll || 'var(--vl)'}" stroke="var(--ink)" stroke-width="2"/><text x="${10 + W / 2}" y="${H + 32}" text-anchor="middle" style="font-size:15px">${bt}</text><text x="${W + 18}" y="${10 + H / 2 + 5}" style="font-size:15px">${ht}</text></svg>`; };
+const bild = (src, w) => `<img src="${src}" alt="" style="max-width:100%;width:${w || 420}px;height:auto">`;
+// tabell
+const tabell = (rader, o = {}) => `<table class="tab">${rader.map((r, i) => `<tr>${r.map(c => (i === 0 && o.huvud !== false) || (o.forstaKol && r.indexOf(c) === 0) ? `<th>${c}</th>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+// ekvation som eleven skriver själv: godkänd om x = losning stämmer och ekvationen inte gäller för alla x
+const EKV = (id, fore, losning, v = 'x', f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Ekvation' })}</div>`,
+  r: s => { const d = String(s[0] || '').split('='); if (d.length !== 2) return 0; const g = t => { const o = {}; o[v] = t; return uttrV(d[0], o) - uttrV(d[1], o); }; const a = g(losning), b = g(losning + 1.37); return isFinite(a) && isFinite(b) && Math.abs(a) < 1e-9 && Math.abs(b) > 1e-9 ? 1 : 0; }, f, w,
+  e: s => String(s[0] || '').includes('=') ? '' : 'En ekvation har ett likhetstecken (=).' });
+// uttryck med valfritt innehåll som ska ha ett visst värde för en viss variabel
+const VARDE = (id, fore, v, x, mal, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Uttryck' })}</div>`,
+  r: s => { const ob = {}; ob[v] = x; const a = uttrV(s[0], ob); if (!isFinite(a) || Math.abs(a - mal) > 1e-9) return 0; return o.inte && samma(s[0], o.inte, [v]) ? 0 : 1; }, f, w, e: o.e });
+// polygon (triangel, parallellogram …) med vinklar, sidmått, hörnnamn och höjd. pts i "cm", y uppåt
+function poly(pts, o = {}) {
+  const S = o.s || 40, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys), m = 34;
+  const P = ([x, y]) => [m + (x - x0) * S, m + (y1 - y) * S];
+  const W = (Math.max(...xs) - x0) * S + 2 * m, H = (y1 - Math.min(...ys)) * S + 2 * m;
+  const q = pts.map(P); let s = `<polygon points="${q.map(p => p.join(',')).join(' ')}" fill="${o.fyll || 'var(--vl)'}" stroke="var(--ink)" stroke-width="2"/>`;
+  const cx = q.reduce((a, p) => a + p[0], 0) / q.length, cy = q.reduce((a, p) => a + p[1], 0) / q.length;
+  for (const [i, t, rat] of o.vinklar || []) {
+    const p = q[i], a = q[(i + q.length - 1) % q.length], b = q[(i + 1) % q.length];
+    const u = (v) => { const d = Math.hypot(v[0] - p[0], v[1] - p[1]); return [(v[0] - p[0]) / d, (v[1] - p[1]) / d]; };
+    const ua = u(a), ub = u(b);
+    if (rat) { const r = 12; s += `<path d="M${p[0] + ua[0] * r} ${p[1] + ua[1] * r}L${p[0] + (ua[0] + ub[0]) * r} ${p[1] + (ua[1] + ub[1]) * r}L${p[0] + ub[0] * r} ${p[1] + ub[1] * r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`; }
+    else { const r = 20, sw = (ua[0] * ub[1] - ua[1] * ub[0]) > 0 ? 1 : 0; s += `<path d="M${p[0] + ua[0] * r} ${p[1] + ua[1] * r}A${r} ${r} 0 0 ${sw} ${p[0] + ub[0] * r} ${p[1] + ub[1] * r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`; }
+    if (t) { const bx = ua[0] + ub[0], by = ua[1] + ub[1], d = Math.hypot(bx, by) || 1, R = o.vr || 38; s += `<text x="${p[0] + bx / d * R}" y="${p[1] + by / d * R + 5}" text-anchor="middle" style="font-size:14px">${t}</text>`; }
+  }
+  for (const [i, j, t] of o.sidor || []) { const a = q[i], b = q[j], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1; s += `<text x="${mx + dx / d * 18}" y="${my + dy / d * 18 + 5}" text-anchor="middle" style="font-size:14px">${t}</text>`; }
+  (o.namn || []).forEach((n, i) => { if (!n) return; const p = q[i], dx = p[0] - cx, dy = p[1] - cy, d = Math.hypot(dx, dy) || 1; s += `<text x="${p[0] + dx / d * 16}" y="${p[1] + dy / d * 16 + 5}" text-anchor="middle" class="lbl">${n}</text>`; });
+  if (o.hojd) { const [a, b, t] = o.hojd, A = P(a), B = P(b); s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M${B[0]} ${B[1] - 10}h${A[0] > B[0] - 1 && o.hojdV ? -10 : 10}v10" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="${B[0] + (o.hojdV ? -8 : 8)}" y="${(A[1] + B[1]) / 2 + 5}" text-anchor="${o.hojdV ? 'end' : 'start'}" style="font-size:14px">${t}</text>`; }
+  if (o.enhet) s += `<text x="${W - 6}" y="${H - 6}" text-anchor="end" style="font-size:12px">${o.enhet}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${o.al || 'Figur'}">${s}</svg>`;
+}
+// cirkel med radie eller diameter utritad
+const cirkel = (t, o = {}) => { const r = o.r || 60, c = r + 14; return `<svg viewBox="0 0 ${2 * c} ${2 * c}" width="${2 * c}" role="img" aria-label="Cirkel"><circle cx="${c}" cy="${c}" r="${r}" fill="${o.fyll || 'var(--vl)'}" stroke="var(--ink)" stroke-width="2"/><circle cx="${c}" cy="${c}" r="2.5" fill="var(--ink)"/><line x1="${o.diameter ? c - r : c}" y1="${c}" x2="${c + r}" y2="${c}" stroke="var(--ink)" stroke-width="1.6"/><text x="${o.diameter ? c : c + r / 2}" y="${c - 8}" text-anchor="middle" style="font-size:14px">${t}</text></svg>`; };
+
+// skala: två rutor a : b, rätt om a / b stämmer och en av sidorna är 1
+const SKALA = (id, fore, a, b, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'xs', al: 'Bild' })} : ${inp(id, 1, { c: 'xs', al: 'Verklighet' })}</div>`,
+  r: s => { const x = tal(s[0]), y = tal(s[1]); return x > 0 && y > 0 && Math.abs(x / y - a / b) < 1e-9 && (x === 1 || y === 1) ? 1 : 0; }, f, w,
+  e: s => { const x = tal(s[0]), y = tal(s[1]); return x > 0 && y > 0 && Math.abs(y / x - a / b) < 1e-9 ? 'Du har vänt på skalan. Bildens mått står först.' : x > 0 && y > 0 && Math.abs(x / y - a / b) < 1e-9 ? 'Förkorta så att ett av talen blir 1.' : ''; } });
+// klockslag tt.mm (godtar : och ,)
+const KLOCKA = (id, fore, svar, f, w, e) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'sm', mode: 'text', ph: 'tt.mm' })}</div>`, r: s => norm(s[0]).replace(/^kl(ockan)?\.?/i, '').replace(/[:,]/g, '.') === svar ? 1 : 0, f, w, e });
+// tid i timmar och minuter: två rutor
+const TID = (id, fore, h, m, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'xs', al: 'Timmar' })} h ${inp(id, 1, { c: 'xs', al: 'Minuter' })} min</div>`,
+  r: s => { const a = String(s[0] ?? '').trim() === '' ? 0 : tal(s[0]), b = String(s[1] ?? '').trim() === '' ? 0 : tal(s[1]); return lik(a * 60 + b, h * 60 + m) && b < 60 ? 1 : 0; }, f, w,
+  e: s => { const a = tal(s[0]); return !isNaN(a) && lik(a, h + m / 60) && a % 1 ? 'Rätt tid i timmar, men skriv det i timmar och minuter.' : (o.e ? o.e(s) : ''); } });
+// koordinater ( x , y )
+const KO = (id, fore, x, y, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ( ${inp(id, 0, { c: 'xs', mode: 'text', al: 'x-koordinat' })} , ${inp(id, 1, { c: 'xs', mode: 'text', al: 'y-koordinat' })} )</div>`,
+  r: s => eq(s[0], x) && eq(s[1], y) ? 1 : 0, f, w, e: s => eq(s[0], y) && eq(s[1], x) ? 'Du har bytt plats på talen. x-koordinaten (åt sidan) skrivs först.' : '' });
+// koordinatsystem -n..n med punkter {A: [x, y]}
+function koord(P, o = {}) {
+  const n = o.n || 5, S = o.s || 24, m = 18, W = 2 * n * S + 2 * m, X = v => m + (v + n) * S, Y = v => m + (n - v) * S; let s = '';
+  for (let k = -n; k <= n; k++) s += `<line x1="${X(k)}" y1="${Y(-n)}" x2="${X(k)}" y2="${Y(n)}" stroke="#D5DDE3" stroke-width="1"/><line x1="${X(-n)}" y1="${Y(k)}" x2="${X(n)}" y2="${Y(k)}" stroke="#D5DDE3" stroke-width="1"/>`;
+  s += `<line x1="${X(-n)}" y1="${Y(0)}" x2="${X(n) + 8}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(-n)}" x2="${X(0)}" y2="${Y(n) - 8}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${X(n) + 4}" y="${Y(0) - 6}" style="font-size:13px;font-style:italic">x</text><text x="${X(0) + 6}" y="${Y(n) - 2}" style="font-size:13px;font-style:italic">y</text>`;
+  for (let k = -n; k <= n; k++) if (k) s += `<text x="${X(k)}" y="${Y(0) + 14}" text-anchor="middle" style="font-size:10px">${k < 0 ? '–' + (-k) : k}</text><text x="${X(0) - 5}" y="${Y(k) + 4}" text-anchor="end" style="font-size:10px">${k < 0 ? '–' + (-k) : k}</text>`;
+  for (const [t, [x, y]] of Object.entries(P)) s += `<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="var(--d, #2B3440)"/><text x="${X(x) + 7}" y="${Y(y) - 6}" class="lbl" style="font-size:14px;font-weight:700">${t}</text>`;
+  return `<svg viewBox="0 0 ${W + 10} ${W}" width="${W + 10}" role="img" aria-label="Koordinatsystem">${s}</svg>`;
+}
+// linjediagram: pts i verkliga värden; o = {xmax, ymax, xs, ys (rutsteg), xl(v), yl(v) (etikett eller ''), xt, yt, mal, w, h}
+function graf(pts, o) {
+  const W = o.w || 320, H = o.h || 220, l = 46, t = 30, b = 30, r = 84, X = v => l + v / o.xmax * W, Y = v => t + H - v / o.ymax * H; let s = '';
+  for (let v = 0; v <= o.xmax + 1e-9; v += o.xs) { s += `<line x1="${X(v)}" y1="${Y(0)}" x2="${X(v)}" y2="${Y(o.ymax)}" stroke="#D5DDE3"/>`; const e = o.xl(v); if (e) s += `<text x="${X(v)}" y="${Y(0) + 16}" text-anchor="middle" style="font-size:11px">${e}</text>`; }
+  for (let v = 0; v <= o.ymax + 1e-9; v += o.ys) { s += `<line x1="${X(0)}" y1="${Y(v)}" x2="${X(o.xmax)}" y2="${Y(v)}" stroke="#D5DDE3"/>`; const e = o.yl(v); if (e) s += `<text x="${X(0) - 6}" y="${Y(v) + 4}" text-anchor="end" style="font-size:11px">${e}</text>`; }
+  s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(o.xmax) + 10}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(o.ymax) - 10}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${X(o.xmax) + 12}" y="${Y(0) + 4}" style="font-size:12px">${o.xt}</text><text x="${X(0) - 4}" y="${t - 16}" text-anchor="start" style="font-size:12px">${o.yt}</text>`;
+  s += `<polyline points="${pts.map(([x, y]) => X(x) + ',' + Y(y)).join(' ')}" fill="none" stroke="var(--d, #2B3440)" stroke-width="2.6" stroke-linejoin="round"/>`;
+  if (o.mal) { const [x, y] = pts[pts.length - 1]; s += `<text x="${X(x) + 6}" y="${Y(y) - 6}" style="font-size:12px;font-weight:700">${o.mal}</text>`; }
+  return `<svg viewBox="0 0 ${W + l + r} ${H + t + b}" width="${W + l + r}" role="img" aria-label="Diagram">${s}</svg>`;
+}
+// frukter: [['🍋', 4], ['🍊', 6]]
+const frukter = (v, per = 6) => `<div style="display:grid;grid-template-columns:repeat(${per},36px);gap:4px;font-size:30px;line-height:36px">${v.flatMap(([e, n]) => Array(n).fill(`<span>${e}</span>`)).join('')}</div>`;
+// stolp- eller stapeldiagram: etiketter, värden; o = {ymin, ymax, steg, xt, yt, smal, fraga (index som visas med ?), bw, h}
+function stolpar(et, v, o = {}) {
+  const y0 = o.ymin || 0, H = o.h || 160, bw = o.bw || 40, l = 50, t = 30, b = 34, gap = o.smal ? bw : bw * 0.6, W = et.length * (bw + gap) + gap;
+  const Y = x => t + H - (x - y0) / (o.ymax - y0) * H; let s = '';
+  for (let x = y0; x <= o.ymax + 1e-9; x += o.steg) s += `<line x1="${l}" y1="${Y(x)}" x2="${l + W}" y2="${Y(x)}" stroke="#D5DDE3"/><text x="${l - 6}" y="${Y(x) + 4}" text-anchor="end" style="font-size:11px">${String(x).replace('.', ',')}</text>`;
+  et.forEach((e, i) => { const x = l + gap + i * (bw + gap), w = o.smal ? 8 : bw, cx = x + bw / 2;
+    if (o.fraga === i) s += `<text x="${cx}" y="${Y(y0) - 12}" text-anchor="middle" style="font-size:18px;font-weight:700">?</text>`;
+    else s += `<rect x="${cx - w / 2}" y="${Y(v[i])}" width="${w}" height="${Y(y0) - Y(v[i])}" fill="var(--d, #4D7FA8)"/>`;
+    s += `<text x="${cx}" y="${Y(y0) + 16}" text-anchor="middle" style="font-size:11px">${e}</text>`; });
+  s += `<line x1="${l}" y1="${Y(y0)}" x2="${l + W + 8}" y2="${Y(y0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${l}" y1="${Y(y0)}" x2="${l}" y2="${t - 8}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${l - 4}" y="${t - 16}" style="font-size:12px">${o.yt || ''}</text><text x="${l + W / 2}" y="${Y(y0) + 32}" text-anchor="middle" style="font-size:12px">${o.xt || ''}</text>`;
+  return `<svg viewBox="0 0 ${l + W + 20} ${H + t + b + 6}" width="${l + W + 20}" role="img" aria-label="Diagram">${s}</svg>`;
+}
+// cirkeldiagram: [[text, grader]]
+function cirkeldia(d, o = {}) {
+  const r = o.r || 80, c = r + 70, F = ['#B8D9E9', '#F6E3B4', '#CFE6C6', '#E9C9D6', '#D9D2EC']; let a = -90, s = '';
+  d.forEach(([t, g], i) => { const a2 = a + g, R = x => [c + r * Math.cos(x * Math.PI / 180), c + r * Math.sin(x * Math.PI / 180)], [x1, y1] = R(a), [x2, y2] = R(a2), m = (a + a2) / 2, lx = c + (r + 14) * Math.cos(m * Math.PI / 180), ly = c + (r + 14) * Math.sin(m * Math.PI / 180);
+    s += `<path d="M${c} ${c}L${x1} ${y1}A${r} ${r} 0 ${g > 180 ? 1 : 0} 1 ${x2} ${y2}Z" fill="${F[i % 5]}" stroke="var(--ink)" stroke-width="1.4"/><text x="${lx}" y="${ly + 4}" text-anchor="${Math.cos(m * Math.PI / 180) < -0.2 ? 'end' : Math.cos(m * Math.PI / 180) > 0.2 ? 'start' : 'middle'}" style="font-size:12px">${t}</text>`; a = a2; });
+  return `<svg viewBox="0 0 ${2 * c} ${2 * c}" width="${2 * c}" role="img" aria-label="Cirkeldiagram">${s}</svg>`;
+}
+// punktdiagram med namngivna punkter {A: [x, y]}; o = {xmax, ymax, xs, ys, xt, yt}
+function spridning(P, o) {
+  const W = o.w || 260, H = o.h || 200, l = 44, t = 30, b = 34, r = 70, X = v => l + v / o.xmax * W, Y = v => t + H - v / o.ymax * H; let s = '';
+  for (let v = 0; v <= o.xmax + 1e-9; v += o.xs) s += `<line x1="${X(v)}" y1="${Y(0)}" x2="${X(v)}" y2="${Y(o.ymax)}" stroke="#D5DDE3"/><text x="${X(v)}" y="${Y(0) + 16}" text-anchor="middle" style="font-size:11px">${v}</text>`;
+  for (let v = 0; v <= o.ymax + 1e-9; v += o.ys) s += `<line x1="${X(0)}" y1="${Y(v)}" x2="${X(o.xmax)}" y2="${Y(v)}" stroke="#D5DDE3"/><text x="${X(0) - 6}" y="${Y(v) + 4}" text-anchor="end" style="font-size:11px">${v}</text>`;
+  s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(o.xmax) + 10}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(o.ymax) - 10}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${X(o.xmax) + 12}" y="${Y(0) + 4}" style="font-size:12px">${o.xt}</text><text x="${X(0) - 4}" y="${t - 16}" style="font-size:12px">${o.yt}</text>`;
+  for (const [n, [x, y]] of Object.entries(P)) s += `<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--d, #2B3440)"/><text x="${X(x) + 8}" y="${Y(y) - 6}" style="font-size:13px;font-weight:700">${n}</text>`;
+  return `<svg viewBox="0 0 ${W + l + r} ${H + t + b}" width="${W + l + r}" role="img" aria-label="Punktdiagram">${s}</svg>`;
+}
+// kulor i en påse: [['#fff', 4], ['#292A28', 10]]
+const kulor = (v, per = 10) => { const a = v.flatMap(([f, n]) => Array(n).fill(f)); return `<svg viewBox="0 0 ${per * 26 + 8} ${Math.ceil(a.length / per) * 26 + 8}" width="${per * 26 + 8}" role="img" aria-label="Kulor">${a.map((f, i) => `<circle cx="${17 + (i % per) * 26}" cy="${17 + Math.floor(i / per) * 26}" r="11" fill="${f}" stroke="#2B3440" stroke-width="1.4"/>`).join('')}</svg>`; };
+// frekvenstabell att fylla i: värden + frekvenser (facit); rel = true ger kolumn för relativ frekvens i procent; fsyns = frekvenserna visas
+const FREKV = (id, rub, vals, fr, o = {}) => { const n = fr.reduce((a, b) => a + b, 0), cols = (o.fsyns ? 0 : 1) + (o.rel ? 1 : 0);
+  return { id, h: () => `${o.fore ? `<div class="del-d">${o.fore}</div>` : ''}<table class="tab"><tr><th>${rub}</th><th>Frekvens</th>${o.rel ? '<th>Relativ frekvens</th>' : ''}</tr>${vals.map((v, i) => `<tr><td>${v}</td><td>${o.fsyns ? fr[i] : inp(id, i * cols, { c: 'xs', al: `Frekvens ${v}` })}</td>${o.rel ? `<td>${inp(id, i * cols + cols - 1, { c: 'xs', al: `Relativ frekvens ${v}` })} %</td>` : ''}</tr>`).join('')}</table>`,
+    r: s => vals.every((_, i) => (o.fsyns || eq(s[i * cols], fr[i])) && (!o.rel || Math.abs(tal(unit(s[i * cols + cols - 1], /%$/)) - 100 * fr[i] / n) < 0.51)) ? 1 : 0,
+    f: vals.map((v, i) => `${v}: ${o.fsyns ? '' : fr[i]}${o.rel ? (o.fsyns ? '' : ', ') + String(Math.round(1000 * fr[i] / n) / 10).replace('.', ',') + ' %' : ''}`).join(' &nbsp; '),
+    w: o.w || `Räkna hur många gånger varje värde finns.${o.rel ? ` Relativ frekvens = frekvensen / ${n}.` : ''}`, e: o.e }; };
+
+// arabiska/persiska siffror och decimaltecken räknas som vanliga (Nikola 2026-11-16)
+const siff = v => String(v ?? '').replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٫،]/g, ',');
+// överslag: godkänt intervall
+const OV = (id, fore, lo, hi, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'sm' })}${o.efter ? ' ' + o.efter : ''}</div>`, r: s => { const v = o.re ? unit(s[0], o.re) : tal(s[0]); return v >= lo && v <= hi ? 1 : 0; }, f, w, e: o.e });
+// flera tal i valfri ordning
+const FLERA = (id, fore, svar, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${svar.map((_, k) => inp(id, k, { c: 'xs', al: `Tal ${k + 1}` })).join(o.sep ?? ' och ')}${o.efter ? ' ' + o.efter : ''}</div>`,
+  r: s => { const a = s.map(tal).sort((x, y) => x - y), b = [...svar].sort((x, y) => x - y); return a.length === b.length && a.every((v, k) => lik(v, b[k])) ? 1 : 0; }, f, w, e: o.e });
+// primfaktorer: t.ex. 2 · 2 · 3 · 7 (godtar · * x och mellanslag)
+const prim = n => n > 1 && [...Array(Math.floor(Math.sqrt(n)) + 1).keys()].slice(2).every(d => n % d);
+const PF = (id, fore, n, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Primfaktorer', ph: 't.ex. 2 · 3 · 5' })}</div>`,
+  r: s => { const t = norm(s[0]).replace(/[·*×x⋅.]/gi, ' ').trim().split(/\s+/).filter(Boolean).map(Number); return t.length > 1 && t.every(prim) && t.reduce((a, b) => a * b, 1) === n ? 1 : 0; }, f, w,
+  e: s => { const t = norm(s[0]).replace(/[·*×x⋅.]/gi, ' ').trim().split(/\s+/).filter(Boolean).map(Number); return t.length && t.reduce((a, b) => a * b, 1) === n && !t.every(prim) ? 'Produkten stämmer, men alla faktorer är inte primtal. Dela upp dem mer.' : ''; } });
+// numeriskt uttryck som ska ge ett visst värde och innehålla vissa tal
+const NU = (id, fore, varde, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Uttryck' })}${o.efter ? ' ' + o.efter : ''}</div>`,
+  r: s => { const t = norm(s[0]).replace(/(kr|°c|°)/gi, '').replace(/,/g, '.').replace(/[·×⋅x]/gi, '*').replace(/:/g, '/'); let v; try { v = rakna(t); } catch (e) { return 0; } return lik(v, varde) && (o.ska || []).every(x => t.includes(x)) && /[-+*/]/.test(t.replace(/^-/, '')) ? 1 : 0; }, f, w,
+  e: s => { const t = norm(s[0]).replace(/,/g, '.'); return t && !/[-+*/·×x:]/i.test(t.replace(/^-/, '')) ? 'Skriv uttrycket med räknetecken, inte bara svaret.' : (o.e ? o.e(s) : ''); } });
+
+
+// Bråk och division visas alltid med täljare ovanför och nämnare under (Nikola 2026-12-10): "a / b" i texten blir ett staplat bråk
+const NUMR = '(?:\\d{1,3}(?: \\d{3})+|\\d+)(?:,\\d+)?';
+const SNED = new RegExp(`(\\([^()]*\\)|${NUMR})\\s?\\/\\s?(${NUMR})`, 'g');
+function stapla(rot) {
+  const w = document.createTreeWalker(rot, NodeFilter.SHOW_TEXT), lista = [];
+  while (w.nextNode()) if (/\d\s?\/\s?\d|\)\s?\/\s?\d/.test(w.currentNode.nodeValue) && !w.currentNode.parentElement.closest('input,textarea,script,style')) lista.push(w.currentNode);
+  for (const n of lista) {
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const h = esc(n.nodeValue).replace(SNED, (m, a, b) => br(a.replace(/^\((.*)\)$/, '$1'), b));
+    const sp = document.createElement('span'); sp.innerHTML = h; n.replaceWith(...sp.childNodes);
+  }
+}
+
+// ---------- kapitlet ----------
+// {"typ": "utm", "ak": 7, "kap": 4, "namn": "Samband och förändring"}
+const AVS = { '4.1': 'Proportionalitet', '4.2': 'Tid och rörelse', '4.3': 'Sträcka, tid och hastighet', '4.4': 'Andel i bråkform', '4.5': 'Andel i procentform (I)', '4.6': 'Andel i procentform (II)', '4.7': 'Hur stor är delen?' };
+const TIPS = {
+  '4.1': 'Proportionellt betyder att priset per sak (eller per kg) är lika hela tiden. Grafen är en rät linje genom origo. x-koordinaten skrivs först.',
+  '4.2': 'Räkna tid i steg: först till nästa hela timme, sedan resten. En timme har 60 minuter, inte 100.',
+  '4.3': 'Hastighet = sträcka / tid. Sträcka = hastighet · tid. Tid = sträcka / hastighet. Läs av diagrammet noga: en vågrät del betyder paus.',
+  '4.4': 'Andel = delen / det hela. Förkorta genom att dela täljare och nämnare med samma tal.',
+  '4.5': '1 % = en hundradel. 0,25 = 25 %. Gör om bråk till hundradelar: 3 / 5 = 60 / 100 = 60 %.',
+  '4.6': 'Procent = delen / det hela. Ökning i procent = ökningen / det gamla värdet.',
+  '4.7': 'Börja med 1 % eller en andel: 10 % är en tiondel, 25 % en fjärdedel. En timme är 60 minuter.'
+};
+const TXT = { mode: 'text' };
+const RF = ['Rätt', 'Fel'];
+const JN = ['Ja', 'Nej'];
+const PROC = { efter: '%', re: /%$/ };
+const N_ = '<i>n</i>';
+const KM = { efter: 'km', re: /km$/i }, KMH = { efter: 'km/h', re: /km\/h$/i }, KR = { efter: 'kr' };
+const DAG = ['torsdag', 'fredag', 'lördag', 'söndag'];
+function monster() {
+  const s = 17, G = '#E4ECEF', K = 'var(--d, #2F6F68)'; let x = 0, u = '';
+  for (const n of [1, 2, 3]) { const m = n + 1;
+    for (let c = 0; c < m; c++) for (let r = 0; r < m; r++) u += `<rect x="${x + c * s}" y="${r * s}" width="${s - 1.5}" height="${s - 1.5}" fill="${c >= 1 && r < n ? K : G}"/>`;
+    u += `<text x="${x + m * s / 2}" y="${4 * s + 14}" text-anchor="middle" style="font-size:11px">Figur ${n}</text>`; x += m * s + 34; }
+  return `<svg viewBox="0 0 ${x} ${4 * s + 20}" width="${x}" role="img" aria-label="Mönster">${u}</svg>`;
+}
+function attahorning() {
+  const a = 160, o = 8, t = a / 4, F = 'var(--vl)';
+  const p = [[o + t, o], [o + 3 * t, o], [o + a, o + t], [o + a, o + 3 * t], [o + 3 * t, o + a], [o + t, o + a], [o, o + 3 * t], [o, o + t]];
+  let tick = ''; for (const k of [1, 2, 3]) tick += `<line x1="${o + k * t}" y1="${o - 4}" x2="${o + k * t}" y2="${o + 4}" stroke="#333"/><line x1="${o - 4}" y1="${o + k * t}" x2="${o + 4}" y2="${o + k * t}" stroke="#333"/>`;
+  return `<svg viewBox="0 0 ${a + 2 * o} ${a + 2 * o}" width="${a + 2 * o}" role="img" aria-label="Kvadrat med åttahörning"><rect x="${o}" y="${o}" width="${a}" height="${a}" fill="#fff" stroke="#333" stroke-width="1.5"/><path d="M${p.map(q => q.join(' ')).join('L')}Z" fill="#9CCB8F" stroke="#2E6E28" stroke-width="1.5"/>${tick}</svg>`;
+}
+function triangel5() {
+  const a = 170, o = 10, e = a / 5, B = o + a, P = (x, y) => `${o + x * e} ${B - y * e}`;
+  let s = `<path d="M${P(0, 0)}L${P(5, 0)}L${P(0, 5)}Z" fill="#fff" stroke="#333" stroke-width="1.5"/><path d="M${P(2, 0)}L${P(4, 0)}L${P(0, 4)}L${P(0, 2)}Z" fill="#9CCB8F" stroke="#2E6E28" stroke-width="1.5"/><path d="M${o} ${B - 10}h10v10" fill="none" stroke="#333"/>`;
+  for (const k of [1, 2, 3, 4]) s += `<line x1="${o + k * e}" y1="${B - 4}" x2="${o + k * e}" y2="${B + 4}" stroke="#333"/><line x1="${o - 4}" y1="${B - k * e}" x2="${o + 4}" y2="${B - k * e}" stroke="#333"/>`;
+  return `<svg viewBox="0 0 ${a + 2 * o + 4} ${a + 2 * o}" width="${a + 2 * o + 4}" role="img" aria-label="Triangel">${s}</svg>`;
+}
+const UPPG = [
+  // 4.1
+  { avs: '4.1', nr: 1, q: 'Punkterna A, B och C har koordinaterna &nbsp;A: (4, 3) &nbsp; B: (–2, 2) &nbsp; C: (–3, –1). Punkten D ligger så att fyrhörningen ABCD blir en parallellogram.', fig: () => koord({ A: [4, 3], B: [-2, 2], C: [-3, -1] }), led: 'Hur många steg åt sidan och uppåt går man från B till A? Gå lika många steg från C.', d: [
+    KO('u41-1', 'Vilka koordinater har D?', 3, 0, 'D: (3, 0)', 'Från B till A: 6 steg åt höger och 1 steg upp. Från C: (–3 + 6, –1 + 1) = (3, 0).')] },
+  { avs: '4.1', nr: 2, q: 'Tabellen visar vad en streamingtjänst kostar.', fig: () => tabell([['Tid', 'Pris'], ['1 mån', '89 kr'], ['3 mån', '240 kr'], ['6 mån', '450 kr'], ['12 mån', '852 kr']]), led: 'Räkna ut priset per månad för varje rad.', d: [
+    VAL('u41-2a', 'a)&nbsp; Är priset proportionellt mot tiden?', ['Ja, priset ökar när tiden ökar.', 'Nej, priset per månad blir lägre ju längre tid.', 'Ja, varje månad kostar lika mycket.'], 1, 'Nej', 'Priset per månad: 89, 80, 75 och 71 kr.'),
+    T1('u41-2b', 'b)&nbsp; Vad skulle 3 månader kosta om priset var proportionellt mot priset för 1 månad?', 267, '267 kr', '3 · 89 = 267.', KR),
+    T1('u41-2c', '&nbsp;&nbsp;&nbsp;&nbsp; Och 1 år?', 1068, '1 068 kr', '12 · 89 = 1 068.', KR),
+    T1('u41-2d', 'c)&nbsp; Hur mycket sparar man på ett år med 12-månadersabonnemanget jämfört med att betala varje månad?', 216, '216 kr', '1 068 – 852 = 216.', KR)] },
+  { avs: '4.1', nr: 3, q: 'En bit lax väger 4,8 hg och kostar 84 kr. En annan bit av samma lax väger 0,36 kg.', papper: 'b) Rita grafen på papper: 1 cm på x-axeln = 1 hg och 1 cm på y-axeln = 10 kr.', led: 'Räkna ut kilopriset först. 4,8 hg = 0,48 kg.', d: [
+    T1('u41-3a', 'a)&nbsp; Vad kostar den andra biten om priset är proportionellt mot vikten?', 63, '63 kr', 'Kilopriset är 84 / 0,48 = 175 kr/kg. 0,36 · 175 = 63.', KR),
+    VAL('u41-3b', 'b)&nbsp; Hur ser grafen ut som visar hur priset beror av vikten?', ['En rät linje som går genom origo.', 'En rät linje som börjar vid 84 kr.', 'En kurva som planar ut till slut.'], 0, 'En rät linje genom origo', 'Till exempel punkterna (0, 0), (1 hg, 17,50 kr) och (4,8 hg, 84 kr).')] },
+  { avs: '4.1', nr: 4, q: 'I ett lager finns fyra likadana robotar. De arbetar 5 timmar per dag och packar tillsammans 800 paket. Man köper två robotar till och låter alla arbeta 8 timmar per dag.', led: 'Hur många paket packar en robot på en timme?', d: [
+    T1('u41-4', 'Hur många paket packas då per dag?', 1920, '1 920 paket', '4 · 5 = 20 robottimmar ger 800 paket: 40 paket per robottimme. 6 · 8 = 48 robottimmar. 48 · 40 = 1 920.', { efter: 'paket' })] },
+  { avs: '4.1', nr: 5, q: 'Är sambandet proportionellt?', papper: 'Förklara varför eller varför inte på papper.', led: 'Proportionellt: dubbelt så mycket av det ena ger dubbelt så mycket av det andra, och noll ger noll.', d: [
+    VAL('u41-5a', 'a)&nbsp; Sträckan och tiden när du cyklar med samma fart hela tiden.', JN, 0, 'Ja', 'Dubbelt så lång tid ger dubbelt så lång sträcka.'),
+    VAL('u41-5b', 'b)&nbsp; En persons ålder och längd.', JN, 1, 'Nej', 'Man växer inte lika mycket varje år och slutar växa.'),
+    VAL('u41-5c', 'c)&nbsp; Priset för en taxiresa som kostar 50 kr i startavgift och 12 kr per km.', JN, 1, 'Nej', 'På grund av startavgiften blir 2 km (74 kr) inte dubbelt så dyrt som 1 km (62 kr).')] },
+  // 4.2
+  { avs: '4.2', nr: 1, q: 'Ett dygn i december var solen uppe 6 h 35 min kortare tid än den var nere.', led: 'Uppe + nere = 24 h. Om man tar bort skillnaden 6 h 35 min blir resten två lika delar.', d: [
+    { id: 'u42-1', h: () => `<div class="rad"><span>Hur länge var solen uppe?</span> ${inp('u42-1', 0, { c: 'xs', al: 'Timmar' })} h ${inp('u42-1', 1, { c: 'xs', al: 'Minuter' })} min ${inp('u42-1', 2, { c: 'xs', al: 'Sekunder' })} s</div>`,
+      r: s => eq(s[0], 8) && eq(s[1], 42) && eq(s[2], 30) ? 1 : 0, f: '8 h 42 min 30 s', w: '24 h – 6 h 35 min = 17 h 25 min. Hälften: 8 h 42,5 min = 8 h 42 min 30 s.' }] },
+  { avs: '4.2', nr: 2, q: 'En segeltävling startade en onsdag klockan 16.00. Vinnaren gick i mål 81 timmar och 25 minuter senare.', led: '72 timmar är 3 dygn. Hur många timmar är kvar?', d: [
+    VAL('u42-2a', 'Vilken veckodag kom vinnaren i mål?', DAG, 3, 'Söndag', '81 h = 3 dygn och 9 h. Onsdag 16.00 + 3 dygn = lördag 16.00. Plus 9 h 25 min går över midnatt.'),
+    KLOCKA('u42-2b', 'Vilket klockslag?', '01.25', '01.25', 'Lördag 16.00 + 9 h 25 min = söndag 01.25.')] },
+  { avs: '4.2', nr: 3, q: 'En innebandymatch har tre perioder på 20 minuter. Står det lika spelas förlängningsperioder på 10 minuter tills någon gör mål. En match varade i 1 h 34 min 40 s speltid och slutade direkt med ett mål i förlängningen.', led: 'Dra bort den ordinarie tiden, 60 min. Hur många hela förlängningsperioder får plats i resten?', d: [
+    T1('u42-3a', 'I vilken förlängningsperiod kom målet?', 4, 'Den fjärde', '94 min 40 s – 60 min = 34 min 40 s. Tre hela förlängningsperioder är 30 min, så målet kom i den fjärde.'),
+    { id: 'u42-3b', h: () => `<div class="rad"><span>Hur långt in i den perioden?</span> ${inp('u42-3b', 0, { c: 'xs', al: 'Minuter' })} min ${inp('u42-3b', 1, { c: 'xs', al: 'Sekunder' })} s</div>`, r: s => eq(s[0], 4) && eq(s[1], 40) ? 1 : 0, f: '4 min 40 s', w: '34 min 40 s – 30 min = 4 min 40 s.' }] },
+  { avs: '4.2', nr: 4, q: 'Varför skriver vi inte ”fyra och fyrtio” som 4,40 timmar?', led: 'Hur många minuter har en timme? Hur stor del av en timme är 40 min?', d: [
+    VAL('u42-4a', 'a)&nbsp; Förklaring:', ['En timme har 60 minuter, inte 100.', 'Timmar skrivs aldrig med decimaltecken.', 'Det ska stå 4,4 eftersom nollan inte behövs.'], 0, 'En timme har 60 minuter, inte 100.', '4,40 h skulle betyda 4 h och 24 min.'),
+    OV('u42-4b', 'b)&nbsp; Skriv 4 h 40 min som timmar i decimalform (två decimaler):', 4.66, 4.67, 'Ungefär 4,67 h', `40 min = ${br(40, 60)} h = ${br(2, 3)} h ≈ 0,67 h.`, { efter: 'h', re: /h$/i, e: s => eq(unit(s[0], /h$/i), 4.4) ? 'En timme har 60 minuter, inte 100.' : '' })] },
+  { avs: '4.2', nr: 5, q: 'Varje hel timme går en buss från stad A till stad B. Samtidigt går en buss från B till A. Resan tar 3 timmar.', papper: 'Rita gärna en tidslinje på papper.', led: 'Bussen från B är ute 0–3 h. Vilka bussar från A är på vägen under den tiden?', d: [
+    T1('u42-5', 'Hur många bussar från A möter en buss från B ute på vägen (inte vid hållplatserna)?', 5, '5 bussar', 'Den möter bussarna från A som startade 2 och 1 timme före, samtidigt, och 1 och 2 timmar efter. De som startade 3 h före och 3 h efter möts vid hållplatserna.', { efter: 'st' })] },
+  // 4.3
+  { avs: '4.3', nr: 1, q: 'Saga cyklade till stugan med medelhastigheten 24 km/h. På hemvägen var det motvind och hon höll bara 8 km/h. Hon säger: ”Medelhastigheten för hela resan blev 16 km/h.”', led: 'Pröva med att stugan ligger 24 km bort. Hur lång tid tar det dit och hem?', d: [
+    VAL('u43-1a', 'a)&nbsp; Har hon rätt?', JN, 1, 'Nej', 'Hon cyklade längre tid med den låga hastigheten.'),
+    T1('u43-1b', 'b)&nbsp; Vilken blev medelhastigheten?', 12, '12 km/h', 'Dit: 24 km på 1 h. Hem: 24 km på 3 h. Totalt 48 km på 4 h: 48 / 4 = 12 km/h.', KMH)] },
+  { avs: '4.3', nr: 2, q: 'Ali och Freja bor 12 km från varandra. De ska mötas klockan 16.00 på vägen mellan husen. Ali går med medelhastigheten 5 km/h och Freja cyklar med 15 km/h. De startar samtidigt.', led: 'Varje timme närmar de sig varandra med 5 + 15 km.', d: [
+    KLOCKA('u43-2a', 'a)&nbsp; Vilken tid ska de starta?', '15.24', '15.24', '5 + 15 = 20 km/h. 12 / 20 = 0,6 h = 36 min. 16.00 – 36 min = 15.24.'),
+    T1('u43-2b', 'b)&nbsp; Hur långt från Alis hus möts de?', 3, '3 km', 'Ali hinner 5 · 0,6 = 3 km.', KM)] },
+  { avs: '4.3', nr: 3, q: 'När en vulkan fick ett stort utbrott hördes smällen 2 h 30 min senare på en ö långt bort. Ljudets hastighet i luft är 340 m/s.', led: 'Gör om tiden till sekunder. 1 mil = 10 000 m.', d: [
+    OV('u43-3', 'Hur långt bort låg ön? Avrunda till tiotal mil.', 305, 310, 'Ungefär 310 mil', '2 h 30 min = 9 000 s. 9 000 · 340 = 3 060 000 m = 3 060 km ≈ 306 mil ≈ 310 mil.', { efter: 'mil', e: s => tal(s[0]) > 1000 ? 'Gör om till mil. 1 mil = 10 km.' : '' })] },
+  { avs: '4.3', nr: 4, q: 'Båtars fart mäts ofta i knop. 1 knop = 1 sjömil per timme och 1 sjömil = 1 852 m.', led: 'Hur många meter åker båten på en timme? Gör om till km.', d: [
+    T1('u43-4a', 'a)&nbsp; En båt håller 15 knop. Hur många km/h är det? Avrunda till tiondelar.', 27.8, '27,8 km/h', '15 · 1 852 = 27 780 m per timme ≈ 27,8 km/h.', KMH),
+    OV('u43-4b', 'b)&nbsp; Hur lång tid tar det för båten att åka 500 km?', 17.9, 18.1, 'Ungefär 18 h', '500 / 27,8 ≈ 18.', { efter: 'h', re: /h$/i })] },
+  { avs: '4.3', nr: 5, q: 'På en karta i skala 1 : 25 000 000 är det 4,8 cm mellan två städer. Ett flygplan håller medelhastigheten 900 km/h.', led: 'Räkna ut det verkliga avståndet i km först.', d: [
+    TID('u43-5', 'Hur lång tid tar flygningen?', 1, 20, '1 h 20 min', '4,8 · 25 000 000 = 120 000 000 cm = 1 200 km. 1 200 / 900 ≈ 1,33 h = 1 h 20 min.')] },
+  // 4.4
+  { avs: '4.4', nr: 1, q: 'Vilket tal saknas?', led: 'Vad har täljaren delats med eller multiplicerats med? Gör samma sak med nämnaren.', d: [
+    { id: 'u44-1', h: () => `<div class="rad">a)&nbsp; ${br(16, 56)} = ${br(2, inp('u44-1', 0, { c: 'xs', al: 'a' }))} &nbsp;&nbsp; b)&nbsp; ${br(4, 7)} = ${br(inp('u44-1', 1, { c: 'xs', al: 'b' }), 56)} &nbsp;&nbsp; c)&nbsp; ${br(42, 54)} = ${br(7, inp('u44-1', 2, { c: 'xs', al: 'c' }))} &nbsp;&nbsp; d)&nbsp; ${br(8, 12)} = ${br(18, inp('u44-1', 3, { c: 'xs', al: 'd' }))}</div>`,
+      r: s => eq(s[0], 7) && eq(s[1], 32) && eq(s[2], 9) && eq(s[3], 27) ? 1 : 0, f: 'a) 7 &nbsp; b) 32 &nbsp; c) 9 &nbsp; d) 27', w: `a) Dela med 8. b) Förläng med 8. c) Dela med 6. d) ${br(8, 12)} = ${br(2, 3)} = ${br(18, 27)}.` }] },
+  { avs: '4.4', nr: 2, q: 'Hur mycket är tre fjärdedelar av en sjättedel?', led: `”Av” betyder gånger: ${br(3, 4)} · ${br(1, 6)}.`, d: [
+    BR('u44-2a', 'a)&nbsp; Svara med ett bråk i enklaste form:', 1 / 8, br(1, 8), `${br(3, 4)} · ${br(1, 6)} = ${br(3, 24)} = ${br(1, 8)}.`),
+    T1('u44-2b', 'b)&nbsp; Svara i decimalform:', 0.125, '0,125', '1 / 8 = 0,125.')] },
+  { avs: '4.4', nr: 3, q: 'Mönstret fortsätter på samma sätt. Hur stor andel av figuren är mörk? Svara i enklaste form.', fig: () => monster(), led: `Figur ${N_} är en kvadrat med (${N_} + 1) · (${N_} + 1) rutor. Hur många är mörka?`, d: [
+    BR('u44-3a', 'a)&nbsp; figur 5:', 25 / 36, br(25, 36), 'Figur 5 har 6 · 6 = 36 rutor och 5 · 5 = 25 mörka.'),
+    BR('u44-3b', 'b)&nbsp; figur 7:', 49 / 64, br(49, 64), 'Figur 7 har 8 · 8 = 64 rutor och 7 · 7 = 49 mörka.')] },
+  { avs: '4.4', nr: 4, q: 'På en skola går eller cyklar fyra femtedelar av eleverna till skolan. Av dem cyklar tre fjärdedelar.', led: `Tre fjärdedelar av fyra femtedelar: ${br(3, 4)} · ${br(4, 5)}.`, d: [
+    BR('u44-4', 'Hur stor andel av alla elever cyklar till skolan?', 3 / 5, br(3, 5), `${br(3, 4)} · ${br(4, 5)} = ${br(12, 20)} = ${br(3, 5)}.`)] },
+  { avs: '4.4', nr: 5, q: `Vilket bråk är störst, ${br(4, 7)} eller ${br(5, 9)}?`, papper: 'Visa tre olika sätt att avgöra det på papper.', led: 'Skriv dem i decimalform, eller med samma nämnare (63).', d: [
+    VAL('u44-5', 'Störst är', [br(4, 7), br(5, 9), 'De är lika stora'], 0, br(4, 7), `Decimalform: 4 / 7 ≈ 0,571 och 5 / 9 ≈ 0,556. Samma nämnare: ${br(36, 63)} och ${br(35, 63)}.`)] },
+  // 4.5
+  { avs: '4.5', nr: 1, q: 'Skriv som bråk i enklaste form.', led: 'Skriv procenten som hundradelar och förkorta.', d: [
+    BR('u45-1a', 'a)&nbsp; 35 % =', 7 / 20, br(7, 20), '35 / 100, dela med 5.'),
+    BR('u45-1b', 'b)&nbsp; 48 % =', 12 / 25, br(12, 25), '48 / 100, dela med 4.'),
+    BR('u45-1c', 'c)&nbsp; 85 % =', 17 / 20, br(17, 20), '85 / 100, dela med 5.'),
+    BR('u45-1d', 'd)&nbsp; 72 % =', 18 / 25, br(18, 25), '72 / 100, dela med 4.')] },
+  { avs: '4.5', nr: 2, q: 'Ida häller 30 g salt i 470 ml vatten. <span class="liten">(1 ml vatten väger 1 g)</span>', led: 'Hur mycket väger hela blandningen?', d: [
+    T1('u45-2a', 'a)&nbsp; Hur många procent salt innehåller blandningen?', 6, '6 %', 'Blandningen väger 470 + 30 = 500 g. 30 / 500 = 0,06 = 6 %.', Object.assign({ e: s => Math.abs(unit(s[0], /%$/) - 6.4) < 0.05 ? 'Jämför med hela blandningen, även saltet.' : '' }, PROC)),
+    VAL('u45-2b', 'b)&nbsp; Liam säger: ”Häll i 30 g salt till, så blir salthalten dubbelt så stor.” Har han rätt?', ['Ja, dubbelt så mycket salt ger dubbelt så stor halt.', 'Nej, blandningen blir också tyngre, så det blir ungefär 11 %.', 'Nej, salthalten blir då mindre än förut.'], 1, 'Nej, ungefär 11 %', '60 g salt i 530 g: 60 / 530 ≈ 0,113.')] },
+  { avs: '4.5', nr: 3, q: 'Sommarlotteriet har 500 lotter och 60 vinster. Höstlotteriet har 300 lotter och 39 vinster.', led: 'Räkna ut andelen vinstlotter i procent för båda.', d: [
+    VAL('u45-3a', 'a)&nbsp; Vilket lotteri ger störst chans att vinna?', ['Sommarlotteriet', 'Höstlotteriet', 'Lika stor chans'], 1, 'Höstlotteriet', 'Sommar: 60 / 500 = 12 %. Höst: 39 / 300 = 13 %.'),
+    T1('u45-3b', 'b)&nbsp; Ett tredje lotteri har 48 vinster och samma vinstchans som Sommarlotteriet. Hur många lotter har det?', 400, '400 lotter', '12 % av lotterna ska vara 48: 48 / 0,12 = 400.', { efter: 'st' })] },
+  { avs: '4.5', nr: 4, q: 'Kvadratens sidor är delade i fyra lika långa delar. Hur stor andel av kvadraten är grön?', fig: () => attahorning(), led: 'Dela kvadraten i 4 · 4 = 16 små rutor. Varje vitt hörn är en halv ruta.', d: [
+    BR('u45-4a', 'a)&nbsp; i bråkform:', 7 / 8, br(7, 8), 'De vita hörnen är 4 halva rutor = 2 rutor av 16. Grönt: 14 / 16 = 7 / 8.'),
+    T1('u45-4b', 'b)&nbsp; i procent (hela procent):', 88, '88 %', '7 / 8 = 0,875 ≈ 88 %.', PROC)] },
+  { avs: '4.5', nr: 5, q: 'Elever fick svara på frågan ”Vilken skollunch är bäst?” 42 % svarade tacos, 33 % lasagne och 9 % fisk. Resten svarade vet ej. 24 elever svarade vet ej.', led: 'Hur många procent svarade vet ej? Hur många elever är 1 %?', d: [
+    T1('u45-5a', 'a)&nbsp; Hur många elever svarade på frågan?', 150, '150 elever', 'Vet ej: 100 – 42 – 33 – 9 = 16 %. 16 % är 24 elever, 1 % är 1,5 och 100 % är 150.', { efter: 'st' }),
+    T1('u45-5b', 'b)&nbsp; Hur många svarade tacos?', 63, '63 elever', '42 · 1,5 = 63.', { efter: 'st' })] },
+  // 4.6
+  { avs: '4.6', nr: 1, q: 'En period i ishockey är 20 min. En gång förlängdes en period så att den blev 23 min 45 s lång.', led: '45 s är 0,75 min.', d: [
+    T1('u46-1', 'Med hur många procent förlängdes perioden? Avrunda till hela procent.', 19, '19 %', 'Förlängningen är 3 min 45 s = 3,75 min. 3,75 / 20 = 0,1875 ≈ 19 %.', PROC)] },
+  { avs: '4.6', nr: 2, q: 'I en årskurs har 40 % av pojkarna och 20 % av flickorna glasögon.', led: 'Pröva med siffror: hur många pojkar och flickor har glasögon? Hur många elever är det totalt?', d: [
+    T1('u46-2a', 'a)&nbsp; Hur många procent av eleverna har glasögon om det är lika många pojkar som flickor?', 30, '30 %', 'Till exempel 100 + 100: 40 + 20 = 60 av 200 = 30 %.', PROC),
+    T1('u46-2b', 'b)&nbsp; Hur många procent har glasögon om det är 200 pojkar och 300 flickor?', 28, '28 %', '80 + 60 = 140 av 500 = 28 %.', PROC),
+    VAL('u46-2c', 'c)&nbsp; Varför blir svaret inte 60 %?', ['Man kan inte lägga ihop procent av olika grupper.', 'Man ska alltid dra bort 30 procentenheter.', 'Flickorna är fler än pojkarna i båda fallen.'], 0, 'Procenten är av olika grupper.', 'Svaret hamnar mellan 20 % och 40 %.')] },
+  { avs: '4.6', nr: 3, q: 'Promille (‰) betyder tusendel. 1 ‰ = 0,001.', led: '1 % = 10 ‰.', d: [
+    T1('u46-3a', 'a)&nbsp; Skriv 5 ‰ i procent.', 0.5, '0,5 %', `5 ‰ = ${br(5, 1000)} = ${br('0,5', 100)} = 0,5 %.`, PROC),
+    VAL('u46-3b', 'b)&nbsp; Omar säger: ”5 ‰ är detsamma som 0,05 %.” Har han rätt?', ['Ja, man flyttar decimaltecknet två steg.', 'Nej, 5 ‰ är 0,5 %. 0,05 % är bara 0,5 ‰.', 'Nej, 5 ‰ är 50 %.'], 1, 'Nej', '5 ‰ = 0,005 = 0,5 %.')] },
+  { avs: '4.6', nr: 4, q: 'Antalet elever på en skola ökade från 450 till 522.', led: 'Ökningen i procent = ökningen / det gamla antalet.', d: [
+    T1('u46-4a', 'a)&nbsp; Hur många procent ökade antalet elever?', 16, '16 %', 'Ökningen är 72. 72 / 450 = 0,16.', PROC),
+    OV('u46-4b', 'b)&nbsp; Nästa år ökar antalet med lika många procent igen. Hur många elever blir det då?', 605, 606, '606 elever', '522 · 1,16 ≈ 605,5 ≈ 606.', { efter: 'st', e: s => eq(s[0], 594) ? 'Det ökar med 16 % av 522, inte 72 elever igen.' : '' })] },
+  { avs: '4.6', nr: 5, q: 'Triangeln är likbent och rätvinklig. De lika långa sidorna är delade i fem lika långa delar. Hur stor andel av triangelns area är grön?', fig: () => triangel5(), led: 'En likbent rätvinklig triangel med sidan 4 delar har (4 / 5)² av hela arean.', d: [
+    BR('u46-5a', 'a)&nbsp; Svara med ett bråk i enklaste form:', 12 / 25, br(12, 25), `Triangeln med sidan 4 delar har ${br(16, 25)} av arean och den med sidan 2 delar ${br(4, 25)}. Det gröna: ${br(16, 25)} – ${br(4, 25)} = ${br(12, 25)}.`),
+    T1('u46-5b', 'b)&nbsp; Svara i procent:', 48, '48 %', '12 / 25 = 48 / 100 = 48 %.', PROC)] },
+  // 4.7
+  { avs: '4.7', nr: 1, q: 'Vilket tal saknas?', led: 'En timme = 60 min, en minut = 60 s. Ett varv för timvisaren = 12 h.', d: [
+    T1('u47-1a', 'a)&nbsp; 0,45 h =', 27, '27 min', '0,45 · 60 = 27.', { efter: 'min' }),
+    { id: 'u47-1b', h: () => `<div class="rad"><span>b)&nbsp;</span> ${inp('u47-1b', 0, { c: 'xs' })} s = ${br(2, 3)} min</div>`, r: s => eq(s[0], 40) ? 1 : 0, f: '40 s', w: '60 / 3 · 2 = 40.' },
+    T1('u47-1c', 'c)&nbsp; 3,2 min =', 192, '192 s', '3,2 · 60 = 192.', { efter: 's' }),
+    { id: 'u47-1d', h: () => `<div class="rad"><span>d)&nbsp;</span> ${inp('u47-1d', 0, { c: 'xs' })} min = ${br(3, 4)} h</div>`, r: s => eq(s[0], 45) ? 1 : 0, f: '45 min', w: '60 / 4 · 3 = 45.' },
+    T1('u47-1e', 'e)&nbsp; Hur många timmar har gått när timvisaren har vridit sig 0,25 varv?', 3, '3 h', 'Ett varv är 12 h: 0,25 · 12 = 3.', { efter: 'h', re: /h$/i })] },
+  { avs: '4.7', nr: 2, q: 'Hur mycket är', led: 'Räkna ut 1 % först. Ta sedan en femtedel eller tre fjärdedelar av det.', d: [
+    T1('u47-2a', `a)&nbsp; ${br(1, 5)} % av 4 500 kr?`, 9, '9 kr', '1 % av 4 500 är 45, och en femtedel av det är 9.', Object.assign({ e: s => eq(s[0], 900) ? `Det är ${br(1, 5)} av 4 500. Uppgiften gäller ${br(1, 5)} procent.` : '' }, KR)),
+    T1('u47-2b', `b)&nbsp; ${br(3, 4)} % av 6 000 kr?`, 45, '45 kr', '1 % av 6 000 är 60, och tre fjärdedelar av det är 45.', KR)] },
+  { avs: '4.7', nr: 3, q: 'Hanna, Leo och Moa köpte lotter tillsammans. Hanna betalade 15 kr, Leo 25 kr och Moa 40 kr. De vann 1 200 kr. Vinsten delas proportionellt mot insatsen.', led: 'Hur mycket ger varje insatt krona?', d: [
+    T1('u47-3a', 'Hanna får', 225, '225 kr', 'Insatsen var 80 kr. Varje krona ger 1 200 / 80 = 15 kr. 15 · 15 = 225.', KR),
+    T1('u47-3b', 'Leo får', 375, '375 kr', '25 · 15 = 375.', KR),
+    T1('u47-3c', 'Moa får', 600, '600 kr', '40 · 15 = 600.', KR)] },
+  { avs: '4.7', nr: 4, q: `Ett fat väger 18 kg när det är tomt. När fatet är fyllt till ${br(2, 3)} med olja väger det 98 kg.`, led: `Hur mycket väger oljan i ${br(2, 3)} fat? Glöm inte fatet.`, d: [
+    T1('u47-4', 'Hur mycket väger fatet när det är helt fyllt?', 138, '138 kg', `Oljan i ${br(2, 3)} fat väger 98 – 18 = 80 kg. En tredjedel väger 40 kg och ett fullt fat olja 120 kg. 120 + 18 = 138.`, { efter: 'kg', re: /kg$/i, e: s => eq(s[0], 147) ? 'Räkna bort fatets vikt innan du räknar ut hela.' : '' })] },
+  { avs: '4.7', nr: 5, q: 'En herde kom gående med 48 får. Någon frågade hur stor del av hjorden han hade med sig. Herden svarade: ”Fyra femtedelar av tre fjärdedelar.”', led: `Räkna ut ${br(4, 5)} · ${br(3, 4)} först.`, d: [
+    T1('u47-5', 'Hur stor var hela hjorden?', 80, '80 får', `${br(4, 5)} · ${br(3, 4)} = ${br(12, 20)} = ${br(3, 5)}. Tre femtedelar är 48, en femtedel 16 och hela hjorden 5 · 16 = 80.`, { efter: 'får' })] }
+];
+
+
+const DELAR = UPPG.flatMap(u => u.d.map(d => Object.assign(d, { u })));
+const key = u => u.key || (TYP === 'utm' ? `${u.avs}-${u.nr}` : String(u.nr));
+
+// ---------- lagring ----------
+const tom = () => ({ svar: {}, u: {} });
+let S = tom();
+try { const r = JSON.parse(localStorage.getItem(NYCKEL)); if (r && r.svar) S = Object.assign(tom(), r); } catch (e) {}
+const spara = () => { try { localStorage.setItem(NYCKEL, JSON.stringify(S)); } catch (e) {} };
+const us = u => S.u[key(u)] || (S.u[key(u)] = { forsok: 0, klar: false, direkt: false, visat: false, ok: {} });
+
+// ---------- rendering ----------
+const app = document.getElementById('app');
+const ARBETE = TYP === 'utm'
+  ? 'Uppgifterna är kluriga. Räkna och rita på papper först. Fastnar du kan du ta en <b>ledtråd</b>. Skriv sedan svaret här och klicka på <b>Kolla svaret</b>.'
+  : 'Räkna på papper och skriv svaret här. Klicka på <b>Kolla svaret</b> efter varje uppgift. Blir det fel får du försöka igen, och efter två försök kan du se svaret och en förklaring.';
+function kortHtml(u, i) {
+  let rub = '';
+  if (TYP === 'utm' && (i === 0 || UPPG[i - 1].avs !== u.avs)) rub = `<h2 class="avsnitt" id="a${u.avs}">${u.avs} ${AVS[u.avs]}</h2>`;
+  return `${rub}<section class="kort" id="u${key(u)}"><div class="fh"><span class="nr">${u.nr}</span><div class="fq">${TYP !== 'utm' ? `<span class="tagg">${u.avs} ${AVS[u.avs]}</span><br>` : ''}${u.q}</div></div>
+    <div class="innehall">${u.fig ? `<figure>${u.fig()}</figure>` : ''}${u.d.map(d => `<div class="del" data-d="${d.id}">${d.h()}<div class="fbplats"></div></div>`).join('')}
+    ${u.papper ? `<p class="mini">✏️ ${u.papper}</p>` : ''}
+    ${u.led ? `<div class="led" id="led${key(u)}">💡 <b>Ledtråd:</b> ${u.led}</div>` : ''}
+    <div class="verktyg"><button class="knapp kolla" type="button">Kolla svaret</button>${u.led ? '<button class="knapp sek ledk" type="button">💡 Ledtråd</button>' : ''}<button class="knapp sek visa" type="button" hidden>Visa svaret</button></div></div></section>`;
+}
+function rita() {
+  const n = UPPG.length;
+  app.innerHTML = `<div class="hero"><h1>Utmana dig kapitel 4, interaktiv</h1><p>Samband och förändring · Åk 7 · ${n} uppgifter${TYP === 'utm' ? ` i ${Object.keys(AVS).length} avsnitt` : ''}</p>
+    <p>Samma sorts uppgifter som i Utmana dig-häftet, men med nya tal. Några uppgifter ser lite annorlunda ut här så att datorn kan rätta dem.</p></div>
+    <div class="trycktips"><b>✏️ Så gör du:</b> ${ARBETE}</div>
+    <div class="info"><span aria-hidden="true">🔒</span><span><b>Det du skriver sparas bara i den här webbläsaren.</b> Ingenting skickas till läraren. Du kan stänga sidan och fortsätta senare på samma dator.</span></div>
+    ${TYP === 'utm' ? `<p class="liten">Hoppa till avsnitt: ${Object.keys(AVS).map(a => `<a href="#a${a}" style="color:var(--ink);font-weight:600">${a}</a>`).join(' · ')}</p>` : ''}
+    ${UPPG.map(kortHtml).join('')}
+    <div id="resultat"></div>
+    <div style="text-align:center"><button class="lank" id="radera" type="button">Börja om (radera mina svar på den här datorn)</button></div>`;
+  for (const d of DELAR) (S.svar[d.id] || []).forEach((v, k) => {
+    if (v == null || v === '') return;
+    app.querySelectorAll(`[data-p="${d.id}"][data-k="${k}"]`).forEach(el => { if (el.type === 'radio') el.checked = el.value === String(v); else el.value = v; });
+  });
+  stapla(app);
+  koppla();
+  UPPG.forEach(u => visa(u));
+  status(); slut();
+}
+function las(id) {
+  const ut = [];
+  app.querySelectorAll(`[data-p="${id}"]`).forEach(el => {
+    const k = +el.dataset.k;
+    if (el.type === 'radio') { if (el.checked) ut[k] = el.value; else if (ut[k] === undefined) ut[k] = ''; }
+    else ut[k] = siff(el.value.trim());
+  });
+  return ut;
+}
+const ifylld = d => { const s = las(d.id), opt = new Set([...app.querySelectorAll(`[data-p="${d.id}"][data-valfri]`)].map(e => +e.dataset.k)); return s.length && s.every((v, k) => opt.has(k) || (v !== '' && v != null)); };
+function koppla() {
+  app.querySelectorAll('[data-p]').forEach(el => {
+    el.addEventListener(el.type === 'radio' ? 'change' : 'input', () => { S.svar[el.dataset.p] = las(el.dataset.p); spara(); });
+    if (el.type !== 'radio') el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.closest('.kort').querySelector('.kolla').click(); } });
+  });
+  UPPG.forEach(u => {
+    const k = document.getElementById('u' + key(u));
+    k.querySelector('.kolla').onclick = () => kolla(u);
+    k.querySelector('.visa').onclick = () => { const st = us(u); st.visat = true; st.klar = true; spara(); visa(u); status(); slut(); };
+    const l = k.querySelector('.ledk'); if (l) l.onclick = () => { document.getElementById('led' + key(u)).classList.add('syns'); l.hidden = true; us(u).led = true; spara(); };
+  });
+  document.getElementById('radera').onclick = function () {
+    if (this.dataset.s !== '1') { this.dataset.s = '1'; this.textContent = 'Är du säker? Klicka igen för att radera alla dina svar.'; return; }
+    try { localStorage.removeItem(NYCKEL); } catch (e) {}
+    S = tom(); rita(); scrollTo(0, 0);
+  };
+}
+function kolla(u) {
+  const st = us(u);
+  if (st.klar) return;
+  const k = document.getElementById('u' + key(u));
+  const tomma = u.d.filter(d => !st.ok[d.id] && !ifylld(d));
+  if (tomma.length) {
+    tomma.forEach(d => k.querySelector(`[data-d="${d.id}"] .fbplats`).innerHTML = '<div class="fb halv"><span class="m">Skriv ett svar först.</span></div>');
+    return;
+  }
+  st.forsok++;
+  u.d.forEach(d => { S.svar[d.id] = las(d.id); if (!st.ok[d.id] && d.r(S.svar[d.id]) > 0) st.ok[d.id] = true; });
+  if (u.d.every(d => st.ok[d.id])) { st.klar = true; st.direkt = st.forsok === 1; }
+  spara(); visa(u, true); status(); slut();
+}
+const tipsFel = d => { const t = d.e && d.e(S.svar[d.id] || []); return t ? `<span class="why vf">💡 ${t}</span>` : ''; };
+function visa(u, nyss) {
+  const st = us(u), k = document.getElementById('u' + key(u));
+  if (!st.forsok && !st.visat) { if (st.led) { const l = k.querySelector('.ledk'); if (l) { l.hidden = true; document.getElementById('led' + key(u)).classList.add('syns'); } } return; }
+  u.d.forEach(d => {
+    const el = k.querySelector(`[data-d="${d.id}"]`), ok = st.ok[d.id];
+    el.classList.toggle('ok', !!ok); el.classList.toggle('fel', !ok && !st.visat);
+    if (ok || st.klar) el.querySelectorAll('[data-p]').forEach(i => i.disabled = true);
+    let fb = '';
+    if (ok) fb = `<div class="fb ok"><span class="m">✓ Rätt!</span>${st.klar && d.w ? `<span class="why">${d.w}</span>` : ''}</div>`;
+    else if (st.visat) fb = `<div class="fb halv"><span class="m">Rätt svar: ${d.f}</span>${tipsFel(d)}<span class="why">${d.w}</span></div>`;
+    else fb = `<div class="fb nej"><span class="m">✗ Inte rätt än. Försök igen!</span>${tipsFel(d)}</div>`;
+    el.querySelector('.fbplats').innerHTML = fb;
+  });
+  if (st.led) { const l = k.querySelector('.ledk'); if (l) l.hidden = true; const ld = document.getElementById('led' + key(u)); if (ld) ld.classList.add('syns'); }
+  k.querySelector('.kolla').hidden = st.klar;
+  k.querySelector('.visa').hidden = st.klar || st.forsok < 2;
+  if (st.klar) { const l = k.querySelector('.ledk'); if (l) l.hidden = true; }
+  k.classList.toggle('klar', st.klar); k.classList.toggle('direkt', st.klar && st.direkt); k.classList.toggle('hjalp', st.klar && !st.direkt);
+  stapla(k);
+  if (nyss && !st.klar) { const f = k.querySelector('.del.fel input:not([disabled])'); f && f.focus({ preventScroll: true }); }
+}
+function status() {
+  const n = UPPG.filter(u => us(u).klar).length;
+  if (!document.getElementById('status')) document.body.insertAdjacentHTML('beforeend', `<div class="status" id="status"><div class="wrap"><div class="prog"><small></small><div class="bar"><i></i></div></div><a class="knapp sek" href="#resultat" style="text-decoration:none">Mitt resultat</a></div></div>`);
+  const st = document.getElementById('status');
+  st.querySelector('small').textContent = `${n} av ${UPPG.length} uppgifter klara`;
+  st.querySelector('.bar i').style.width = (n / UPPG.length * 100) + '%';
+}
+function slut() {
+  const klara = UPPG.filter(u => us(u).klar), direkt = klara.filter(u => us(u).direkt), kvar = UPPG.length - klara.length;
+  const hjalp = klara.filter(u => !us(u).direkt);
+  const per = {};
+  hjalp.forEach(u => (per[u.avs] = per[u.avs] || []).push(u));
+  const lista = Object.keys(per).length ? `<div class="trana"><h3>Det här kan du träna mer på</h3><ul>${Object.keys(per).map(a => `<li><b>${a} ${AVS[a]}</b> (uppgift ${per[a].map(u => `<a href="#u${key(u)}">${u.nr}</a>`).join(', ')}). ${TIPS[a] || ''}</li>`).join('')}</ul>
+    <p class="liten" style="margin-top:8px">Titta på avsnittet under <b>Lektioner</b> och träna mer i <b>Interaktiva övningar</b>.</p></div>` : '';
+  const helt = !kvar && !hjalp.length ? `<div class="trana"><h3>Starkt jobbat! 🎉</h3><p style="margin:0">Du klarade allt på första försöket.${TYP !== 'utm' ? ' Vill du ha mer utmaning? Prova <b>Utmana dig</b>.' : ' Prova <b>Nå toppen</b> också!'}</p></div>` : '';
+  const resEl = document.getElementById('resultat'); setTimeout(() => stapla(resEl));
+  resEl.innerHTML = `<section class="res" aria-live="polite"><h2>Mitt resultat</h2>
+    <div class="stor">${direkt.length}<small> av ${UPPG.length} rätt på första försöket</small></div>
+    <p class="liten">${kvar ? `Du har ${kvar} ${kvar === 1 ? 'uppgift' : 'uppgifter'} kvar.` : 'Du har gjort alla uppgifter.'} Grön siffra = rätt direkt, gul = rätt efter fler försök eller med hjälp av svaret.</p>${lista}${helt}</section>`;
+}
+rita();
+})();
+</script>
+</body></html>
