@@ -204,8 +204,8 @@ function starta() {
 }
 document.getElementById("starta").onclick = starta;
 function las(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(t.replace(/−/g, " minus ").replace(/·/g, " gånger ").replace(/\//g, " delat med ")); u.lang = "sv-SE"; u.rate = 0.9; speechSynthesis.speak(u); }
-function bråkText(el) { const c = el.cloneNode(true); c.querySelectorAll(".br").forEach(b => { const [t, n] = b.children; b.textContent = ` ${t.textContent} ${({2:"halvor",3:"tredjedelar",4:"fjärdedelar",10:"tiondelar"})[+n.textContent] || ("delat med " + n.textContent)} `; }); c.querySelectorAll("i,.stod,.led").forEach(x => x.remove()); return c.textContent; }
+  const u = new SpeechSynthesisUtterance(t.replace(/−/g, " minus ").replace(/√/g, " roten ur ").replace(/²/g, " i kvadrat ").replace(/³/g, " i kubik ").replace(/·/g, " gånger ").replace(/\//g, " delat med ")); u.lang = "sv-SE"; u.rate = 0.9; speechSynthesis.speak(u); }
+function bråkText(el) { const c = el.cloneNode(true); c.querySelectorAll(".br").forEach(b => { const [t, n] = b.children; b.textContent = ` ${t.textContent} ${({2:"halvor",3:"tredjedelar",4:"fjärdedelar",10:"tiondelar"})[+n.textContent] || ("delat med " + n.textContent)} `; }); c.querySelectorAll("sup").forEach(x => { x.textContent = x.textContent === "2" ? " i kvadrat " : " upphöjt till " + x.textContent + " "; }); c.querySelectorAll("i,.stod,.led").forEach(x => x.remove()); return c.textContent; }
 document.getElementById("del2").addEventListener("click", e => {
   const f = e.target.closest(".fraga"); if (!f) return;
   if (e.target.closest(".ledk")) f.querySelector(".led").classList.toggle("visas");
