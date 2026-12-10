@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Utmana dig kapitel 2 interaktiv – åk 9 – Mattekompassen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../bilder/kompass-liten.png">
+<link rel="apple-touch-icon" href="../bilder/appikon/ikon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#F4F3EF">
+<style>
+
+:root{--ink:#92405F;--main:#B0607E;--l:#D795AC;--vl:#F8E8EE;--w:#FCF4F6;--ram:#EFCAD7;--bg:#F3EAEA;--txt:#1E2B3A;--mut:#5B6472;
+--ok:#256B4C;--okbg:#E3F3EA;--okram:#9FD1B6;--nej:#A3241C;--nejbg:#FBE9E7;--nejram:#EDB3AC;--halv:#7A5A00;--halvbg:#FFF4D6;--halvram:#EBCF83}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.topp{background:#fff;border-bottom:1px solid var(--ram)}
+header.topp .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+.logo{display:flex;align-items:center;gap:9px;color:var(--txt);text-decoration:none;font-weight:800;font-size:17px}
+.logo img{width:30px;height:30px}
+.logo small{display:block;font-weight:500;font-size:12px;color:var(--mut);margin-top:-3px}
+.tag{font-size:13.5px;font-weight:700;color:var(--ink);background:var(--vl);border:1px solid var(--ram);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.hero{background:linear-gradient(115deg,var(--ink) 0%,var(--main) 100%);color:#fff;border-radius:20px;padding:22px 24px;margin:20px 0 8px}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:30px;line-height:1.15;margin:0 0 6px}
+.hero p{margin:4px 0;opacity:.95;font-size:16px}
+.info{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--ram);border-radius:14px;padding:12px 16px;margin:12px 0 4px;font-size:15px;color:var(--mut)}
+.info b{color:var(--txt)}
+h2.del{font-family:Fraunces,Georgia,serif;font-size:22px;margin:22px 0 2px;color:var(--ink)}
+.del-sub{margin:0 0 6px;color:var(--mut);font-style:italic;font-size:15px}
+.kort{background:#fff;border:1px solid var(--ram);border-radius:16px;padding:16px 20px 18px;margin:14px 0;position:relative}
+.kort.klar{border-color:var(--l)}
+.fh{display:flex;gap:12px;align-items:flex-start}
+.nr{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--vl);color:var(--ink);font-weight:800;font-size:16px;border:1px solid var(--ram)}
+.kort.klar .nr{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fq{flex:1;padding-top:4px}
+.pts{flex:none;font-size:13px;color:var(--mut);padding-top:7px;white-space:nowrap}
+.innehall{margin-left:46px}
+.del-d{margin:12px 0 0}
+.rad{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+input.svar{font:inherit;font-size:17px;width:7.5em;padding:6px 10px;border:2px solid var(--ram);border-radius:10px;background:var(--w);color:var(--txt)}
+input.svar.bred{width:15em;max-width:100%}
+input.svar.sm{width:4.6em;text-align:center;padding:6px 4px}
+input.svar.xs{width:2.8em;text-align:center;padding:5px 2px}
+.gp{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.gp sup{margin-left:-3px}
+sup input.svar.xs{width:2.4em;font-size:14px;padding:2px;position:relative;top:-12px}
+.bl{display:inline-flex;align-items:center;gap:4px}
+.bl .br input{margin:2px 0}
+.trycktips{background:#fff;border:2px solid var(--l);border-radius:14px;padding:12px 16px;margin:12px 0 4px;font-size:15.5px}
+.trycktips b{color:var(--ink)}
+input.svar:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px var(--vl);background:#fff}
+input.svar:disabled{opacity:1;color:var(--txt);background:#F6F3F4;border-color:#E2DADD}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.opts.lod{flex-direction:column;align-items:stretch}
+.opt{position:relative;display:flex;align-items:center;gap:8px;border:2px solid var(--ram);background:var(--w);border-radius:12px;padding:7px 14px;cursor:pointer;font-weight:500;min-height:44px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:hover{border-color:var(--l)}
+.opt:has(input:focus-visible){box-shadow:0 0 0 3px var(--vl);border-color:var(--main)}
+.opt:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.opt:has(input:disabled){cursor:default}
+.opt .bok{font-weight:800}
+.liten{font-size:14.5px;color:var(--mut);margin:10px 0 2px}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}
+.br>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+figure{margin:10px 0 4px}
+figure svg{display:block;max-width:100%;height:auto}
+svg .g{stroke:#D9E7F0;stroke-width:1}
+svg .ax{stroke:#2B3440;stroke-width:1.6;fill:none}
+svg text{font:12px Inter,system-ui,sans-serif;fill:#3A4350}
+svg .lbl{font-weight:700;fill:var(--ink);font-size:14px}
+table.tab{border-collapse:collapse;margin:6px 0}
+table.tab td,table.tab th{border:1.5px solid #C9BFC3;padding:6px 12px;text-align:center;min-width:52px}
+table.tab th{background:var(--vl);color:var(--ink)}
+.tecken{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.tecken button{font:inherit;font-weight:700;font-size:18px;min-width:44px;height:40px;border-radius:10px;border:2px solid var(--ram);background:#fff;color:var(--ink);cursor:pointer}
+.tecken button:active{background:var(--vl)}
+.tecken span{font-size:13.5px;color:var(--mut)}
+.fb{margin:10px 0 0;padding:10px 14px;border-radius:12px;font-size:15.5px;border:1px solid}
+.fb.ok{background:var(--okbg);border-color:var(--okram)}
+.fb.nej{background:var(--nejbg);border-color:var(--nejram)}
+.fb.halv{background:var(--halvbg);border-color:var(--halvram)}
+.fb .m{font-weight:800}
+.fb.ok .m{color:var(--ok)} .fb.nej .m{color:var(--nej)} .fb.halv .m{color:var(--halv)}
+.fb .why{color:var(--mut);display:block;margin-top:2px}
+.fb .vf{color:var(--txt);font-weight:600}
+.slut{background:#fff;border:1px solid var(--ram);border-radius:16px;padding:18px 20px;margin:20px 0 10px;text-align:center}
+.slut p{margin:0 0 10px}
+.varning{background:var(--halvbg);border:1px solid var(--halvram);border-radius:12px;padding:10px 14px;margin:10px 0;text-align:left}
+.knapp{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:12px 22px;background:var(--ink);color:#fff;cursor:pointer;min-height:48px}
+.knapp:hover{filter:brightness(1.08)}
+.knapp.sek{background:#fff;color:var(--ink);border:2px solid var(--ram)}
+.knappar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.lank{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:8px}
+.status{position:sticky;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--ram);backdrop-filter:blur(6px);z-index:5}
+.status .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.prog{flex:1;max-width:340px}
+.prog small{display:block;font-size:13.5px;color:var(--mut);font-weight:600}
+.bar{height:8px;background:var(--vl);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--main);border-radius:99px;transition:width .3s}
+.status .knapp{padding:9px 18px;min-height:42px;font-size:15.5px}
+/* resultat */
+.res{background:#fff;border:2px solid var(--l);border-radius:20px;padding:20px 22px;margin:20px 0}
+.res h2{font-family:Fraunces,Georgia,serif;font-size:26px;margin:0 0 4px;color:var(--ink)}
+.stor{font-family:Fraunces,Georgia,serif;font-size:46px;font-weight:700;color:var(--ink);line-height:1}
+.stor small{font-size:22px;color:var(--mut)}
+.resgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;margin-top:14px}
+.avs{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:4px 10px;align-items:center;font-size:15.5px;margin-top:8px}
+.avs .bar{height:10px;margin:0}
+.avs b{font-weight:600}
+.avs span.n{text-align:right;font-weight:700;color:var(--ink)}
+.trana{background:var(--w);border:1px solid var(--ram);border-radius:14px;padding:12px 16px;margin-top:10px}
+.trana h3{margin:0 0 6px;font-size:17px}
+.trana ul{margin:0;padding-left:20px}
+.trana li{margin:6px 0;font-size:15.5px}
+.trana a{color:var(--ink);font-weight:600}
+.kod{display:none;background:var(--vl);border:2px dashed var(--l);border-radius:16px;padding:14px 16px;text-align:center}
+.kod h3{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.kod .k{font:700 26px/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--txt);margin:8px 0;word-break:break-all;user-select:all}
+.kod p{font-size:14.5px;color:var(--mut);margin:6px 0}
+.kod .knapp{padding:9px 18px;min-height:42px;font-size:15.5px}
+footer{color:var(--mut);font-size:13.5px;text-align:center;padding:26px 16px 40px}
+@media (max-width:700px){
+  body{font-size:16px}
+  .hero h1{font-size:25px}
+  .hero{padding:18px}
+  .kort{padding:14px 14px 16px}
+  .innehall{margin-left:0}
+  .resgrid{grid-template-columns:1fr}
+  .avs{grid-template-columns:minmax(0,1fr) 80px 44px}
+  .kod .k{font-size:22px}
+  .tag{display:none}
+}
+@media (max-width:520px){table.tab{font-size:14px}main table.tab td,main table.tab th{padding:4px 5px;min-width:34px}.tab input.svar.sm{width:3.4em}}
+
+/* tillägg för övningsläget */
+.tagg{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--vl);border:1px solid var(--ram);border-radius:999px;padding:1px 9px;margin-bottom:4px}
+h2.avsnitt{font-family:Fraunces,Georgia,serif;font-size:23px;margin:30px 0 0;color:var(--ink);padding-bottom:4px;border-bottom:2px solid var(--ram)}
+.kort.klar.direkt{border-color:var(--okram)}
+.kort.klar.direkt .nr{background:var(--ok);border-color:var(--ok)}
+.kort.klar.hjalp .nr{background:var(--halv);border-color:var(--halv)}
+.verktyg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.verktyg .knapp{padding:8px 18px;min-height:42px;font-size:15.5px}
+.verktyg .knapp.sek{padding:6px 14px}
+.led{display:none;background:#FFF9E8;border:1px solid var(--halvram);border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:15.5px}
+.led.syns{display:block}
+.del.ok input.svar{border-color:var(--okram);background:var(--okbg)}
+.del.fel input.svar{border-color:var(--nejram)}
+.mini{font-size:14px;color:var(--mut);margin:8px 0 0}
+.pris{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.pris span{display:inline-flex;flex-direction:column;align-items:center;min-width:110px;background:var(--w);border:2px solid var(--ram);border-radius:12px;padding:8px 12px;font-weight:600}
+.pris span i{font-style:normal;font-size:28px;line-height:1.2}
+.pris span b{color:var(--ink);font-size:17px}
+.hand{font-family:"Comic Sans MS","Segoe Print",cursive;background:#FFFDF5;border:1px dashed #D8CFA8;border-radius:10px;padding:8px 14px;display:inline-block;line-height:1.7}
+.tva{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+.mitt{text-align:center;font-size:19px;margin:10px 0}
+table.magi td{width:52px;height:46px;padding:2px}
+table.magi input.svar.xs{width:2.9em}
+</style></head><body>
+<header class="topp"><div class="wrap"><span class="logo"><img src="../bilder/kompass-liten.png" alt="" onerror="this.remove()"><span>Mattekompassen<small>Örtagårdsskolan 7–9</small></span></span><span class="tag">Åk 9 · Kapitel 2 · Utmana dig</span></div></header>
+<main class="wrap" id="app"></main>
+<footer>Mattekompassen · Örtagårdsskolan 7–9</footer>
+<script>
+(() => {
+const TYP = 'utm', NYCKEL = 'mk-ova-utm-ak9-kap2';
+const MAX = new Proxy({}, { get: () => 1 });
+// ---------- rättningshjälpare (samma som i de interaktiva övningsproven) ----------
+
+const norm = v => String(v ?? '').replace(/[\s ]/g, '').replace(/[−–]/g, '-');
+function tal(v) {
+  let s = norm(v).replace(/^[a-zåäö]=/i, '').replace(/(kr|%|m\/s|procentenheter|procent|st)$/i, '').replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+const eq = (v, x) => Math.abs(tal(v) - x) < 1e-9;
+const NUM = /^[+-]?(\d+\.?\d*|\.\d+)$/;
+function linjar(v) {
+  let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/[·*×⋅]/g, '').replace(/^y=/, '').replace(/=y$/, '');
+  if (!s || !/^[-+0-9.x]+$/.test(s)) return null;
+  let k = 0, m = 0;
+  for (const t of s.match(/[+-]?[^+-]+/g) || []) {
+    if (t.endsWith('x')) { let c = t.slice(0, -1); if (c === '' || c === '+') c = '1'; if (c === '-') c = '-1'; if (!NUM.test(c)) return null; k += parseFloat(c); }
+    else { if (!NUM.test(t)) return null; m += parseFloat(t); }
+  }
+  return { k, m };
+}
+function rakna(s) {
+  let i = 0; const p = () => s[i];
+  const num = () => { const m = /^(\d+(\.\d+)?|\.\d+)/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return parseFloat(m[0]); };
+  const fak = () => { if (p() === '-') { i++; return -fak(); } if (p() === '(') { i++; const v = sum(); if (p() !== ')') throw 0; i++; return v; } return num(); };
+  const prod = () => { let v = fak(); while (p() === '*' || p() === '/') { const o = s[i++], w = fak(); v = o === '*' ? v * w : v / w; } return v; };
+  const sum = () => { let v = prod(); while (p() === '+' || p() === '-') { const o = s[i++], w = prod(); v = o === '+' ? v + w : v - w; } return v; };
+  const v = sum(); if (i !== s.length) throw 0; return v;
+}
+const inp = (id, k, o = {}) => `<input class="svar ${o.c || ''}" data-p="${id}" data-k="${k}" inputmode="${o.mode || 'decimal'}" autocomplete="off" spellcheck="false" aria-label="${o.al || 'Svar'}"${o.ph ? ` placeholder="${o.ph}"` : ''}>`;
+const val = (id, k, alt, lod) => `<div class="opts${lod ? ' lod' : ''}" role="radiogroup">${alt.map((a, i) => `<label class="opt"><input type="radio" name="${id}-${k}" value="${i}" data-p="${id}" data-k="${k}"><span>${a}</span></label>`).join('')}</div>`;
+const br = (t, n) => `<span class="br"><span>${t}</span><span>${n}</span></span>`;
+const tecken = (t, txt) => `<div class="tecken">${t.map(c => `<button type="button" data-t="${c}" aria-label="Skriv ${c}">${c}</button>`).join('')}${txt ? `<span>${txt}</span>` : ''}</div>`;
+const JANEJ = ['Ja', 'Nej'];
+
+// ---------- generiska hjälpare för uppgifter ----------
+const unit = (v, re) => tal(String(v ?? '').replace(re, '').trim());
+const xs = (id, k, al) => inp(id, k, { c: 'xs', al });
+const blandad = (id, k, al) => `<span class="bl">${xs(id, k, al + ', heltal').replace('<input', '<input data-valfri')}<span class="br"><span>${xs(id, k + 1, al + ', täljare')}</span><span>${xs(id, k + 2, al + ', nämnare')}</span></span></span>`;
+const sgd = (a, b) => b ? sgd(b, a % b) : Math.abs(a);
+function bl(s, k) { // blandad form -> {v, enkel}
+  const h = s[k] === '' || s[k] == null ? 0 : tal(s[k]), t = tal(s[k + 1]), n = tal(s[k + 2]);
+  if ([h, t, n].some(isNaN) || !n) return null;
+  return { v: h + t / n, enkel: sgd(t, n) === 1 && t < n };
+}
+function uttr(v) {
+  let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/(kr|cm|st)$/, '').replace(/[·*×⋅]/g, '');
+  if (/^\(.*\)$/.test(s) && !/\).*\(/.test(s)) s = s.slice(1, -1);
+  if (!s || !/^[-+0-9.a-z]+$/.test(s)) return null;
+  const ut = {};
+  for (const t of s.match(/[+-]?[^+-]+/g) || []) {
+    const m = /^([+-]?)(\d*\.?\d*)([a-z]?)$/.exec(t); if (!m || (m[2] === '' && !m[3])) return null;
+    const c = (m[1] === '-' ? -1 : 1) * (m[2] === '' ? 1 : parseFloat(m[2])); if (isNaN(c)) return null;
+    ut[m[3]] = (ut[m[3]] || 0) + c;
+  }
+  return ut;
+}
+const lika = (v, mal) => { const u = uttr(v); if (!u) return false; const k = new Set([...Object.keys(u), ...Object.keys(mal)]); for (const n of k) if (Math.abs((u[n] || 0) - (mal[n] || 0)) > 1e-9) return false; return true; };
+// uttrycksruta: X(id, fore, {x: 3, '': 4}, facit, förklaring, {e})
+const X = (id, fore, mal, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: o.c ?? 'bred', mode: 'text', al: o.al || 'Uttryck' })}${o.efter ? ' ' + o.efter : ''}</div>`, r: s => lika(s[0], mal) ? MAX[id] : 0, f, w, e: o.e });
+// allmänt uttryck: räknas ut numeriskt i några punkter (tillåter x², x^2, 3x, 2(x+1), x/5, ab)
+function uttrV(v, vars, re) {
+  let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/[·×⋅*]/g, '*').replace(/²/g, '^2').replace(/³/g, '^3').replace(/:/g, '/');
+  if (re) s = s.replace(re, '');
+  if (!s || !/^[-+*/^().0-9a-zåäö]+$/.test(s)) return NaN;
+  let i = 0; const p = () => s[i];
+  const atom = () => { const c = p(); if (c === '(') { i++; const v = sum(); if (p() !== ')') throw 0; i++; return v; } const m = /^(\d+(\.\d+)?|\.\d+)/.exec(s.slice(i)); if (m) { i += m[0].length; return parseFloat(m[0]); } if (c && /[a-z]/.test(c) && c in vars) { i++; return vars[c]; } throw 0; };
+  const pot = () => { let b = atom(); if (p() === '^') { i++; b = Math.pow(b, fak()); } return b; };
+  const fak = () => { if (p() === '-') { i++; return -fak(); } if (p() === '+') { i++; return fak(); } return pot(); };
+  const prod = () => { let v = fak(); for (;;) { const c = p(); if (c === '*' || c === '/') { i++; const w = fak(); v = c === '*' ? v * w : v / w; } else if (c && /[0-9a-z.(]/.test(c)) v *= pot(); else return v; } };
+  const sum = () => { let v = prod(); while (p() === '+' || p() === '-') { const o = s[i++], w = prod(); v = o === '+' ? v + w : v - w; } return v; };
+  try { const r = sum(); return i === s.length ? r : NaN; } catch (e) { return NaN; }
+}
+const PUNKTER = [[1.7, 2.3, .6, 3.1], [-2.4, .9, 1.3, -.7], [3.3, -1.1, 2.2, 1.9]];
+const samma = (v, fn, nv, re) => PUNKTER.every(pt => { const o = {}; nv.forEach((c, k) => o[c] = pt[k]); const a = uttrV(v, o, re), b = fn(o); return isFinite(a) && Math.abs(a - b) < 1e-6 * (1 + Math.abs(b)); });
+function forenklat(v, n, re) { // högst n termer, inga parenteser, ingen variabel två gånger i samma term
+  let s = norm(v).toLowerCase(); if (re) s = s.replace(re, '');
+  if (/[()]/.test(s)) return false;
+  const t = s.replace(/^[-+]/, '').split(/[-+]/);
+  return t.length <= n && t.every(x => { const l = x.replace(/\^\d+/g, '').match(/[a-z]/g) || []; return new Set(l).size === l.length; });
+}
+// XU(id, fore, o => värde, ['x'], facit, förklaring, {enkel: antal termer, halv: poäng om rätt men ej förenklat, re, efter, c, e})
+const XU = (id, fore, fn, nv, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: o.c ?? 'bred', mode: 'text', al: o.al || 'Uttryck' })}${o.efter ? ' ' + o.efter : ''}</div>`,
+  r: s => !samma(s[0], fn, nv, o.re) ? 0 : (!o.enkel || forenklat(s[0], o.enkel, o.re)) ? MAX[id] : (o.halv ?? 0), f, w,
+  e: s => samma(s[0], fn, nv, o.re) && o.enkel && !forenklat(s[0], o.enkel, o.re) ? 'Rätt värde, men förenkla så långt det går.' : (o.e ? o.e(s) : '') });
+const T1 = (id, fore, svar, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: o.c || 'sm', mode: o.mode })}${o.efter ? ' ' + o.efter : ''}</div>`, r: s => { const v = o.re ? unit(s[0], o.re) : s[0]; if (eq(v, svar)) return MAX[id]; const d = (o.delv || []).find(([x]) => eq(v, x)); return d ? d[1] : 0; }, f, w, e: o.e });
+const VAL = (id, fore, alt, ratt, f, w, lod, e) => ({ id, h: () => `${fore ? `<div class="del-d">${fore}</div>` : ''}${val(id, 0, alt, lod)}`, r: s => +s[0] === ratt ? 1 : 0, f, w, e });
+
+// bråk- och grundpotensrutor
+const bråk = (id, k, al) => br(xs(id, k, al + ', täljare'), xs(id, k + 1, al + ', nämnare'));
+const bv = (s, k) => { const t = tal(s[k]), n = tal(s[k + 1]); return isNaN(t) || isNaN(n) || !n ? null : { v: t / n, enkel: sgd(t, n) === 1 }; };
+const lik = (a, b) => Math.abs(a - b) < 1e-9;
+// bråkuppgift: enkel = måste vara förkortat; tillåter heltal i blandad form om blandad=true
+const BR = (id, fore, v, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${o.blandad ? blandad(id, 0, 'Svar') : bråk(id, 0, 'Svar')}</div>${o.blandad ? '<p class="liten">Lämna heltalsrutan tom om du inte behöver den.</p>' : ''}`,
+  r: s => { const b = o.blandad ? bl(s, 0) : bv(s, 0); if (!b || !lik(b.v, v)) return 0; const enkel = o.blandad ? (o.blform ? b.enkel : sgd(tal(s[1]), tal(s[2])) === 1) : b.enkel; return enkel || o.oenkelOk ? MAX[id] : (o.delv ?? 0); },
+  f, w, e: s => { const b = o.blandad ? bl(s, 0) : bv(s, 0); return b && lik(b.v, v) ? (o.blform ? 'Rätt värde. Skriv det i blandad form och förkorta.' : 'Rätt värde, men förkorta så långt det går.') : (o.e ? o.e(s, b) : ''); } });
+// grundpotensform: faktor · 10^exp
+const gpH = (id, k) => `<span class="gp">${inp(id, k, { c: "sm", al: "Faktor" })} · 10<sup>${inp(id, k + 1, { c: "xs", mode: "text", al: "Exponent" })}</sup></span>`;
+const gp = (s, k) => { const f = tal(s[k]), e = tal(s[k + 1]); return isNaN(f) || isNaN(e) ? null : { v: f * Math.pow(10, e), ok: f >= 1 && f < 10 }; };
+const GP = (id, fore, v, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${gpH(id, 0)}</div>`,
+  r: s => { let g = gp(s, 0); if (g && (o.alt || []).some(x => Math.abs(g.v - x) < Math.abs(x) * 1e-9)) g = { v, ok: g.ok }; if (!g || Math.abs(g.v - v) > Math.abs(v) * 1e-9) return (o.delv && g && o.delv.some(x => Math.abs(g.v - x) < Math.abs(x) * 1e-9)) ? 1 : 0; return g.ok ? MAX[id] : (MAX[id] > 1 ? 1 : 0); }, f, w,
+  e: s => { const g = gp(s, 0); return g && Math.abs(g.v - v) <= Math.abs(v) * 1e-9 && !g.ok ? 'Rätt värde, men i grundpotensform ska faktorn vara minst 1 och mindre än 10.' : (o.e ? o.e(s, g) : ''); } });
+
+
+// ---------- gemensamma figurer (SVG/HTML) för alla kapitel ----------
+const pris = v => `<div class="pris">${v.map(([n, p]) => `<span>${n}<b>${p}</b></span>`).join('')}</div>`;
+// bråkbild: rektanglar med n delar, k färgade
+function bit(k, n, x, y) { let s = ''; const w = 26, h = 54; for (let i = 0; i < n; i++) s += `<rect x="${x + i * w}" y="${y}" width="${w}" height="${h}" fill="${i < k ? 'var(--l)' : '#fff'}" stroke="#2B3440" stroke-width="1.6"/>`; return [s, x + n * w]; }
+function brakbild(delar) { let s = '', x = 6; for (const d of delar) { if (typeof d === 'string') { s += `<text x="${x + 14}" y="44" text-anchor="middle" style="font-size:26px;font-weight:700">${d}</text>`; x += 28; } else { const [t, nx] = bit(d[0], d[1], x, 6); s += t; x = nx + 10; } } return `<svg viewBox="0 0 ${x} 66" width="${x}" role="img" aria-label="Bråkbild">${s}</svg>`; }
+// rutmönster: figs = [[[kolumn, rad], ...], ...] (rad uppåt). Etikett "Figur 1, 2, 3"
+function rutor(figs, o = {}) {
+  const r = o.r || 22, gap = 34; let x = 10, s = '', H = Math.max(...figs.map(f => Math.max(...f.map(p => p[1])) - Math.min(...f.map(p => p[1])) + 1)) * r;
+  figs.forEach((f, i) => {
+    const c0 = Math.min(...f.map(p => p[0])), r0 = Math.min(...f.map(p => p[1])), w = (Math.max(...f.map(p => p[0])) - c0 + 1) * r;
+    for (const [c, rr] of f) s += `<rect x="${x + (c - c0) * r}" y="${10 + H - (rr - r0 + 1) * r}" width="${r}" height="${r}" fill="${o.fyll || 'var(--vl)'}" stroke="${o.kant || 'var(--ink)'}" stroke-width="1.5"/>`;
+    s += `<text x="${x + w / 2}" y="${H + 34}" text-anchor="middle" style="font-size:14px">${o.namn ? o.namn[i] : 'Figur ' + (i + 1)}</text>`; x += w + gap;
+  });
+  return `<svg viewBox="0 0 ${x} ${H + 44}" width="${x}" role="img" aria-label="Mönster av rutor">${s}</svg>`;
+}
+// prickar/mynt i rader: figs = [[antal per rad, ...], ...]
+function prickar(figs, o = {}) {
+  const d = o.d || 18; let x = 10, s = '', H = Math.max(...figs.map(f => f.length)) * d;
+  figs.forEach((f, i) => { const w = Math.max(...f) * d; f.forEach((n, rad) => { for (let k = 0; k < n; k++) s += `<circle cx="${x + k * d + d / 2}" cy="${10 + H - rad * d - d / 2}" r="${d / 2 - 2}" fill="${o.fyll || '#E9C46A'}" stroke="#8A6D1F" stroke-width="1.2"/>`; });
+    s += `<text x="${x + w / 2}" y="${H + 32}" text-anchor="middle" style="font-size:14px">Figur ${i + 1}</text>`; x += w + 34; });
+  return `<svg viewBox="0 0 ${x} ${H + 42}" width="${x}" role="img" aria-label="Mönster">${s}</svg>`;
+}
+// påsar med okänt antal kulor: [påse, kulor] = [påse, kulor]
+function pasar(v, h, namn = ['A', 'B']) {
+  const pase = (x, t) => `<path d="M${x + 10} 40h70l8 80H${x}z" fill="#F3E6C8" stroke="#8B7550" stroke-width="2"/><path d="M${x + 22} 26h46l12 14H${x + 10}z" fill="#E6D3A8" stroke="#8B7550" stroke-width="2"/><text x="${x + 45}" y="146" text-anchor="middle" class="lbl">${t}</text>`;
+  const kulor = (x, n) => { let s = ''; const per = n > 8 ? 4 : n; for (let i = 0; i < n; i++) s += `<circle cx="${x + (i % per) * 20 + 10}" cy="${110 - Math.floor(i / per) * 20}" r="8" fill="${['#4A90C2', '#E07A5F', '#E9B949', '#2E6B2E'][i % 4]}" stroke="#333"/>`; return [s, x + Math.min(n, per) * 20]; };
+  let s = pase(10, namn[0]); let [k1, x1] = kulor(150, v); s += `<text x="125" y="90" class="lbl" style="font-size:24px">+</text>` + k1;
+  s += `<text x="${x1 + 20}" y="90" class="lbl" style="font-size:24px">=</text>` + pase(x1 + 50, namn[1]); let [k2, x2] = kulor(x1 + 190, h); s += `<text x="${x1 + 160}" y="90" class="lbl" style="font-size:24px">+</text>` + k2;
+  return `<svg viewBox="0 0 ${x2 + 10} 156" width="${x2 + 10}" role="img" aria-label="Två påsar med kulor">${s}</svg>`;
+}
+// rektangel med mått
+const rekt = (b, h, bt, ht, o = {}) => { const W = o.w || 160, H = Math.round(W * h / b); return `<svg viewBox="0 0 ${W + 90} ${H + 40}" width="${W + 90}" role="img" aria-label="Rektangel"><rect x="10" y="10" width="${W}" height="${H}" fill="${o.fyll || 'var(--vl)'}" stroke="var(--ink)" stroke-width="2"/><text x="${10 + W / 2}" y="${H + 32}" text-anchor="middle" style="font-size:15px">${bt}</text><text x="${W + 18}" y="${10 + H / 2 + 5}" style="font-size:15px">${ht}</text></svg>`; };
+const bild = (src, w) => `<img src="${src}" alt="" style="max-width:100%;width:${w || 420}px;height:auto">`;
+// tabell
+const tabell = (rader, o = {}) => `<table class="tab">${rader.map((r, i) => `<tr>${r.map(c => (i === 0 && o.huvud !== false) || (o.forstaKol && r.indexOf(c) === 0) ? `<th>${c}</th>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+// ekvation som eleven skriver själv: godkänd om x = losning stämmer och ekvationen inte gäller för alla x
+const EKV = (id, fore, losning, v = 'x', f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Ekvation' })}</div>`,
+  r: s => { const d = String(s[0] || '').split('='); if (d.length !== 2) return 0; const g = t => { const o = {}; o[v] = t; return uttrV(d[0], o) - uttrV(d[1], o); }; const a = g(losning), b = g(losning + 1.37); return isFinite(a) && isFinite(b) && Math.abs(a) < 1e-9 && Math.abs(b) > 1e-9 ? 1 : 0; }, f, w,
+  e: s => String(s[0] || '').includes('=') ? '' : 'En ekvation har ett likhetstecken (=).' });
+// uttryck med valfritt innehåll som ska ha ett visst värde för en viss variabel
+const VARDE = (id, fore, v, x, mal, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Uttryck' })}</div>`,
+  r: s => { const ob = {}; ob[v] = x; const a = uttrV(s[0], ob); if (!isFinite(a) || Math.abs(a - mal) > 1e-9) return 0; return o.inte && samma(s[0], o.inte, [v]) ? 0 : 1; }, f, w, e: o.e });
+// polygon (triangel, parallellogram …) med vinklar, sidmått, hörnnamn och höjd. pts i "cm", y uppåt
+function poly(pts, o = {}) {
+  const S = o.s || 40, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys), m = 34;
+  const P = ([x, y]) => [m + (x - x0) * S, m + (y1 - y) * S];
+  const W = (Math.max(...xs) - x0) * S + 2 * m, H = (y1 - Math.min(...ys)) * S + 2 * m;
+  const q = pts.map(P); let s = `<polygon points="${q.map(p => p.join(',')).join(' ')}" fill="${o.fyll || 'var(--vl)'}" stroke="var(--ink)" stroke-width="2"/>`;
+  const cx = q.reduce((a, p) => a + p[0], 0) / q.length, cy = q.reduce((a, p) => a + p[1], 0) / q.length;
+  for (const [i, t, rat] of o.vinklar || []) {
+    const p = q[i], a = q[(i + q.length - 1) % q.length], b = q[(i + 1) % q.length];
+    const u = (v) => { const d = Math.hypot(v[0] - p[0], v[1] - p[1]); return [(v[0] - p[0]) / d, (v[1] - p[1]) / d]; };
+    const ua = u(a), ub = u(b);
+    if (rat) { const r = 12; s += `<path d="M${p[0] + ua[0] * r} ${p[1] + ua[1] * r}L${p[0] + (ua[0] + ub[0]) * r} ${p[1] + (ua[1] + ub[1]) * r}L${p[0] + ub[0] * r} ${p[1] + ub[1] * r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`; }
+    else { const r = 20, sw = (ua[0] * ub[1] - ua[1] * ub[0]) > 0 ? 1 : 0; s += `<path d="M${p[0] + ua[0] * r} ${p[1] + ua[1] * r}A${r} ${r} 0 0 ${sw} ${p[0] + ub[0] * r} ${p[1] + ub[1] * r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`; }
+    if (t) { const bx = ua[0] + ub[0], by = ua[1] + ub[1], d = Math.hypot(bx, by) || 1, R = o.vr || 38; s += `<text x="${p[0] + bx / d * R}" y="${p[1] + by / d * R + 5}" text-anchor="middle" style="font-size:14px">${t}</text>`; }
+  }
+  for (const [i, j, t] of o.sidor || []) { const a = q[i], b = q[j], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1; s += `<text x="${mx + dx / d * 18}" y="${my + dy / d * 18 + 5}" text-anchor="middle" style="font-size:14px">${t}</text>`; }
+  (o.namn || []).forEach((n, i) => { if (!n) return; const p = q[i], dx = p[0] - cx, dy = p[1] - cy, d = Math.hypot(dx, dy) || 1; s += `<text x="${p[0] + dx / d * 16}" y="${p[1] + dy / d * 16 + 5}" text-anchor="middle" class="lbl">${n}</text>`; });
+  if (o.hojd) { const [a, b, t] = o.hojd, A = P(a), B = P(b); s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M${B[0]} ${B[1] - 10}h${A[0] > B[0] - 1 && o.hojdV ? -10 : 10}v10" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="${B[0] + (o.hojdV ? -8 : 8)}" y="${(A[1] + B[1]) / 2 + 5}" text-anchor="${o.hojdV ? 'end' : 'start'}" style="font-size:14px">${t}</text>`; }
+  if (o.enhet) s += `<text x="${W - 6}" y="${H - 6}" text-anchor="end" style="font-size:12px">${o.enhet}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${o.al || 'Figur'}">${s}</svg>`;
+}
+// cirkel med radie eller diameter utritad
+const cirkel = (t, o = {}) => { const r = o.r || 60, c = r + 14; return `<svg viewBox="0 0 ${2 * c} ${2 * c}" width="${2 * c}" role="img" aria-label="Cirkel"><circle cx="${c}" cy="${c}" r="${r}" fill="${o.fyll || 'var(--vl)'}" stroke="var(--ink)" stroke-width="2"/><circle cx="${c}" cy="${c}" r="2.5" fill="var(--ink)"/><line x1="${o.diameter ? c - r : c}" y1="${c}" x2="${c + r}" y2="${c}" stroke="var(--ink)" stroke-width="1.6"/><text x="${o.diameter ? c : c + r / 2}" y="${c - 8}" text-anchor="middle" style="font-size:14px">${t}</text></svg>`; };
+
+// skala: två rutor a : b, rätt om a / b stämmer och en av sidorna är 1
+const SKALA = (id, fore, a, b, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'xs', al: 'Bild' })} : ${inp(id, 1, { c: 'xs', al: 'Verklighet' })}</div>`,
+  r: s => { const x = tal(s[0]), y = tal(s[1]); return x > 0 && y > 0 && Math.abs(x / y - a / b) < 1e-9 && (x === 1 || y === 1) ? 1 : 0; }, f, w,
+  e: s => { const x = tal(s[0]), y = tal(s[1]); return x > 0 && y > 0 && Math.abs(y / x - a / b) < 1e-9 ? 'Du har vänt på skalan. Bildens mått står först.' : x > 0 && y > 0 && Math.abs(x / y - a / b) < 1e-9 ? 'Förkorta så att ett av talen blir 1.' : ''; } });
+// klockslag tt.mm (godtar : och ,)
+const KLOCKA = (id, fore, svar, f, w, e) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'sm', mode: 'text', ph: 'tt.mm' })}</div>`, r: s => norm(s[0]).replace(/^kl(ockan)?\.?/i, '').replace(/[:,]/g, '.') === svar ? 1 : 0, f, w, e });
+// tid i timmar och minuter: två rutor
+const TID = (id, fore, h, m, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'xs', al: 'Timmar' })} h ${inp(id, 1, { c: 'xs', al: 'Minuter' })} min</div>`,
+  r: s => { const a = String(s[0] ?? '').trim() === '' ? 0 : tal(s[0]), b = String(s[1] ?? '').trim() === '' ? 0 : tal(s[1]); return lik(a * 60 + b, h * 60 + m) && b < 60 ? 1 : 0; }, f, w,
+  e: s => { const a = tal(s[0]); return !isNaN(a) && lik(a, h + m / 60) && a % 1 ? 'Rätt tid i timmar, men skriv det i timmar och minuter.' : (o.e ? o.e(s) : ''); } });
+// koordinater ( x , y )
+const KO = (id, fore, x, y, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ( ${inp(id, 0, { c: 'xs', mode: 'text', al: 'x-koordinat' })} , ${inp(id, 1, { c: 'xs', mode: 'text', al: 'y-koordinat' })} )</div>`,
+  r: s => eq(s[0], x) && eq(s[1], y) ? 1 : 0, f, w, e: s => eq(s[0], y) && eq(s[1], x) ? 'Du har bytt plats på talen. x-koordinaten (åt sidan) skrivs först.' : '' });
+// koordinatsystem -n..n med punkter {A: [x, y]}
+function koord(P, o = {}) {
+  const n = o.n || 5, S = o.s || 24, m = 18, W = 2 * n * S + 2 * m, X = v => m + (v + n) * S, Y = v => m + (n - v) * S; let s = '';
+  for (let k = -n; k <= n; k++) s += `<line x1="${X(k)}" y1="${Y(-n)}" x2="${X(k)}" y2="${Y(n)}" stroke="#D5DDE3" stroke-width="1"/><line x1="${X(-n)}" y1="${Y(k)}" x2="${X(n)}" y2="${Y(k)}" stroke="#D5DDE3" stroke-width="1"/>`;
+  s += `<line x1="${X(-n)}" y1="${Y(0)}" x2="${X(n) + 8}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(-n)}" x2="${X(0)}" y2="${Y(n) - 8}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${X(n) + 4}" y="${Y(0) - 6}" style="font-size:13px;font-style:italic">x</text><text x="${X(0) + 6}" y="${Y(n) - 2}" style="font-size:13px;font-style:italic">y</text>`;
+  for (let k = -n; k <= n; k++) if (k) s += `<text x="${X(k)}" y="${Y(0) + 14}" text-anchor="middle" style="font-size:10px">${k < 0 ? '–' + (-k) : k}</text><text x="${X(0) - 5}" y="${Y(k) + 4}" text-anchor="end" style="font-size:10px">${k < 0 ? '–' + (-k) : k}</text>`;
+  for (const [t, [x, y]] of Object.entries(P)) s += `<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="var(--d, #2B3440)"/><text x="${X(x) + 7}" y="${Y(y) - 6}" class="lbl" style="font-size:14px;font-weight:700">${t}</text>`;
+  return `<svg viewBox="0 0 ${W + 10} ${W}" width="${W + 10}" role="img" aria-label="Koordinatsystem">${s}</svg>`;
+}
+// linjediagram: pts i verkliga värden; o = {xmax, ymax, xs, ys (rutsteg), xl(v), yl(v) (etikett eller ''), xt, yt, mal, w, h}
+function graf(pts, o) {
+  const W = o.w || 320, H = o.h || 220, l = 46, t = 30, b = 30, r = 84, X = v => l + v / o.xmax * W, Y = v => t + H - v / o.ymax * H; let s = '';
+  for (let v = 0; v <= o.xmax + 1e-9; v += o.xs) { s += `<line x1="${X(v)}" y1="${Y(0)}" x2="${X(v)}" y2="${Y(o.ymax)}" stroke="#D5DDE3"/>`; const e = o.xl(v); if (e) s += `<text x="${X(v)}" y="${Y(0) + 16}" text-anchor="middle" style="font-size:11px">${e}</text>`; }
+  for (let v = 0; v <= o.ymax + 1e-9; v += o.ys) { s += `<line x1="${X(0)}" y1="${Y(v)}" x2="${X(o.xmax)}" y2="${Y(v)}" stroke="#D5DDE3"/>`; const e = o.yl(v); if (e) s += `<text x="${X(0) - 6}" y="${Y(v) + 4}" text-anchor="end" style="font-size:11px">${e}</text>`; }
+  s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(o.xmax) + 10}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(o.ymax) - 10}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${X(o.xmax) + 12}" y="${Y(0) + 4}" style="font-size:12px">${o.xt}</text><text x="${X(0) - 4}" y="${t - 16}" text-anchor="start" style="font-size:12px">${o.yt}</text>`;
+  s += `<polyline points="${pts.map(([x, y]) => X(x) + ',' + Y(y)).join(' ')}" fill="none" stroke="var(--d, #2B3440)" stroke-width="2.6" stroke-linejoin="round"/>`;
+  if (o.mal) { const [x, y] = pts[pts.length - 1]; s += `<text x="${X(x) + 6}" y="${Y(y) - 6}" style="font-size:12px;font-weight:700">${o.mal}</text>`; }
+  return `<svg viewBox="0 0 ${W + l + r} ${H + t + b}" width="${W + l + r}" role="img" aria-label="Diagram">${s}</svg>`;
+}
+// frukter: [['🍋', 4], ['🍊', 6]]
+const frukter = (v, per = 6) => `<div style="display:grid;grid-template-columns:repeat(${per},36px);gap:4px;font-size:30px;line-height:36px">${v.flatMap(([e, n]) => Array(n).fill(`<span>${e}</span>`)).join('')}</div>`;
+// stolp- eller stapeldiagram: etiketter, värden; o = {ymin, ymax, steg, xt, yt, smal, fraga (index som visas med ?), bw, h}
+function stolpar(et, v, o = {}) {
+  const y0 = o.ymin || 0, H = o.h || 160, bw = o.bw || 40, l = 50, t = 30, b = 34, gap = o.smal ? bw : bw * 0.6, W = et.length * (bw + gap) + gap;
+  const Y = x => t + H - (x - y0) / (o.ymax - y0) * H; let s = '';
+  for (let x = y0; x <= o.ymax + 1e-9; x += o.steg) s += `<line x1="${l}" y1="${Y(x)}" x2="${l + W}" y2="${Y(x)}" stroke="#D5DDE3"/><text x="${l - 6}" y="${Y(x) + 4}" text-anchor="end" style="font-size:11px">${String(x).replace('.', ',')}</text>`;
+  et.forEach((e, i) => { const x = l + gap + i * (bw + gap), w = o.smal ? 8 : bw, cx = x + bw / 2;
+    if (o.fraga === i) s += `<text x="${cx}" y="${Y(y0) - 12}" text-anchor="middle" style="font-size:18px;font-weight:700">?</text>`;
+    else s += `<rect x="${cx - w / 2}" y="${Y(v[i])}" width="${w}" height="${Y(y0) - Y(v[i])}" fill="var(--d, #4D7FA8)"/>`;
+    s += `<text x="${cx}" y="${Y(y0) + 16}" text-anchor="middle" style="font-size:11px">${e}</text>`; });
+  s += `<line x1="${l}" y1="${Y(y0)}" x2="${l + W + 8}" y2="${Y(y0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${l}" y1="${Y(y0)}" x2="${l}" y2="${t - 8}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${l - 4}" y="${t - 16}" style="font-size:12px">${o.yt || ''}</text><text x="${l + W / 2}" y="${Y(y0) + 32}" text-anchor="middle" style="font-size:12px">${o.xt || ''}</text>`;
+  return `<svg viewBox="0 0 ${l + W + 20} ${H + t + b + 6}" width="${l + W + 20}" role="img" aria-label="Diagram">${s}</svg>`;
+}
+// cirkeldiagram: [[text, grader]]
+function cirkeldia(d, o = {}) {
+  const r = o.r || 80, c = r + 70, F = ['#B8D9E9', '#F6E3B4', '#CFE6C6', '#E9C9D6', '#D9D2EC']; let a = -90, s = '';
+  d.forEach(([t, g], i) => { const a2 = a + g, R = x => [c + r * Math.cos(x * Math.PI / 180), c + r * Math.sin(x * Math.PI / 180)], [x1, y1] = R(a), [x2, y2] = R(a2), m = (a + a2) / 2, lx = c + (r + 14) * Math.cos(m * Math.PI / 180), ly = c + (r + 14) * Math.sin(m * Math.PI / 180);
+    s += `<path d="M${c} ${c}L${x1} ${y1}A${r} ${r} 0 ${g > 180 ? 1 : 0} 1 ${x2} ${y2}Z" fill="${F[i % 5]}" stroke="var(--ink)" stroke-width="1.4"/><text x="${lx}" y="${ly + 4}" text-anchor="${Math.cos(m * Math.PI / 180) < -0.2 ? 'end' : Math.cos(m * Math.PI / 180) > 0.2 ? 'start' : 'middle'}" style="font-size:12px">${t}</text>`; a = a2; });
+  return `<svg viewBox="0 0 ${2 * c} ${2 * c}" width="${2 * c}" role="img" aria-label="Cirkeldiagram">${s}</svg>`;
+}
+// punktdiagram med namngivna punkter {A: [x, y]}; o = {xmax, ymax, xs, ys, xt, yt}
+function spridning(P, o) {
+  const W = o.w || 260, H = o.h || 200, l = 44, t = 30, b = 34, r = 70, X = v => l + v / o.xmax * W, Y = v => t + H - v / o.ymax * H; let s = '';
+  for (let v = 0; v <= o.xmax + 1e-9; v += o.xs) s += `<line x1="${X(v)}" y1="${Y(0)}" x2="${X(v)}" y2="${Y(o.ymax)}" stroke="#D5DDE3"/><text x="${X(v)}" y="${Y(0) + 16}" text-anchor="middle" style="font-size:11px">${v}</text>`;
+  for (let v = 0; v <= o.ymax + 1e-9; v += o.ys) s += `<line x1="${X(0)}" y1="${Y(v)}" x2="${X(o.xmax)}" y2="${Y(v)}" stroke="#D5DDE3"/><text x="${X(0) - 6}" y="${Y(v) + 4}" text-anchor="end" style="font-size:11px">${v}</text>`;
+  s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(o.xmax) + 10}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(o.ymax) - 10}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${X(o.xmax) + 12}" y="${Y(0) + 4}" style="font-size:12px">${o.xt}</text><text x="${X(0) - 4}" y="${t - 16}" style="font-size:12px">${o.yt}</text>`;
+  for (const [n, [x, y]] of Object.entries(P)) s += `<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--d, #2B3440)"/><text x="${X(x) + 8}" y="${Y(y) - 6}" style="font-size:13px;font-weight:700">${n}</text>`;
+  return `<svg viewBox="0 0 ${W + l + r} ${H + t + b}" width="${W + l + r}" role="img" aria-label="Punktdiagram">${s}</svg>`;
+}
+// kulor i en påse: [['#fff', 4], ['#292A28', 10]]
+const kulor = (v, per = 10) => { const a = v.flatMap(([f, n]) => Array(n).fill(f)); return `<svg viewBox="0 0 ${per * 26 + 8} ${Math.ceil(a.length / per) * 26 + 8}" width="${per * 26 + 8}" role="img" aria-label="Kulor">${a.map((f, i) => `<circle cx="${17 + (i % per) * 26}" cy="${17 + Math.floor(i / per) * 26}" r="11" fill="${f}" stroke="#2B3440" stroke-width="1.4"/>`).join('')}</svg>`; };
+// frekvenstabell att fylla i: värden + frekvenser (facit); rel = true ger kolumn för relativ frekvens i procent; fsyns = frekvenserna visas
+const FREKV = (id, rub, vals, fr, o = {}) => { const n = fr.reduce((a, b) => a + b, 0), cols = (o.fsyns ? 0 : 1) + (o.rel ? 1 : 0);
+  return { id, h: () => `${o.fore ? `<div class="del-d">${o.fore}</div>` : ''}<table class="tab"><tr><th>${rub}</th><th>Frekvens</th>${o.rel ? '<th>Relativ frekvens</th>' : ''}</tr>${vals.map((v, i) => `<tr><td>${v}</td><td>${o.fsyns ? fr[i] : inp(id, i * cols, { c: 'xs', al: `Frekvens ${v}` })}</td>${o.rel ? `<td>${inp(id, i * cols + cols - 1, { c: 'xs', al: `Relativ frekvens ${v}` })} %</td>` : ''}</tr>`).join('')}</table>`,
+    r: s => vals.every((_, i) => (o.fsyns || eq(s[i * cols], fr[i])) && (!o.rel || Math.abs(tal(unit(s[i * cols + cols - 1], /%$/)) - 100 * fr[i] / n) < 0.51)) ? 1 : 0,
+    f: vals.map((v, i) => `${v}: ${o.fsyns ? '' : fr[i]}${o.rel ? (o.fsyns ? '' : ', ') + String(Math.round(1000 * fr[i] / n) / 10).replace('.', ',') + ' %' : ''}`).join(' &nbsp; '),
+    w: o.w || `Räkna hur många gånger varje värde finns.${o.rel ? ` Relativ frekvens = frekvensen / ${n}.` : ''}`, e: o.e }; };
+// blandad form i text
+const blf = (h, t, n) => `<span style="white-space:nowrap">${h}${br(t, n)}</span>`;
+// potens: bas och exponent (exponenten upphöjd)
+const pt = (b, e) => `${b}<sup>${e}</sup>`;
+const POT = (id, fore, bas, exp, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> <span class="gp">${inp(id, 0, { c: 'xs', mode: 'text', al: 'Bas' })}<sup>${inp(id, 1, { c: 'xs', mode: 'text', al: 'Exponent' })}</sup></span></div>`,
+  r: s => norm(s[0]).toLowerCase() === String(bas).toLowerCase() && norm(s[1]).toLowerCase() === String(exp).toLowerCase() ? 1 : 0, f, w, e: o.e });
+// ordning: eleven skriver bokstäverna i ordning, t.ex. C, A, D, B
+const ORDNING = (id, fore, svar, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Ordning', ph: 't.ex. A, B, C, D' })}</div>`,
+  r: s => norm(s[0]).toUpperCase().replace(/[^A-Ö]/g, '') === svar ? 1 : 0, f, w,
+  e: s => norm(s[0]).toUpperCase().replace(/[^A-Ö]/g, '') === [...svar].reverse().join('') ? 'Du har skrivit i omvänd ordning.' : '' });
+// rutnät: kolumner, rader, antal skuggade (de första n rutorna radvis) eller en mängd index
+const rutnat = (k, r, sk, s = 34) => { const S = typeof sk === 'number' ? new Set([...Array(sk).keys()]) : new Set(sk); let u = '';
+  for (let i = 0; i < k * r; i++) u += `<rect x="${4 + (i % k) * s}" y="${4 + Math.floor(i / k) * s}" width="${s}" height="${s}" fill="${S.has(i) ? 'var(--d, #4D7FA8)' : '#fff'}" stroke="#2B3440" stroke-width="1.4"/>`;
+  return `<svg viewBox="0 0 ${k * s + 8} ${r * s + 8}" width="${k * s + 8}" role="img" aria-label="Rutnät">${u}</svg>`; };
+// pengar: sedlar (rektanglar) och mynt (cirklar) med valör
+const pengar = (sedlar, mynt) => { let x = 4, u = ''; const F = { 500: '#E3B6A8', 200: '#CFE6C6', 100: '#9FC3E6', 50: '#E9C77B', 20: '#C7B3DA' };
+  for (const v of sedlar) { u += `<rect x="${x}" y="6" width="74" height="40" rx="4" fill="${F[v] || '#ddd'}" stroke="#2B3440" stroke-width="1.2"/><text x="${x + 37}" y="32" text-anchor="middle" style="font-size:15px;font-weight:700">${v} kr</text>`; x += 82; }
+  for (const v of mynt) { u += `<circle cx="${x + 18}" cy="26" r="18" fill="${v >= 10 ? '#E8D27A' : '#D8D8D8'}" stroke="#2B3440" stroke-width="1.2"/><text x="${x + 18}" y="31" text-anchor="middle" style="font-size:13px;font-weight:700">${v}</text>`; x += 42; }
+  return `<svg viewBox="0 0 ${x + 4} 52" width="${x + 4}" style="max-width:100%" role="img" aria-label="Pengar">${u}</svg>`; };
+// kvadratrot ritad som EN figur (krok + streck över radikanden), dolt √ för uppläsning (som frac.R, nikpet PR 91)
+const R = x => `<span style="display:inline-flex;align-items:flex-start;vertical-align:-.18em;white-space:nowrap"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">√</span><svg aria-hidden="true" viewBox="0 0 12 24" preserveAspectRatio="none" style="width:.62em;height:1.32em;flex:none;display:block"><path d="M0.6 13.5 L3.4 11.6 L6.4 23 L11.3 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span style="border-top:1.5px solid currentColor;margin-top:calc(.0292*1.32em - .75px);padding:.04em .12em 0 .04em;line-height:1.2em">${x}</span></span>`;
+
+// arabiska/persiska siffror och decimaltecken räknas som vanliga (Nikola 2026-11-16)
+const siff = v => String(v ?? '').replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٫،]/g, ',');
+// överslag: godkänt intervall
+const OV = (id, fore, lo, hi, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'sm' })}${o.efter ? ' ' + o.efter : ''}</div>`, r: s => { const v = o.re ? unit(s[0], o.re) : tal(s[0]); return v >= lo && v <= hi ? 1 : 0; }, f, w, e: o.e });
+// flera tal i valfri ordning
+const FLERA = (id, fore, svar, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${svar.map((_, k) => inp(id, k, { c: 'xs', al: `Tal ${k + 1}` })).join(o.sep ?? ' och ')}${o.efter ? ' ' + o.efter : ''}</div>`,
+  r: s => { const a = s.map(tal).sort((x, y) => x - y), b = [...svar].sort((x, y) => x - y); return a.length === b.length && a.every((v, k) => lik(v, b[k])) ? 1 : 0; }, f, w, e: o.e });
+// primfaktorer: t.ex. 2 · 2 · 3 · 7 (godtar · * x och mellanslag)
+const prim = n => n > 1 && [...Array(Math.floor(Math.sqrt(n)) + 1).keys()].slice(2).every(d => n % d);
+const PF = (id, fore, n, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Primfaktorer', ph: 't.ex. 2 · 3 · 5' })}</div>`,
+  r: s => { const t = norm(s[0]).replace(/[·*×x⋅.]/gi, ' ').trim().split(/\s+/).filter(Boolean).map(Number); return t.length > 1 && t.every(prim) && t.reduce((a, b) => a * b, 1) === n ? 1 : 0; }, f, w,
+  e: s => { const t = norm(s[0]).replace(/[·*×x⋅.]/gi, ' ').trim().split(/\s+/).filter(Boolean).map(Number); return t.length && t.reduce((a, b) => a * b, 1) === n && !t.every(prim) ? 'Produkten stämmer, men alla faktorer är inte primtal. Dela upp dem mer.' : ''; } });
+// numeriskt uttryck som ska ge ett visst värde och innehålla vissa tal
+const NU = (id, fore, varde, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Uttryck' })}${o.efter ? ' ' + o.efter : ''}</div>`,
+  r: s => { const t = norm(s[0]).replace(/(kr|°c|°)/gi, '').replace(/,/g, '.').replace(/[·×⋅x]/gi, '*').replace(/:/g, '/'); let v; try { v = rakna(t); } catch (e) { return 0; } return lik(v, varde) && (o.ska || []).every(x => t.includes(x)) && /[-+*/]/.test(t.replace(/^-/, '')) ? 1 : 0; }, f, w,
+  e: s => { const t = norm(s[0]).replace(/,/g, '.'); return t && !/[-+*/·×x:]/i.test(t.replace(/^-/, '')) ? 'Skriv uttrycket med räknetecken, inte bara svaret.' : (o.e ? o.e(s) : ''); } });
+
+
+// Bråk och division visas alltid med täljare ovanför och nämnare under (Nikola 2026-12-10): "a / b" i texten blir ett staplat bråk
+const NUMR = '(?:\\d{1,3}(?: \\d{3})+|\\d+)(?:,\\d+)?';
+const SNED = new RegExp(`(\\([^()]*\\)|${NUMR})\\s?\\/\\s?(${NUMR})`, 'g');
+function stapla(rot) {
+  const w = document.createTreeWalker(rot, NodeFilter.SHOW_TEXT), lista = [];
+  while (w.nextNode()) if (/\d\s?\/\s?\d|\)\s?\/\s?\d/.test(w.currentNode.nodeValue) && !w.currentNode.parentElement.closest('input,textarea,script,style')) lista.push(w.currentNode);
+  for (const n of lista) {
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const h = esc(n.nodeValue).replace(SNED, (m, a, b) => br(a.replace(/^\((.*)\)$/, '$1'), b));
+    const sp = document.createElement('span'); sp.innerHTML = h; n.replaceWith(...sp.childNodes);
+  }
+}
+
+// ---------- kapitlet ----------
+// {"typ": "utm", "ak": 9, "kap": 2, "namn": "Samband och förändring"}
+const AVS = { '2.1': 'Procent', '2.2': 'Förändringsfaktor', '2.3': 'Funktioner', '2.4': 'Linjära funktioner', '2.5': 'Tillämpning av linjära funktioner' };
+const TIPS = {
+  '2.1': 'Procent = delen / det hela. Förändring i procent = förändringen / det gamla värdet. Procentenheter = skillnaden mellan två procentsatser.',
+  '2.2': 'Förändringsfaktor: ökning med 4 % ger 1,04, minskning med 4 % ger 0,96. Flera förändringar: multiplicera faktorerna.',
+  '2.3': 'En punkt (x, y): först x (vågrätt), sedan y (lodrätt). En funktion visar hur y beror av x.',
+  '2.4': 'y = kx + m. k = hur mycket y ändras när x ökar med 1 (lutningen). m = där linjen skär y-axeln.',
+  '2.5': 'Den fasta kostnaden är m (värdet när x = 0). Den rörliga kostnaden per styck är k. Proportionalitet: linjen går genom origo (m = 0).'
+};
+const TXT = { mode: 'text' };
+const RF = ['Rätt', 'Fel'];
+const JN = ['Ja', 'Nej'];
+const PROC = { efter: '%', re: /%$/ };
+const PE = { efter: 'procentenheter', re: /(procentenheter|p\.?e\.?)$/i };
+const KR = { efter: 'kr', re: /kr$/i };
+const I = t => `<i>${t}</i>`;
+const YRE = /^\s*y\s*=/i;
+const FN = (id, fore, fn, f, w, o = {}) => XU(id, fore, fn, ['x'], f, w, Object.assign({ re: YRE, enkel: 2, al: 'Funktion' }, o));
+const PROP = ['Ja, grafen är en rät linje genom origo.', 'Nej, grafen går inte genom origo.', 'Nej, grafen är inte en rät linje.'];
+const XE = v => ({ re: new RegExp('^\\s*' + v + '\\s*=', 'i') });
+// Utmana dig åk 9 kap 2 med nya tal (samma uppgifter som utmana-dig/ak9-kap2).
+const LIN = ['A', 'B', 'C', 'D'];
+const MIN = { efter: 'min', re: /(min|minuter)$/i };
+const LIT = { efter: 'liter', re: /(l|liter)$/i };
+const PARA = (id, fore, k, mBort, f, w) => Object.assign(FN(id, fore, o => k * o.x, f, w), { r: s => { const a = uttrV(s[0], { x: 0 }, YRE), b = uttrV(s[0], { x: 1 }, YRE), c = uttrV(s[0], { x: 2 }, YRE); return [a, b, c].every(isFinite) && Math.abs(b - a - k) < 1e-9 && Math.abs(c - b - k) < 1e-9 && Math.abs(a - mBort) > 1e-9 ? 1 : 0; } });
+const UPPG = [
+  // 2.1
+  { avs: '2.1', nr: 1, q: 'I Danmark bor ungefär 5,9 miljoner människor, och av dem bor 0,66 miljoner i Köpenhamn. I Sverige bor ungefär 10,5 miljoner.', led: 'Procent = delen / det hela. Jämför alltid med det värde du jämför med (det som står efter "än").', d: [
+    T1('u2.1-1a', 'a)&nbsp; Hur många procent av Danmarks befolkning bor i Köpenhamn? Avrunda till tiondels procent.', 11.2, '11,2 %', '0,66 / 5,9 ≈ 0,112.', PROC),
+    T1('u2.1-1b', 'b)&nbsp; Hur många procent fler bor i Sverige än i Danmark? Avrunda till hela procent.', 78, '78 %', 'Skillnaden 4,6 miljoner jämförs med Danmark: 4,6 / 5,9 ≈ 0,78.', PROC),
+    T1('u2.1-1c', 'c)&nbsp; Hur många procent färre bor i Danmark än i Sverige? Avrunda till hela procent.', 44, '44 %', 'Samma skillnad jämförs med Sverige: 4,6 / 10,5 ≈ 0,44.', PROC)] },
+  { avs: '2.1', nr: 2, q: 'Priset på en vara fyrdubblades under en period. Vem har rätt?', papper: 'Förklara på papper hur du tänker.', led: 'Tänk att priset var 100 kr. Vad blir det nya priset, och hur stor är ökningen?', d: [
+    VAL('u2.1-2a', 'Saga: Priset har ökat med 400 %.', RF, 1, 'Fel', '100 kr blir 400 kr. Ökningen är 300 kr, alltså 300 %.'),
+    VAL('u2.1-2b', 'Leo: Priset har ökat med 300 %.', RF, 0, 'Rätt', 'Ökningen är 300 kr av 100 kr.'),
+    VAL('u2.1-2c', 'Ida: Det nya priset är 400 % av det gamla priset.', RF, 0, 'Rätt', '400 kr är 400 % av 100 kr.')] },
+  { avs: '2.1', nr: 3, q: 'En jacka var nedsatt med 30 %. På den sista readagen sänktes det nya priset med ytterligare 20 %. Ella säger att jackan då är nedsatt med 50 % totalt.', led: 'Multiplicera förändringsfaktorerna: 0,70 · 0,80.', d: [
+    VAL('u2.1-3a', 'a)&nbsp; Har Ella rätt?', ['Ja, 30 % + 20 % = 50 %.', 'Nej, den andra rabatten räknas på ett lägre pris.', 'Nej, rabatterna ska multipliceras till 6 %.'], 1, 'Nej', 'De 20 procenten räknas på det redan sänkta priset och är därför värda mindre.'),
+    T1('u2.1-3b', 'b)&nbsp; Hur många procent är jackan nedsatt jämfört med ordinarie pris?', 44, '44 %', '0,70 · 0,80 = 0,56. Jackan kostar 56 % av ordinarie pris.', PROC)] },
+  { avs: '2.1', nr: 4, q: 'I en kanna finns 3 liter dryck. Av drycken är 20 % saft och resten vatten.', led: 'Räkna först ut hur mycket saft det finns: 0,20 · 3 liter. I b) ökar både saften och hela drycken.', d: [
+    T1('u2.1-4a', 'a)&nbsp; Hur mycket vatten ska man hälla i för att andelen saft ska bli 12 %?', 2, '2 liter', 'Saft: 0,6 liter. 0,6 liter ska vara 12 %, då ska hela drycken vara 0,6 / 0,12 = 5 liter.', LIT),
+    T1('u2.1-4b', 'b)&nbsp; Om man i stället häller i ren saft i den ursprungliga drycken: hur mycket ska man hälla i för att andelen saft ska bli 25 %? Svara i deciliter.', 2, '2 dl', `${br('0,6 + s', '3 + s')} = 0,25 ger 0,6 + s = 0,75 + 0,25s, 0,75s = 0,15, s = 0,2 liter.`, { efter: 'dl', re: /dl$/i })] },
+  { avs: '2.1', nr: 5, q: 'Ett parti fick 20 % av rösterna i ett val. I nästa val fick partiet 16 %.', led: 'Procentenheter: skillnaden mellan procentsatserna. Procent: skillnaden jämförd med det gamla värdet.', d: [
+    T1('u2.1-5a', 'a)&nbsp; Hur många procentenheter minskade partiet?', 4, '4 procentenheter', '20 – 16 = 4.', PE),
+    T1('u2.1-5b', 'b)&nbsp; Hur många procent minskade partiets andel av rösterna?', 20, '20 %', '4 / 20 = 0,20.', PROC),
+    VAL('u2.1-5c', 'c)&nbsp; Vilken förklaring stämmer?', ['Procentenheter är skillnaden mellan procentsatser, procent jämför med gamla värdet.', 'Procent är skillnaden mellan procentsatser, procentenheter jämför med gamla värdet.', 'Procent och procentenheter betyder samma sak, men i olika sammanhang.'], 0, 'Procentenheter = skillnaden, procent = jämfört med det gamla värdet', '20 % → 16 % är 4 procentenheter, men 20 % mindre än förut.')] },
+  // 2.2
+  { avs: '2.2', nr: 1, q: 'Vad saknas i tabellen?', fig: () => tabell([['Pris från början', 'Förändring', 'Förändringsfaktor', 'Nytt pris'], ['600 kr', '+25 %', 'a)', 'b)'], ['1 500 kr', 'c)', '0,92', 'd)'], ['e)', '–40 %', 'f)', '420 kr']]), led: 'Förändringsfaktor = 1 + förändringen. Nytt pris = gammalt pris · förändringsfaktorn.', d: [
+    T1('u2.2-1a', 'a)&nbsp; Förändringsfaktor:', 1.25, '1,25', '1 + 0,25.'),
+    T1('u2.2-1b', 'b)&nbsp; Nytt pris:', 750, '750 kr', '600 · 1,25.', KR),
+    T1('u2.2-1c', 'c)&nbsp; Förändring:', -8, '–8 %', '0,92 = 1 – 0,08.', PROC),
+    T1('u2.2-1d', 'd)&nbsp; Nytt pris:', 1380, '1 380 kr', '1 500 · 0,92.', KR),
+    T1('u2.2-1e', 'e)&nbsp; Pris från början:', 700, '700 kr', '420 / 0,60.', KR),
+    T1('u2.2-1f', 'f)&nbsp; Förändringsfaktor:', 0.6, '0,60', '1 – 0,40.')] },
+  { avs: '2.2', nr: 2, q: 'För fyra år sedan hade en podd 3 000 lyssnare. Antalet har sedan ökat med 20 % per år.', led: `Förändringsfaktorn för ett år är 1,20. För fyra år: ${pt('1,20', 4)}.`, d: [
+    T1('u2.2-2a', 'a)&nbsp; Hur många lyssnare har podden nu? Avrunda till hela lyssnare.', 6221, '6 221', `3 000 · ${pt('1,20', 4)} = 3 000 · 2,0736 ≈ 6 221.`, { efter: 'lyssnare', re: /(st|lyssnare)$/i }),
+    T1('u2.2-2b', 'b)&nbsp; Hur många procent har antalet ökat totalt? Avrunda till hela procent.', 107, '107 %', 'Förändringsfaktorn 2,0736 betyder en ökning med 107,36 %.', PROC),
+    T1('u2.2-2c', 'c)&nbsp; Efter hur många år från start har antalet lyssnare fördubblats?', 4, 'Efter 4 år', `${pt('1,20', 3)} ≈ 1,73 och ${pt('1,20', 4)} ≈ 2,07.`, { efter: 'år', re: /år$/i })] },
+  { avs: '2.2', nr: 3, q: 'Räkna baklänges.', led: 'Dela det nya värdet med förändringsfaktorn.', d: [
+    T1('u2.2-3a', 'a)&nbsp; Efter en ökning med 35 % har en förening 243 medlemmar. Hur många medlemmar hade föreningen innan?', 180, '180', '243 / 1,35 = 180.', { efter: 'st', re: /(st|medlemmar)$/i }),
+    T1('u2.2-3b', 'b)&nbsp; Efter en prissänkning med 20 % kostar en cykel 6 400 kr. Vad kostade den innan?', 8000, '8 000 kr', '6 400 / 0,80 = 8 000.', KR)] },
+  { avs: '2.2', nr: 4, q: 'Under tre år i rad ändrades priset på en tågresa med +6 %, –3 % och +2 %.', led: 'Multiplicera de tre förändringsfaktorerna.', d: [
+    T1('u2.2-4', 'Hur många procent ändrades priset totalt? Avrunda till tiondels procent.', 4.9, '+4,9 %', '1,06 · 0,97 · 1,02 ≈ 1,049.', PROC)] },
+  { avs: '2.2', nr: 5, q: 'Längden av en rektangel ökar med 30 % och bredden minskar med 30 %. Kian säger att arean blir oförändrad.', led: 'Ny area: 1,3 · längden · 0,7 · bredden.', d: [
+    VAL('u2.2-5a', 'a)&nbsp; Varför har Kian fel, oavsett hur stor rektangeln är?', ['Arean multipliceras alltid med 1,3 · 0,7 = 0,91.', 'Arean multipliceras alltid med 1,3 + 0,7 = 2,0.', 'Det beror på om rektangeln är lång eller bred.'], 0, 'Arean multipliceras med 0,91', `1,3${I('l')} · 0,7${I('b')} = 0,91 · ${I('l')}${I('b')}.`),
+    T1('u2.2-5b', 'b)&nbsp; Med hur många procent minskar arean?', 9, '9 %', 'Förändringsfaktorn 0,91 betyder en minskning med 9 %.', PROC)] },
+  // 2.3
+  { avs: '2.3', nr: 1, q: 'Punkterna A (–4, 2), B (0, 5) och C (3, 1) är hörn i en kvadrat ABCD.', papper: 'Pricka in punkterna i ett koordinatsystem på papper.', led: 'Från B till C går man 3 steg åt höger och 4 steg ner. Gör samma förflyttning från A.', d: [
+    KO('u2.3-1a', 'a)&nbsp; Var ska punkten D ligga?', -1, -2, 'D (–1, –2)', '(–4 + 3, 2 – 4) = (–1, –2).'),
+    T1('u2.3-1b', 'b)&nbsp; I vilken kvadrant ligger punkten A?', 2, 'Andra kvadranten', 'x är negativ och y är positiv: uppe till vänster.', { efter: ':a kvadranten', re: /(:?a)?\s*(kvadranten)?$/i })] },
+  { avs: '2.3', nr: 2, q: 'Två ljus tänds samtidigt. Ljus A är 18 cm långt och brinner ner på 6 timmar. Ljus B är 12 cm långt och brinner ner på 12 timmar.', led: 'Hur många cm brinner varje ljus per timme? Sätt sedan uttrycken lika med varandra.', d: [
+    FN('u2.3-2a', 'a)&nbsp; Ljus A: längden efter <i>x</i> timmar &nbsp;<i>y</i> =', o => 18 - 3 * o.x, '<i>y</i> = 18 – 3<i>x</i>', 'A minskar 18 / 6 = 3 cm per timme.'),
+    FN('u2.3-2b', '&nbsp;&nbsp;&nbsp;&nbsp; Ljus B: &nbsp;<i>y</i> =', o => 12 - o.x, '<i>y</i> = 12 – <i>x</i>', 'B minskar 12 / 12 = 1 cm per timme.'),
+    T1('u2.3-2c', 'b)&nbsp; Efter hur lång tid är ljusen lika långa?', 3, 'Efter 3 h', '18 – 3<i>x</i> = 12 – <i>x</i> ger <i>x</i> = 3. Båda är då 9 cm.', { efter: 'h', re: /(h|timmar)$/i }),
+    T1('u2.3-2d', 'c)&nbsp; Efter hur lång tid är ljus A hälften så långt som ljus B?', 4.8, 'Efter 4,8 h', `18 – 3<i>x</i> = ${br('12 – <i>x</i>', 2)} ger 36 – 6<i>x</i> = 12 – <i>x</i>, <i>x</i> = 4,8. A är 3,6 cm och B 7,2 cm.`, { efter: 'h', re: /(h|timmar)$/i })] },
+  { avs: '2.3', nr: 3, q: 'En tank fylls med vatten i jämn takt. Efter 4 minuter finns det 70 liter i tanken och efter 10 minuter finns det 130 liter.', led: 'Hur mycket ökar volymen på de 6 minuterna mellan mätningarna?', d: [
+    T1('u2.3-3a', 'a)&nbsp; Hur många liter fylls på per minut?', 10, '10 liter', 'På 6 minuter ökar volymen med 60 liter.', LIT),
+    T1('u2.3-3b', 'b)&nbsp; Hur mycket vatten fanns i tanken från början?', 30, '30 liter', '70 – 4 · 10 = 30.', LIT),
+    T1('u2.3-3c', 'c)&nbsp; Efter hur lång tid finns det 250 liter i tanken?', 22, 'Efter 22 minuter', '(250 – 30) / 10 = 22.', MIN)] },
+  { avs: '2.3', nr: 4, q: 'Avståndet mellan två hamnar är 60 km. Båt 1 startar kl. 10.00 från den ena hamnen med farten 15 km/h. Båt 2 startar kl. 10.30 från den andra hamnen med farten 20 km/h. Båtarna åker mot varandra.', papper: 'Rita gärna graferna på papper.', led: 'Efter t timmar (från kl. 10) har båt 1 åkt 15t km och båt 2 20(t – 0,5) km. Tillsammans 60 km.', d: [
+    KLOCKA('u2.3-4a', 'a)&nbsp; När möts båtarna? &nbsp;kl.', '12.00', 'Kl. 12.00', '15<i>t</i> + 20(<i>t</i> – 0,5) = 60 ger 35<i>t</i> = 70, <i>t</i> = 2.'),
+    T1('u2.3-4b', 'b)&nbsp; Hur långt från den första hamnen möts de?', 30, '30 km', 'Båt 1 har åkt 15 · 2 = 30 km.', { efter: 'km', re: /km$/i })] },
+  { avs: '2.3', nr: 5, q: 'En bil kostar 300 000 kr som ny. Värdet beräknas sjunka med 20 % per år.', led: 'Värdet multipliceras med 0,80 varje år.', d: [
+    VAL('u2.3-5a', 'a)&nbsp; Omar säger att bilen är värdelös efter 5 år, eftersom 5 · 20 % = 100 %. Har han rätt?', ['Ja, efter 5 år har värdet minskat med 100 %.', 'Nej, varje år minskar värdet med 20 % av ett mindre belopp.', 'Nej, bilen blir värdelös först efter 6 år.'], 1, 'Nej', 'Värdet multipliceras med 0,80 varje år och blir aldrig 0.'),
+    T1('u2.3-5b', 'b)&nbsp; Bilens värde efter 1 år:', 240000, '240 000 kr', '300 000 · 0,80.', KR),
+    T1('u2.3-5c', '&nbsp;&nbsp;&nbsp;&nbsp; efter 2 år:', 192000, '192 000 kr', '240 000 · 0,80.', KR),
+    T1('u2.3-5d', '&nbsp;&nbsp;&nbsp;&nbsp; efter 3 år (avrunda till tusental kronor):', 154000, '154 000 kr', '192 000 · 0,80 = 153 600.', KR),
+    T1('u2.3-5e', 'c)&nbsp; Efter hur många hela år är bilen värd mindre än hälften av nypriset?', 4, 'Efter 4 år', `${pt('0,80', 3)} ≈ 0,51 och ${pt('0,80', 4)} ≈ 0,41.`, { efter: 'år', re: /år$/i })] },
+  // 2.4
+  { avs: '2.4', nr: 1, q: 'Vilken linje hör ihop med vilken funktion?', fig: () => bild('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhQAAAIUCAYAAABCerXlAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmM3ZTc1MDliLWUyZjMtNGFmMS05MTFhLTE3MTFkY2Y1NmU4MgAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoXHVEHt4TfTd57bf/oQ5KiwAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6M2Q0NzJmZmQtNGJjMi00OTZjLWEzMmUtZDY1MjMyYzkxNjkwbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaIM0lO8GhJ/jXDuhs8pmut4AAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIGiYuvxilVx35Qol2vSiSz5DI5ZajR4Q17h+ElHv4DYmpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2iN1o1fai/Ua46GBMQK42AkAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggpJ8EXgC1OsYKi+79B7jCxiyt9vu0N8ZaFzaTnF7kKwdkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTpjN2U3NTA5Yi1lMmYzLTRhZjEtOTExYS0xNzExZGNmNTZlODIvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDpkNzM5OWY1Mi1jMWQ1LTQwMGYtYjE4My1mMzgyODYzZmFlNDhyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggaJi6/GKVXHflCiXa9KJLPkMjllqNHhDXuH4SUe/gNiaiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIEiauKuikTjxh0d/SGvKSKWrgjK0A9XJQ1xmv9/wk8HpomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYILvjDgM9fbNvLuFLinde0Y3qXZOBuzaLOS2bv/yalVfydGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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', 300), led: 'Titta på var linjen skär y-axeln (m) och om den stiger eller sjunker (k).', d: [
+    VAL('u2.4-1a', `a)&nbsp; ${I('y')} = 3${I('x')} – 1`, LIN, 2, 'C', 'Skär y-axeln i –1 och stiger brant.'),
+    VAL('u2.4-1b', `b)&nbsp; ${I('y')} = –${I('x')} + 2`, LIN, 0, 'A', 'Skär y-axeln i 2 och sjunker.'),
+    VAL('u2.4-1c', `c)&nbsp; ${I('y')} = 0,5${I('x')} + 1`, LIN, 1, 'B', 'Skär y-axeln i 1 och stiger långsamt.'),
+    VAL('u2.4-1d', `d)&nbsp; ${I('y')} = –2${I('x')}`, LIN, 3, 'D', 'Går genom origo och sjunker.')] },
+  { avs: '2.4', nr: 2, q: 'Teckna funktionerna.', led: 'Sätt in punktens koordinater i y = kx + m och lös ut m. I b): k = ändringen i y / ändringen i x.', d: [
+    FN('u2.4-2a', `a)&nbsp; Linjen går genom punkten (–2, 4) och har ${I('k')} = 2. &nbsp;${I('y')} =`, o => 2 * o.x + 8, '<i>y</i> = 2<i>x</i> + 8', '4 = 2 · (–2) + <i>m</i> ger <i>m</i> = 8.'),
+    FN('u2.4-2b', `b)&nbsp; Linjen går genom punkterna (1, 7) och (3, 3). &nbsp;${I('y')} =`, o => -2 * o.x + 9, '<i>y</i> = –2<i>x</i> + 9', `<i>k</i> = ${br('3 – 7', '3 – 1')} = –2. 7 = –2 · 1 + <i>m</i> ger <i>m</i> = 9.`)] },
+  { avs: '2.4', nr: 3, q: 'Här är värdetabeller för tre räta linjer. Vilka är funktionerna?', fig: () => `<div style="display:flex;gap:24px;flex-wrap:wrap">${[['a)', [['0', '–3'], ['1', '1'], ['2', '5'], ['3', '9']]], ['b)', [['2', '11'], ['4', '10'], ['6', '9'], ['8', '8']]], ['c)', [['–1', '8'], ['1', '2'], ['3', '–4'], ['5', '–10']]]].map(([e, r]) => `<div>${e}${tabell([[I('x'), I('y')], ...r])}</div>`).join('')}</div>`, led: 'Dela ändringen i y med ändringen i x. Gå sedan tillbaka till x = 0 för att hitta m.', d: [
+    FN('u2.4-3a', 'a)&nbsp; <i>y</i> =', o => 4 * o.x - 3, '<i>y</i> = 4<i>x</i> – 3', '<i>y</i> ökar 4 när <i>x</i> ökar 1. Vid <i>x</i> = 0 är <i>y</i> = –3.'),
+    FN('u2.4-3b', 'b)&nbsp; <i>y</i> =', o => -0.5 * o.x + 12, '<i>y</i> = –0,5<i>x</i> + 12', '<i>y</i> minskar 1 när <i>x</i> ökar 2, så <i>k</i> = –0,5. Vid <i>x</i> = 0: 11 + 1 = 12.'),
+    FN('u2.4-3c', 'c)&nbsp; <i>y</i> =', o => -3 * o.x + 5, '<i>y</i> = –3<i>x</i> + 5', '<i>k</i> = –6 / 2 = –3. Vid <i>x</i> = 0: 8 – 3 = 5.')] },
+  { avs: '2.4', nr: 4, q: 'Bestäm värdet på <i>a</i>.', led: 'Sätt in punktens x och y i funktionen och lös ekvationen.', d: [
+    T1('u2.4-4a', `a)&nbsp; Linjen ${I('y')} = 3${I('x')} + ${I('a')} går genom punkten (–4, –10). &nbsp;${I('a')} =`, 2, '<i>a</i> = 2', '–10 = 3 · (–4) + <i>a</i> = –12 + <i>a</i>.', XE('a')),
+    T1('u2.4-4b', `b)&nbsp; Linjen ${I('y')} = ${I('a')}${I('x')} – 2 går genom punkten (2, 8). &nbsp;${I('a')} =`, 5, '<i>a</i> = 5', '8 = 2<i>a</i> – 2.', XE('a'))] },
+  { avs: '2.4', nr: 5, q: 'Räta linjer och deras egenskaper.', papper: 'Beskriv på papper hur grafen till y = –0,5x + 3 ser ut (stigande/fallande, k-värde, skärningspunkter).', led: 'Linjen skär x-axeln där y = 0. Parallella linjer har samma k-värde.', d: [
+    T1('u2.4-5a', `a)&nbsp; I vilken punkt skär grafen till ${I('y')} = –0,5${I('x')} + 3 ${I('x')}-axeln? &nbsp;(<i>x</i>, 0) där <i>x</i> =`, 6, '(6, 0)', '0 = –0,5<i>x</i> + 3 ger <i>x</i> = 6.', XE('x')),
+    PARA('u2.4-5b', `b)&nbsp; Teckna en funktion vars graf är parallell med ${I('y')} = 3${I('x')} – 1. &nbsp;${I('y')} =`, 3, -1, 'T.ex. <i>y</i> = 3<i>x</i> + 2', 'Parallella linjer har samma <i>k</i>-värde, 3. <i>m</i> får vara vad som helst utom –1.'),
+    FN('u2.4-5c', `c)&nbsp; Teckna funktionen för linjen som är parallell med ${I('x')}-axeln och går genom (4, –3). &nbsp;${I('y')} =`, o => -3, '<i>y</i> = –3', '<i>k</i> = 0, alla punkter har <i>y</i> = –3.')] },
+  // 2.5
+  { avs: '2.5', nr: 1, q: 'En ugn är 20 °C när den slås på. Temperaturen stiger med 12 °C per minut tills den är 230 °C.', led: 'Startvärdet är m och ökningen per minut är k.', d: [
+    FN('u2.5-1a', 'a)&nbsp; Temperaturen efter <i>x</i> minuter: &nbsp;<i>y</i> =', o => 12 * o.x + 20, '<i>y</i> = 12<i>x</i> + 20', '<i>m</i> = 20 och <i>k</i> = 12.'),
+    { id: 'u2.5-1b', h: () => `<div class="rad"><span>b)&nbsp; Hur lång tid tar det innan ugnen är 230 °C?</span> ${inp('u2.5-1b', 0, { c: 'xs', al: 'Minuter' })} min ${inp('u2.5-1b', 1, { c: 'xs', al: 'Sekunder' })} s</div>`, r: s => eq(s[0], 17) && eq(s[1], 30) ? 1 : 0, f: '17 min 30 s', w: '210 / 12 = 17,5 minuter och 0,5 min = 30 s.' },
+    T1('u2.5-1c', 'c)&nbsp; Funktionen gäller för 0 ≤ <i>x</i> ≤', 17.5, '0 ≤ <i>x</i> ≤ 17,5', 'Efter 17,5 minuter stiger inte temperaturen längre.')] },
+  { avs: '2.5', nr: 2, q: 'Att hyra en elsparkcykel kostar 15 kr i startavgift och 2,50 kr per minut.', led: 'Startavgiften är m. I d): sätt 4x lika med 2,5x + 15.', d: [
+    FN('u2.5-2a', 'a)&nbsp; Kostnaden för <i>x</i> minuter: &nbsp;<i>y</i> =', o => 2.5 * o.x + 15, '<i>y</i> = 2,5<i>x</i> + 15', '<i>m</i> = 15 och <i>k</i> = 2,5.'),
+    T1('u2.5-2b', 'b)&nbsp; Vad kostar en tur på 20 minuter?', 65, '65 kr', '2,5 · 20 + 15 = 65.', KR),
+    T1('u2.5-2c', 'c)&nbsp; Hur länge kan man åka för 100 kr?', 34, '34 minuter', '2,5<i>x</i> + 15 = 100 ger <i>x</i> = 34.', MIN),
+    T1('u2.5-2d', 'd)&nbsp; Ett annat företag tar 4 kr per minut men ingen startavgift. Det första företaget lönar sig när man åker mer än', 10, 'mer än 10 minuter', '4<i>x</i> = 2,5<i>x</i> + 15 ger <i>x</i> = 10. Vid längre turer är det första företaget billigare.', MIN)] },
+  { avs: '2.5', nr: 3, q: `Emil har ett presentkort på ett gym. Han ställer upp funktionen &nbsp;${I('y')} = 600 – 45${I('x')}.`, led: 'Vad är y när x = 0? Vad händer med y varje gång x ökar med 1?', d: [
+    VAL('u2.5-3a', 'a)&nbsp; Vad kan talen 600 och 45 betyda?', ['600 kr på kortet och 45 kr per besök.', '600 besök och 45 kr för kortet.', '45 kr på kortet och 600 kr per besök.'], 0, '600 kr på kortet, 45 kr per besök', 'När <i>x</i> = 0 finns 600 kr. Varje besök drar 45 kr.'),
+    T1('u2.5-3b', `b)&nbsp; ${br(600, 45)} ≈ 13,3. Hur många gånger kan Emil gå på gymmet?`, 13, '13 gånger', 'Man kan bara gå hela gånger.', { efter: 'gånger', re: /(st|gånger|besök)$/i }),
+    T1('u2.5-3c', 'c)&nbsp; Hur mycket finns kvar på kortet när han har använt det så många gånger det går?', 15, '15 kr', '600 – 45 · 13 = 15.', KR)] },
+  { avs: '2.5', nr: 4, q: 'Ett badkar innehåller 200 liter vatten. Det töms med 16 liter per minut.', led: 'Startvolymen är m och k är negativt eftersom volymen minskar.', d: [
+    XU('u2.5-4a', 'a)&nbsp; Volymen efter <i>t</i> minuter: &nbsp;<i>V</i> =', o => 200 - 16 * o.t, ['t'], '<i>V</i> = 200 – 16<i>t</i>', '<i>m</i> = 200 och <i>k</i> = –16.', { re: /^\s*v\s*=/i, enkel: 2, al: 'Funktion' }),
+    T1('u2.5-4b', 'b)&nbsp; Efter hur lång tid är badkaret tomt?', 12.5, '12,5 minuter', '200 / 16 = 12,5.', MIN),
+    T1('u2.5-4c', 'c)&nbsp; Efter hur många minuter finns det 40 liter kvar?', 10, '10 minuter', '200 – 16<i>t</i> = 40 ger 16<i>t</i> = 160.', MIN),
+    VAL('u2.5-4d', 'd)&nbsp; Är grafen stigande eller fallande?', ['Stigande, eftersom tiden ökar.', 'Fallande, eftersom volymen minskar när tiden ökar.', 'Varken eller, eftersom vattnet rinner jämnt.'], 1, 'Fallande', '<i>k</i> = –16 är negativt.')] },
+  { avs: '2.5', nr: 5, q: 'Mobilabonnemang A kostar 129 kr i månaden och 3 kr per GB surf. Abonnemang B kostar 79 kr i månaden och 7 kr per GB.', led: 'Sätt funktionerna lika med varandra. I c): räkna ut kostnaden för 8 GB med båda.', d: [
+    FN('u2.5-5a', 'a)&nbsp; A: &nbsp;<i>y</i> =', o => 3 * o.x + 129, '<i>y</i> = 3<i>x</i> + 129', '<i>m</i> = 129 och <i>k</i> = 3.'),
+    FN('u2.5-5b', '&nbsp;&nbsp;&nbsp;&nbsp; B: &nbsp;<i>y</i> =', o => 7 * o.x + 79, '<i>y</i> = 7<i>x</i> + 79', '<i>m</i> = 79 och <i>k</i> = 7.'),
+    T1('u2.5-5c', 'b)&nbsp; Vid hur många GB kostar abonnemangen lika mycket?', 12.5, '12,5 GB', '129 + 3<i>x</i> = 79 + 7<i>x</i> ger 50 = 4<i>x</i>.', { efter: 'GB', re: /gb$/i }),
+    VAL('u2.5-5d', 'c)&nbsp; Ida surfar ungefär 8 GB per månad. Vilket abonnemang ska hon välja?', ['A', 'B'], 1, 'B', 'A: 153 kr, B: 135 kr.'),
+    T1('u2.5-5e', '&nbsp;&nbsp;&nbsp;&nbsp; Hur mycket sparar hon per år?', 216, '216 kr', '18 kr · 12 = 216 kr.', KR)] },
+];
+
+
+const DELAR = UPPG.flatMap(u => u.d.map(d => Object.assign(d, { u })));
+const key = u => u.key || (TYP === 'utm' ? `${u.avs}-${u.nr}` : String(u.nr));
+
+// ---------- lagring ----------
+const tom = () => ({ svar: {}, u: {} });
+let S = tom();
+try { const r = JSON.parse(localStorage.getItem(NYCKEL)); if (r && r.svar) S = Object.assign(tom(), r); } catch (e) {}
+const spara = () => { try { localStorage.setItem(NYCKEL, JSON.stringify(S)); } catch (e) {} };
+const us = u => S.u[key(u)] || (S.u[key(u)] = { forsok: 0, klar: false, direkt: false, visat: false, ok: {} });
+
+// ---------- rendering ----------
+const app = document.getElementById('app');
+const ARBETE = TYP === 'utm'
+  ? 'Uppgifterna är kluriga. Räkna och rita på papper först. Fastnar du kan du ta en <b>ledtråd</b>. Skriv sedan svaret här och klicka på <b>Kolla svaret</b>.'
+  : 'Räkna på papper och skriv svaret här. Klicka på <b>Kolla svaret</b> efter varje uppgift. Blir det fel får du försöka igen, och efter två försök kan du se svaret och en förklaring.';
+function kortHtml(u, i) {
+  let rub = '';
+  if (TYP === 'utm' && (i === 0 || UPPG[i - 1].avs !== u.avs)) rub = `<h2 class="avsnitt" id="a${u.avs}">${u.avs} ${AVS[u.avs]}</h2>`;
+  return `${rub}<section class="kort" id="u${key(u)}"><div class="fh"><span class="nr">${u.nr}</span><div class="fq">${TYP !== 'utm' ? `<span class="tagg">${u.avs} ${AVS[u.avs]}</span><br>` : ''}${u.q}</div></div>
+    <div class="innehall">${u.fig ? `<figure>${u.fig()}</figure>` : ''}${u.d.map(d => `<div class="del" data-d="${d.id}">${d.h()}<div class="fbplats"></div></div>`).join('')}
+    ${u.papper ? `<p class="mini">✏️ ${u.papper}</p>` : ''}
+    ${u.led ? `<div class="led" id="led${key(u)}">💡 <b>Ledtråd:</b> ${u.led}</div>` : ''}
+    <div class="verktyg"><button class="knapp kolla" type="button">Kolla svaret</button>${u.led ? '<button class="knapp sek ledk" type="button">💡 Ledtråd</button>' : ''}<button class="knapp sek visa" type="button" hidden>Visa svaret</button></div></div></section>`;
+}
+function rita() {
+  const n = UPPG.length;
+  app.innerHTML = `<div class="hero"><h1>Utmana dig kapitel 2, interaktiv</h1><p>Samband och förändring · Åk 9 · ${n} uppgifter${TYP === 'utm' ? ` i ${Object.keys(AVS).length} avsnitt` : ''}</p>
+    <p>Samma sorts uppgifter som i Utmana dig-häftet, men med nya tal. Några uppgifter ser lite annorlunda ut här så att datorn kan rätta dem.</p></div>
+    <div class="trycktips"><b>✏️ Så gör du:</b> ${ARBETE}</div>
+    <div class="info"><span aria-hidden="true">🔒</span><span><b>Det du skriver sparas bara i den här webbläsaren.</b> Ingenting skickas till läraren. Du kan stänga sidan och fortsätta senare på samma dator.</span></div>
+    ${TYP === 'utm' ? `<p class="liten">Hoppa till avsnitt: ${Object.keys(AVS).map(a => `<a href="#a${a}" style="color:var(--ink);font-weight:600">${a}</a>`).join(' · ')}</p>` : ''}
+    ${UPPG.map(kortHtml).join('')}
+    <div id="resultat"></div>
+    <div style="text-align:center"><button class="lank" id="radera" type="button">Börja om (radera mina svar på den här datorn)</button></div>`;
+  for (const d of DELAR) (S.svar[d.id] || []).forEach((v, k) => {
+    if (v == null || v === '') return;
+    app.querySelectorAll(`[data-p="${d.id}"][data-k="${k}"]`).forEach(el => { if (el.type === 'radio') el.checked = el.value === String(v); else el.value = v; });
+  });
+  stapla(app);
+  koppla();
+  UPPG.forEach(u => visa(u));
+  status(); slut();
+}
+function las(id) {
+  const ut = [];
+  app.querySelectorAll(`[data-p="${id}"]`).forEach(el => {
+    const k = +el.dataset.k;
+    if (el.type === 'radio') { if (el.checked) ut[k] = el.value; else if (ut[k] === undefined) ut[k] = ''; }
+    else ut[k] = siff(el.value.trim());
+  });
+  return ut;
+}
+const ifylld = d => { const s = las(d.id), opt = new Set([...app.querySelectorAll(`[data-p="${d.id}"][data-valfri]`)].map(e => +e.dataset.k)); return s.length && s.every((v, k) => opt.has(k) || (v !== '' && v != null)); };
+function koppla() {
+  app.querySelectorAll('[data-p]').forEach(el => {
+    el.addEventListener(el.type === 'radio' ? 'change' : 'input', () => { S.svar[el.dataset.p] = las(el.dataset.p); spara(); });
+    if (el.type !== 'radio') el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.closest('.kort').querySelector('.kolla').click(); } });
+  });
+  UPPG.forEach(u => {
+    const k = document.getElementById('u' + key(u));
+    k.querySelector('.kolla').onclick = () => kolla(u);
+    k.querySelector('.visa').onclick = () => { const st = us(u); st.visat = true; st.klar = true; spara(); visa(u); status(); slut(); };
+    const l = k.querySelector('.ledk'); if (l) l.onclick = () => { document.getElementById('led' + key(u)).classList.add('syns'); l.hidden = true; us(u).led = true; spara(); };
+  });
+  document.getElementById('radera').onclick = function () {
+    if (this.dataset.s !== '1') { this.dataset.s = '1'; this.textContent = 'Är du säker? Klicka igen för att radera alla dina svar.'; return; }
+    try { localStorage.removeItem(NYCKEL); } catch (e) {}
+    S = tom(); rita(); scrollTo(0, 0);
+  };
+}
+function kolla(u) {
+  const st = us(u);
+  if (st.klar) return;
+  const k = document.getElementById('u' + key(u));
+  const tomma = u.d.filter(d => !st.ok[d.id] && !ifylld(d));
+  if (tomma.length) {
+    tomma.forEach(d => k.querySelector(`[data-d="${d.id}"] .fbplats`).innerHTML = '<div class="fb halv"><span class="m">Skriv ett svar först.</span></div>');
+    return;
+  }
+  st.forsok++;
+  u.d.forEach(d => { S.svar[d.id] = las(d.id); if (!st.ok[d.id] && d.r(S.svar[d.id]) > 0) st.ok[d.id] = true; });
+  if (u.d.every(d => st.ok[d.id])) { st.klar = true; st.direkt = st.forsok === 1; }
+  spara(); visa(u, true); status(); slut();
+}
+const tipsFel = d => { const t = d.e && d.e(S.svar[d.id] || []); return t ? `<span class="why vf">💡 ${t}</span>` : ''; };
+function visa(u, nyss) {
+  const st = us(u), k = document.getElementById('u' + key(u));
+  if (!st.forsok && !st.visat) { if (st.led) { const l = k.querySelector('.ledk'); if (l) { l.hidden = true; document.getElementById('led' + key(u)).classList.add('syns'); } } return; }
+  u.d.forEach(d => {
+    const el = k.querySelector(`[data-d="${d.id}"]`), ok = st.ok[d.id];
+    el.classList.toggle('ok', !!ok); el.classList.toggle('fel', !ok && !st.visat);
+    if (ok || st.klar) el.querySelectorAll('[data-p]').forEach(i => i.disabled = true);
+    let fb = '';
+    if (ok) fb = `<div class="fb ok"><span class="m">✓ Rätt!</span>${st.klar && d.w ? `<span class="why">${d.w}</span>` : ''}</div>`;
+    else if (st.visat) fb = `<div class="fb halv"><span class="m">Rätt svar: ${d.f}</span>${tipsFel(d)}<span class="why">${d.w}</span></div>`;
+    else fb = `<div class="fb nej"><span class="m">✗ Inte rätt än. Försök igen!</span>${tipsFel(d)}</div>`;
+    el.querySelector('.fbplats').innerHTML = fb;
+  });
+  if (st.led) { const l = k.querySelector('.ledk'); if (l) l.hidden = true; const ld = document.getElementById('led' + key(u)); if (ld) ld.classList.add('syns'); }
+  k.querySelector('.kolla').hidden = st.klar;
+  k.querySelector('.visa').hidden = st.klar || st.forsok < 2;
+  if (st.klar) { const l = k.querySelector('.ledk'); if (l) l.hidden = true; }
+  k.classList.toggle('klar', st.klar); k.classList.toggle('direkt', st.klar && st.direkt); k.classList.toggle('hjalp', st.klar && !st.direkt);
+  stapla(k);
+  if (nyss && !st.klar) { const f = k.querySelector('.del.fel input:not([disabled])'); f && f.focus({ preventScroll: true }); }
+}
+function status() {
+  const n = UPPG.filter(u => us(u).klar).length;
+  if (!document.getElementById('status')) document.body.insertAdjacentHTML('beforeend', `<div class="status" id="status"><div class="wrap"><div class="prog"><small></small><div class="bar"><i></i></div></div><a class="knapp sek" href="#resultat" style="text-decoration:none">Mitt resultat</a></div></div>`);
+  const st = document.getElementById('status');
+  st.querySelector('small').textContent = `${n} av ${UPPG.length} uppgifter klara`;
+  st.querySelector('.bar i').style.width = (n / UPPG.length * 100) + '%';
+}
+function slut() {
+  const klara = UPPG.filter(u => us(u).klar), direkt = klara.filter(u => us(u).direkt), kvar = UPPG.length - klara.length;
+  const hjalp = klara.filter(u => !us(u).direkt);
+  const per = {};
+  hjalp.forEach(u => (per[u.avs] = per[u.avs] || []).push(u));
+  const lista = Object.keys(per).length ? `<div class="trana"><h3>Det här kan du träna mer på</h3><ul>${Object.keys(per).map(a => `<li><b>${a} ${AVS[a]}</b> (uppgift ${per[a].map(u => `<a href="#u${key(u)}">${u.nr}</a>`).join(', ')}). ${TIPS[a] || ''}</li>`).join('')}</ul>
+    <p class="liten" style="margin-top:8px">Titta på avsnittet under <b>Lektioner</b> och träna mer i <b>Interaktiva övningar</b>.</p></div>` : '';
+  const helt = !kvar && !hjalp.length ? `<div class="trana"><h3>Starkt jobbat! 🎉</h3><p style="margin:0">Du klarade allt på första försöket.${TYP !== 'utm' ? ' Vill du ha mer utmaning? Prova <b>Utmana dig</b>.' : ' Prova <b>Nå toppen</b> också!'}</p></div>` : '';
+  const resEl = document.getElementById('resultat'); setTimeout(() => stapla(resEl));
+  resEl.innerHTML = `<section class="res" aria-live="polite"><h2>Mitt resultat</h2>
+    <div class="stor">${direkt.length}<small> av ${UPPG.length} rätt på första försöket</small></div>
+    <p class="liten">${kvar ? `Du har ${kvar} ${kvar === 1 ? 'uppgift' : 'uppgifter'} kvar.` : 'Du har gjort alla uppgifter.'} Grön siffra = rätt direkt, gul = rätt efter fler försök eller med hjälp av svaret.</p>${lista}${helt}</section>`;
+}
+rita();
+})();
+</script>
+</body></html>

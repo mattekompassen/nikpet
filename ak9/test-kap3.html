@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test kapitel 3 interaktiv – åk 9 – Mattekompassen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../bilder/kompass-liten.png">
+<link rel="apple-touch-icon" href="../bilder/appikon/ikon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#F4F3EF">
+<style>
+
+:root{--ink:#92405F;--main:#B0607E;--l:#D795AC;--vl:#F8E8EE;--w:#FCF4F6;--ram:#EFCAD7;--bg:#F3EAEA;--txt:#1E2B3A;--mut:#5B6472;
+--ok:#256B4C;--okbg:#E3F3EA;--okram:#9FD1B6;--nej:#A3241C;--nejbg:#FBE9E7;--nejram:#EDB3AC;--halv:#7A5A00;--halvbg:#FFF4D6;--halvram:#EBCF83}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.topp{background:#fff;border-bottom:1px solid var(--ram)}
+header.topp .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+.logo{display:flex;align-items:center;gap:9px;color:var(--txt);text-decoration:none;font-weight:800;font-size:17px}
+.logo img{width:30px;height:30px}
+.logo small{display:block;font-weight:500;font-size:12px;color:var(--mut);margin-top:-3px}
+.tag{font-size:13.5px;font-weight:700;color:var(--ink);background:var(--vl);border:1px solid var(--ram);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.hero{background:linear-gradient(115deg,var(--ink) 0%,var(--main) 100%);color:#fff;border-radius:20px;padding:22px 24px;margin:20px 0 8px}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:30px;line-height:1.15;margin:0 0 6px}
+.hero p{margin:4px 0;opacity:.95;font-size:16px}
+.info{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--ram);border-radius:14px;padding:12px 16px;margin:12px 0 4px;font-size:15px;color:var(--mut)}
+.info b{color:var(--txt)}
+h2.del{font-family:Fraunces,Georgia,serif;font-size:22px;margin:22px 0 2px;color:var(--ink)}
+.del-sub{margin:0 0 6px;color:var(--mut);font-style:italic;font-size:15px}
+.kort{background:#fff;border:1px solid var(--ram);border-radius:16px;padding:16px 20px 18px;margin:14px 0;position:relative}
+.kort.klar{border-color:var(--l)}
+.fh{display:flex;gap:12px;align-items:flex-start}
+.nr{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--vl);color:var(--ink);font-weight:800;font-size:16px;border:1px solid var(--ram)}
+.kort.klar .nr{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fq{flex:1;padding-top:4px}
+.pts{flex:none;font-size:13px;color:var(--mut);padding-top:7px;white-space:nowrap}
+.innehall{margin-left:46px}
+.del-d{margin:12px 0 0}
+.rad{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+input.svar{font:inherit;font-size:17px;width:7.5em;padding:6px 10px;border:2px solid var(--ram);border-radius:10px;background:var(--w);color:var(--txt)}
+input.svar.bred{width:15em;max-width:100%}
+input.svar.sm{width:4.6em;text-align:center;padding:6px 4px}
+input.svar.xs{width:2.8em;text-align:center;padding:5px 2px}
+.gp{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.gp sup{margin-left:-3px}
+sup input.svar.xs{width:2.4em;font-size:14px;padding:2px;position:relative;top:-12px}
+.bl{display:inline-flex;align-items:center;gap:4px}
+.bl .br input{margin:2px 0}
+.trycktips{background:#fff;border:2px solid var(--l);border-radius:14px;padding:12px 16px;margin:12px 0 4px;font-size:15.5px}
+.trycktips b{color:var(--ink)}
+input.svar:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px var(--vl);background:#fff}
+input.svar:disabled{opacity:1;color:var(--txt);background:#F6F3F4;border-color:#E2DADD}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.opts.lod{flex-direction:column;align-items:stretch}
+.opt{position:relative;display:flex;align-items:center;gap:8px;border:2px solid var(--ram);background:var(--w);border-radius:12px;padding:7px 14px;cursor:pointer;font-weight:500;min-height:44px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:hover{border-color:var(--l)}
+.opt:has(input:focus-visible){box-shadow:0 0 0 3px var(--vl);border-color:var(--main)}
+.opt:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.opt:has(input:disabled){cursor:default}
+.opt .bok{font-weight:800}
+.liten{font-size:14.5px;color:var(--mut);margin:10px 0 2px}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}
+.br>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+figure{margin:10px 0 4px}
+figure svg{display:block;max-width:100%;height:auto}
+svg .g{stroke:#D9E7F0;stroke-width:1}
+svg .ax{stroke:#2B3440;stroke-width:1.6;fill:none}
+svg text{font:12px Inter,system-ui,sans-serif;fill:#3A4350}
+svg .lbl{font-weight:700;fill:var(--ink);font-size:14px}
+table.tab{border-collapse:collapse;margin:6px 0}
+table.tab td,table.tab th{border:1.5px solid #C9BFC3;padding:6px 12px;text-align:center;min-width:52px}
+table.tab th{background:var(--vl);color:var(--ink)}
+.tecken{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.tecken button{font:inherit;font-weight:700;font-size:18px;min-width:44px;height:40px;border-radius:10px;border:2px solid var(--ram);background:#fff;color:var(--ink);cursor:pointer}
+.tecken button:active{background:var(--vl)}
+.tecken span{font-size:13.5px;color:var(--mut)}
+.fb{margin:10px 0 0;padding:10px 14px;border-radius:12px;font-size:15.5px;border:1px solid}
+.fb.ok{background:var(--okbg);border-color:var(--okram)}
+.fb.nej{background:var(--nejbg);border-color:var(--nejram)}
+.fb.halv{background:var(--halvbg);border-color:var(--halvram)}
+.fb .m{font-weight:800}
+.fb.ok .m{color:var(--ok)} .fb.nej .m{color:var(--nej)} .fb.halv .m{color:var(--halv)}
+.fb .why{color:var(--mut);display:block;margin-top:2px}
+.fb .vf{color:var(--txt);font-weight:600}
+.slut{background:#fff;border:1px solid var(--ram);border-radius:16px;padding:18px 20px;margin:20px 0 10px;text-align:center}
+.slut p{margin:0 0 10px}
+.varning{background:var(--halvbg);border:1px solid var(--halvram);border-radius:12px;padding:10px 14px;margin:10px 0;text-align:left}
+.knapp{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:12px 22px;background:var(--ink);color:#fff;cursor:pointer;min-height:48px}
+.knapp:hover{filter:brightness(1.08)}
+.knapp.sek{background:#fff;color:var(--ink);border:2px solid var(--ram)}
+.knappar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.lank{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:8px}
+.status{position:sticky;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--ram);backdrop-filter:blur(6px);z-index:5}
+.status .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.prog{flex:1;max-width:340px}
+.prog small{display:block;font-size:13.5px;color:var(--mut);font-weight:600}
+.bar{height:8px;background:var(--vl);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--main);border-radius:99px;transition:width .3s}
+.status .knapp{padding:9px 18px;min-height:42px;font-size:15.5px}
+/* resultat */
+.res{background:#fff;border:2px solid var(--l);border-radius:20px;padding:20px 22px;margin:20px 0}
+.res h2{font-family:Fraunces,Georgia,serif;font-size:26px;margin:0 0 4px;color:var(--ink)}
+.stor{font-family:Fraunces,Georgia,serif;font-size:46px;font-weight:700;color:var(--ink);line-height:1}
+.stor small{font-size:22px;color:var(--mut)}
+.resgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;margin-top:14px}
+.avs{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:4px 10px;align-items:center;font-size:15.5px;margin-top:8px}
+.avs .bar{height:10px;margin:0}
+.avs b{font-weight:600}
+.avs span.n{text-align:right;font-weight:700;color:var(--ink)}
+.trana{background:var(--w);border:1px solid var(--ram);border-radius:14px;padding:12px 16px;margin-top:10px}
+.trana h3{margin:0 0 6px;font-size:17px}
+.trana ul{margin:0;padding-left:20px}
+.trana li{margin:6px 0;font-size:15.5px}
+.trana a{color:var(--ink);font-weight:600}
+.kod{display:none;background:var(--vl);border:2px dashed var(--l);border-radius:16px;padding:14px 16px;text-align:center}
+.kod h3{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.kod .k{font:700 26px/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--txt);margin:8px 0;word-break:break-all;user-select:all}
+.kod p{font-size:14.5px;color:var(--mut);margin:6px 0}
+.kod .knapp{padding:9px 18px;min-height:42px;font-size:15.5px}
+footer{color:var(--mut);font-size:13.5px;text-align:center;padding:26px 16px 40px}
+@media (max-width:700px){
+  body{font-size:16px}
+  .hero h1{font-size:25px}
+  .hero{padding:18px}
+  .kort{padding:14px 14px 16px}
+  .innehall{margin-left:0}
+  .resgrid{grid-template-columns:1fr}
+  .avs{grid-template-columns:minmax(0,1fr) 80px 44px}
+  .kod .k{font-size:22px}
+  .tag{display:none}
+}
+@media (max-width:520px){table.tab{font-size:14px}main table.tab td,main table.tab th{padding:4px 5px;min-width:34px}.tab input.svar.sm{width:3.4em}}
+
+/* tillägg för övningsläget */
+.tagg{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--vl);border:1px solid var(--ram);border-radius:999px;padding:1px 9px;margin-bottom:4px}
+h2.avsnitt{font-family:Fraunces,Georgia,serif;font-size:23px;margin:30px 0 0;color:var(--ink);padding-bottom:4px;border-bottom:2px solid var(--ram)}
+.kort.klar.direkt{border-color:var(--okram)}
+.kort.klar.direkt .nr{background:var(--ok);border-color:var(--ok)}
+.kort.klar.hjalp .nr{background:var(--halv);border-color:var(--halv)}
+.verktyg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.verktyg .knapp{padding:8px 18px;min-height:42px;font-size:15.5px}
+.verktyg .knapp.sek{padding:6px 14px}
+.led{display:none;background:#FFF9E8;border:1px solid var(--halvram);border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:15.5px}
+.led.syns{display:block}
+.del.ok input.svar{border-color:var(--okram);background:var(--okbg)}
+.del.fel input.svar{border-color:var(--nejram)}
+.mini{font-size:14px;color:var(--mut);margin:8px 0 0}
+.pris{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.pris span{display:inline-flex;flex-direction:column;align-items:center;min-width:110px;background:var(--w);border:2px solid var(--ram);border-radius:12px;padding:8px 12px;font-weight:600}
+.pris span i{font-style:normal;font-size:28px;line-height:1.2}
+.pris span b{color:var(--ink);font-size:17px}
+.hand{font-family:"Comic Sans MS","Segoe Print",cursive;background:#FFFDF5;border:1px dashed #D8CFA8;border-radius:10px;padding:8px 14px;display:inline-block;line-height:1.7}
+.tva{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+.mitt{text-align:center;font-size:19px;margin:10px 0}
+table.magi td{width:52px;height:46px;padding:2px}
+table.magi input.svar.xs{width:2.9em}
+</style></head><body>
+<header class="topp"><div class="wrap"><span class="logo"><img src="../bilder/kompass-liten.png" alt="" onerror="this.remove()"><span>Mattekompassen<small>Örtagårdsskolan 7–9</small></span></span><span class="tag">Åk 9 · Kapitel 3 · Test</span></div></header>
+<main class="wrap" id="app"></main>
+<footer>Mattekompassen · Örtagårdsskolan 7–9</footer>
+<script>
+(() => {
+const TYP = 'test', NYCKEL = 'mk-ova-test-ak9-kap3';
+const MAX = new Proxy({}, { get: () => 1 });
+// ---------- rättningshjälpare (samma som i de interaktiva övningsproven) ----------
+
+const norm = v => String(v ?? '').replace(/[\s ]/g, '').replace(/[−–]/g, '-');
+function tal(v) {
+  let s = norm(v).replace(/^[a-zåäö]=/i, '').replace(/(kr|%|m\/s|procentenheter|procent|st)$/i, '').replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+const eq = (v, x) => Math.abs(tal(v) - x) < 1e-9;
+const NUM = /^[+-]?(\d+\.?\d*|\.\d+)$/;
+function linjar(v) {
+  let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/[·*×⋅]/g, '').replace(/^y=/, '').replace(/=y$/, '');
+  if (!s || !/^[-+0-9.x]+$/.test(s)) return null;
+  let k = 0, m = 0;
+  for (const t of s.match(/[+-]?[^+-]+/g) || []) {
+    if (t.endsWith('x')) { let c = t.slice(0, -1); if (c === '' || c === '+') c = '1'; if (c === '-') c = '-1'; if (!NUM.test(c)) return null; k += parseFloat(c); }
+    else { if (!NUM.test(t)) return null; m += parseFloat(t); }
+  }
+  return { k, m };
+}
+function rakna(s) {
+  let i = 0; const p = () => s[i];
+  const num = () => { const m = /^(\d+(\.\d+)?|\.\d+)/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return parseFloat(m[0]); };
+  const fak = () => { if (p() === '-') { i++; return -fak(); } if (p() === '(') { i++; const v = sum(); if (p() !== ')') throw 0; i++; return v; } return num(); };
+  const prod = () => { let v = fak(); while (p() === '*' || p() === '/') { const o = s[i++], w = fak(); v = o === '*' ? v * w : v / w; } return v; };
+  const sum = () => { let v = prod(); while (p() === '+' || p() === '-') { const o = s[i++], w = prod(); v = o === '+' ? v + w : v - w; } return v; };
+  const v = sum(); if (i !== s.length) throw 0; return v;
+}
+const inp = (id, k, o = {}) => `<input class="svar ${o.c || ''}" data-p="${id}" data-k="${k}" inputmode="${o.mode || 'decimal'}" autocomplete="off" spellcheck="false" aria-label="${o.al || 'Svar'}"${o.ph ? ` placeholder="${o.ph}"` : ''}>`;
+const val = (id, k, alt, lod) => `<div class="opts${lod ? ' lod' : ''}" role="radiogroup">${alt.map((a, i) => `<label class="opt"><input type="radio" name="${id}-${k}" value="${i}" data-p="${id}" data-k="${k}"><span>${a}</span></label>`).join('')}</div>`;
+const br = (t, n) => `<span class="br"><span>${t}</span><span>${n}</span></span>`;
+const tecken = (t, txt) => `<div class="tecken">${t.map(c => `<button type="button" data-t="${c}" aria-label="Skriv ${c}">${c}</button>`).join('')}${txt ? `<span>${txt}</span>` : ''}</div>`;
+const JANEJ = ['Ja', 'Nej'];
+
+// ---------- generiska hjälpare för uppgifter ----------
+const unit = (v, re) => tal(String(v ?? '').replace(re, '').trim());
+const xs = (id, k, al) => inp(id, k, { c: 'xs', al });
+const blandad = (id, k, al) => `<span class="bl">${xs(id, k, al + ', heltal').replace('<input', '<input data-valfri')}<span class="br"><span>${xs(id, k + 1, al + ', täljare')}</span><span>${xs(id, k + 2, al + ', nämnare')}</span></span></span>`;
+const sgd = (a, b) => b ? sgd(b, a % b) : Math.abs(a);
+function bl(s, k) { // blandad form -> {v, enkel}
+  const h = s[k] === '' || s[k] == null ? 0 : tal(s[k]), t = tal(s[k + 1]), n = tal(s[k + 2]);
+  if ([h, t, n].some(isNaN) || !n) return null;
+  return { v: h + t / n, enkel: sgd(t, n) === 1 && t < n };
+}
+function uttr(v) {
+  let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/(kr|cm|st)$/, '').replace(/[·*×⋅]/g, '');
+  if (/^\(.*\)$/.test(s) && !/\).*\(/.test(s)) s = s.slice(1, -1);
+  if (!s || !/^[-+0-9.a-z]+$/.test(s)) return null;
+  const ut = {};
+  for (const t of s.match(/[+-]?[^+-]+/g) || []) {
+    const m = /^([+-]?)(\d*\.?\d*)([a-z]?)$/.exec(t); if (!m || (m[2] === '' && !m[3])) return null;
+    const c = (m[1] === '-' ? -1 : 1) * (m[2] === '' ? 1 : parseFloat(m[2])); if (isNaN(c)) return null;
+    ut[m[3]] = (ut[m[3]] || 0) + c;
+  }
+  return ut;
+}
+const lika = (v, mal) => { const u = uttr(v); if (!u) return false; const k = new Set([...Object.keys(u), ...Object.keys(mal)]); for (const n of k) if (Math.abs((u[n] || 0) - (mal[n] || 0)) > 1e-9) return false; return true; };
+// uttrycksruta: X(id, fore, {x: 3, '': 4}, facit, förklaring, {e})
+const X = (id, fore, mal, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: o.c ?? 'bred', mode: 'text', al: o.al || 'Uttryck' })}${o.efter ? ' ' + o.efter : ''}</div>`, r: s => lika(s[0], mal) ? MAX[id] : 0, f, w, e: o.e });
+// allmänt uttryck: räknas ut numeriskt i några punkter (tillåter x², x^2, 3x, 2(x+1), x/5, ab)
+function uttrV(v, vars, re) {
+  let s = norm(v).toLowerCase().replace(/,/g, '.').replace(/[·×⋅*]/g, '*').replace(/²/g, '^2').replace(/³/g, '^3').replace(/:/g, '/');
+  if (re) s = s.replace(re, '');
+  if (!s || !/^[-+*/^().0-9a-zåäö]+$/.test(s)) return NaN;
+  let i = 0; const p = () => s[i];
+  const atom = () => { const c = p(); if (c === '(') { i++; const v = sum(); if (p() !== ')') throw 0; i++; return v; } const m = /^(\d+(\.\d+)?|\.\d+)/.exec(s.slice(i)); if (m) { i += m[0].length; return parseFloat(m[0]); } if (c && /[a-z]/.test(c) && c in vars) { i++; return vars[c]; } throw 0; };
+  const pot = () => { let b = atom(); if (p() === '^') { i++; b = Math.pow(b, fak()); } return b; };
+  const fak = () => { if (p() === '-') { i++; return -fak(); } if (p() === '+') { i++; return fak(); } return pot(); };
+  const prod = () => { let v = fak(); for (;;) { const c = p(); if (c === '*' || c === '/') { i++; const w = fak(); v = c === '*' ? v * w : v / w; } else if (c && /[0-9a-z.(]/.test(c)) v *= pot(); else return v; } };
+  const sum = () => { let v = prod(); while (p() === '+' || p() === '-') { const o = s[i++], w = prod(); v = o === '+' ? v + w : v - w; } return v; };
+  try { const r = sum(); return i === s.length ? r : NaN; } catch (e) { return NaN; }
+}
+const PUNKTER = [[1.7, 2.3, .6, 3.1], [-2.4, .9, 1.3, -.7], [3.3, -1.1, 2.2, 1.9]];
+const samma = (v, fn, nv, re) => PUNKTER.every(pt => { const o = {}; nv.forEach((c, k) => o[c] = pt[k]); const a = uttrV(v, o, re), b = fn(o); return isFinite(a) && Math.abs(a - b) < 1e-6 * (1 + Math.abs(b)); });
+function forenklat(v, n, re) { // högst n termer, inga parenteser, ingen variabel två gånger i samma term
+  let s = norm(v).toLowerCase(); if (re) s = s.replace(re, '');
+  if (/[()]/.test(s)) return false;
+  const t = s.replace(/^[-+]/, '').split(/[-+]/);
+  return t.length <= n && t.every(x => { const l = x.replace(/\^\d+/g, '').match(/[a-z]/g) || []; return new Set(l).size === l.length; });
+}
+// XU(id, fore, o => värde, ['x'], facit, förklaring, {enkel: antal termer, halv: poäng om rätt men ej förenklat, re, efter, c, e})
+const XU = (id, fore, fn, nv, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: o.c ?? 'bred', mode: 'text', al: o.al || 'Uttryck' })}${o.efter ? ' ' + o.efter : ''}</div>`,
+  r: s => !samma(s[0], fn, nv, o.re) ? 0 : (!o.enkel || forenklat(s[0], o.enkel, o.re)) ? MAX[id] : (o.halv ?? 0), f, w,
+  e: s => samma(s[0], fn, nv, o.re) && o.enkel && !forenklat(s[0], o.enkel, o.re) ? 'Rätt värde, men förenkla så långt det går.' : (o.e ? o.e(s) : '') });
+const T1 = (id, fore, svar, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: o.c || 'sm', mode: o.mode })}${o.efter ? ' ' + o.efter : ''}</div>`, r: s => { const v = o.re ? unit(s[0], o.re) : s[0]; if (eq(v, svar)) return MAX[id]; const d = (o.delv || []).find(([x]) => eq(v, x)); return d ? d[1] : 0; }, f, w, e: o.e });
+const VAL = (id, fore, alt, ratt, f, w, lod, e) => ({ id, h: () => `${fore ? `<div class="del-d">${fore}</div>` : ''}${val(id, 0, alt, lod)}`, r: s => +s[0] === ratt ? 1 : 0, f, w, e });
+
+// bråk- och grundpotensrutor
+const bråk = (id, k, al) => br(xs(id, k, al + ', täljare'), xs(id, k + 1, al + ', nämnare'));
+const bv = (s, k) => { const t = tal(s[k]), n = tal(s[k + 1]); return isNaN(t) || isNaN(n) || !n ? null : { v: t / n, enkel: sgd(t, n) === 1 }; };
+const lik = (a, b) => Math.abs(a - b) < 1e-9;
+// bråkuppgift: enkel = måste vara förkortat; tillåter heltal i blandad form om blandad=true
+const BR = (id, fore, v, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${o.blandad ? blandad(id, 0, 'Svar') : bråk(id, 0, 'Svar')}</div>${o.blandad ? '<p class="liten">Lämna heltalsrutan tom om du inte behöver den.</p>' : ''}`,
+  r: s => { const b = o.blandad ? bl(s, 0) : bv(s, 0); if (!b || !lik(b.v, v)) return 0; const enkel = o.blandad ? (o.blform ? b.enkel : sgd(tal(s[1]), tal(s[2])) === 1) : b.enkel; return enkel || o.oenkelOk ? MAX[id] : (o.delv ?? 0); },
+  f, w, e: s => { const b = o.blandad ? bl(s, 0) : bv(s, 0); return b && lik(b.v, v) ? (o.blform ? 'Rätt värde. Skriv det i blandad form och förkorta.' : 'Rätt värde, men förkorta så långt det går.') : (o.e ? o.e(s, b) : ''); } });
+// grundpotensform: faktor · 10^exp
+const gpH = (id, k) => `<span class="gp">${inp(id, k, { c: "sm", al: "Faktor" })} · 10<sup>${inp(id, k + 1, { c: "xs", mode: "text", al: "Exponent" })}</sup></span>`;
+const gp = (s, k) => { const f = tal(s[k]), e = tal(s[k + 1]); return isNaN(f) || isNaN(e) ? null : { v: f * Math.pow(10, e), ok: f >= 1 && f < 10 }; };
+const GP = (id, fore, v, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${gpH(id, 0)}</div>`,
+  r: s => { let g = gp(s, 0); if (g && (o.alt || []).some(x => Math.abs(g.v - x) < Math.abs(x) * 1e-9)) g = { v, ok: g.ok }; if (!g || Math.abs(g.v - v) > Math.abs(v) * 1e-9) return (o.delv && g && o.delv.some(x => Math.abs(g.v - x) < Math.abs(x) * 1e-9)) ? 1 : 0; return g.ok ? MAX[id] : (MAX[id] > 1 ? 1 : 0); }, f, w,
+  e: s => { const g = gp(s, 0); return g && Math.abs(g.v - v) <= Math.abs(v) * 1e-9 && !g.ok ? 'Rätt värde, men i grundpotensform ska faktorn vara minst 1 och mindre än 10.' : (o.e ? o.e(s, g) : ''); } });
+
+
+// ---------- gemensamma figurer (SVG/HTML) för alla kapitel ----------
+const pris = v => `<div class="pris">${v.map(([n, p]) => `<span>${n}<b>${p}</b></span>`).join('')}</div>`;
+// bråkbild: rektanglar med n delar, k färgade
+function bit(k, n, x, y) { let s = ''; const w = 26, h = 54; for (let i = 0; i < n; i++) s += `<rect x="${x + i * w}" y="${y}" width="${w}" height="${h}" fill="${i < k ? 'var(--l)' : '#fff'}" stroke="#2B3440" stroke-width="1.6"/>`; return [s, x + n * w]; }
+function brakbild(delar) { let s = '', x = 6; for (const d of delar) { if (typeof d === 'string') { s += `<text x="${x + 14}" y="44" text-anchor="middle" style="font-size:26px;font-weight:700">${d}</text>`; x += 28; } else { const [t, nx] = bit(d[0], d[1], x, 6); s += t; x = nx + 10; } } return `<svg viewBox="0 0 ${x} 66" width="${x}" role="img" aria-label="Bråkbild">${s}</svg>`; }
+// rutmönster: figs = [[[kolumn, rad], ...], ...] (rad uppåt). Etikett "Figur 1, 2, 3"
+function rutor(figs, o = {}) {
+  const r = o.r || 22, gap = 34; let x = 10, s = '', H = Math.max(...figs.map(f => Math.max(...f.map(p => p[1])) - Math.min(...f.map(p => p[1])) + 1)) * r;
+  figs.forEach((f, i) => {
+    const c0 = Math.min(...f.map(p => p[0])), r0 = Math.min(...f.map(p => p[1])), w = (Math.max(...f.map(p => p[0])) - c0 + 1) * r;
+    for (const [c, rr] of f) s += `<rect x="${x + (c - c0) * r}" y="${10 + H - (rr - r0 + 1) * r}" width="${r}" height="${r}" fill="${o.fyll || 'var(--vl)'}" stroke="${o.kant || 'var(--ink)'}" stroke-width="1.5"/>`;
+    s += `<text x="${x + w / 2}" y="${H + 34}" text-anchor="middle" style="font-size:14px">${o.namn ? o.namn[i] : 'Figur ' + (i + 1)}</text>`; x += w + gap;
+  });
+  return `<svg viewBox="0 0 ${x} ${H + 44}" width="${x}" role="img" aria-label="Mönster av rutor">${s}</svg>`;
+}
+// prickar/mynt i rader: figs = [[antal per rad, ...], ...]
+function prickar(figs, o = {}) {
+  const d = o.d || 18; let x = 10, s = '', H = Math.max(...figs.map(f => f.length)) * d;
+  figs.forEach((f, i) => { const w = Math.max(...f) * d; f.forEach((n, rad) => { for (let k = 0; k < n; k++) s += `<circle cx="${x + k * d + d / 2}" cy="${10 + H - rad * d - d / 2}" r="${d / 2 - 2}" fill="${o.fyll || '#E9C46A'}" stroke="#8A6D1F" stroke-width="1.2"/>`; });
+    s += `<text x="${x + w / 2}" y="${H + 32}" text-anchor="middle" style="font-size:14px">Figur ${i + 1}</text>`; x += w + 34; });
+  return `<svg viewBox="0 0 ${x} ${H + 42}" width="${x}" role="img" aria-label="Mönster">${s}</svg>`;
+}
+// påsar med okänt antal kulor: [påse, kulor] = [påse, kulor]
+function pasar(v, h, namn = ['A', 'B']) {
+  const pase = (x, t) => `<path d="M${x + 10} 40h70l8 80H${x}z" fill="#F3E6C8" stroke="#8B7550" stroke-width="2"/><path d="M${x + 22} 26h46l12 14H${x + 10}z" fill="#E6D3A8" stroke="#8B7550" stroke-width="2"/><text x="${x + 45}" y="146" text-anchor="middle" class="lbl">${t}</text>`;
+  const kulor = (x, n) => { let s = ''; const per = n > 8 ? 4 : n; for (let i = 0; i < n; i++) s += `<circle cx="${x + (i % per) * 20 + 10}" cy="${110 - Math.floor(i / per) * 20}" r="8" fill="${['#4A90C2', '#E07A5F', '#E9B949', '#2E6B2E'][i % 4]}" stroke="#333"/>`; return [s, x + Math.min(n, per) * 20]; };
+  let s = pase(10, namn[0]); let [k1, x1] = kulor(150, v); s += `<text x="125" y="90" class="lbl" style="font-size:24px">+</text>` + k1;
+  s += `<text x="${x1 + 20}" y="90" class="lbl" style="font-size:24px">=</text>` + pase(x1 + 50, namn[1]); let [k2, x2] = kulor(x1 + 190, h); s += `<text x="${x1 + 160}" y="90" class="lbl" style="font-size:24px">+</text>` + k2;
+  return `<svg viewBox="0 0 ${x2 + 10} 156" width="${x2 + 10}" role="img" aria-label="Två påsar med kulor">${s}</svg>`;
+}
+// rektangel med mått
+const rekt = (b, h, bt, ht, o = {}) => { const W = o.w || 160, H = Math.round(W * h / b); return `<svg viewBox="0 0 ${W + 90} ${H + 40}" width="${W + 90}" role="img" aria-label="Rektangel"><rect x="10" y="10" width="${W}" height="${H}" fill="${o.fyll || 'var(--vl)'}" stroke="var(--ink)" stroke-width="2"/><text x="${10 + W / 2}" y="${H + 32}" text-anchor="middle" style="font-size:15px">${bt}</text><text x="${W + 18}" y="${10 + H / 2 + 5}" style="font-size:15px">${ht}</text></svg>`; };
+const bild = (src, w) => `<img src="${src}" alt="" style="max-width:100%;width:${w || 420}px;height:auto">`;
+// tabell
+const tabell = (rader, o = {}) => `<table class="tab">${rader.map((r, i) => `<tr>${r.map(c => (i === 0 && o.huvud !== false) || (o.forstaKol && r.indexOf(c) === 0) ? `<th>${c}</th>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+// ekvation som eleven skriver själv: godkänd om x = losning stämmer och ekvationen inte gäller för alla x
+const EKV = (id, fore, losning, v = 'x', f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Ekvation' })}</div>`,
+  r: s => { const d = String(s[0] || '').split('='); if (d.length !== 2) return 0; const g = t => { const o = {}; o[v] = t; return uttrV(d[0], o) - uttrV(d[1], o); }; const a = g(losning), b = g(losning + 1.37); return isFinite(a) && isFinite(b) && Math.abs(a) < 1e-9 && Math.abs(b) > 1e-9 ? 1 : 0; }, f, w,
+  e: s => String(s[0] || '').includes('=') ? '' : 'En ekvation har ett likhetstecken (=).' });
+// uttryck med valfritt innehåll som ska ha ett visst värde för en viss variabel
+const VARDE = (id, fore, v, x, mal, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Uttryck' })}</div>`,
+  r: s => { const ob = {}; ob[v] = x; const a = uttrV(s[0], ob); if (!isFinite(a) || Math.abs(a - mal) > 1e-9) return 0; return o.inte && samma(s[0], o.inte, [v]) ? 0 : 1; }, f, w, e: o.e });
+// polygon (triangel, parallellogram …) med vinklar, sidmått, hörnnamn och höjd. pts i "cm", y uppåt
+function poly(pts, o = {}) {
+  const S = o.s || 40, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys), m = 34;
+  const P = ([x, y]) => [m + (x - x0) * S, m + (y1 - y) * S];
+  const W = (Math.max(...xs) - x0) * S + 2 * m, H = (y1 - Math.min(...ys)) * S + 2 * m;
+  const q = pts.map(P); let s = `<polygon points="${q.map(p => p.join(',')).join(' ')}" fill="${o.fyll || 'var(--vl)'}" stroke="var(--ink)" stroke-width="2"/>`;
+  const cx = q.reduce((a, p) => a + p[0], 0) / q.length, cy = q.reduce((a, p) => a + p[1], 0) / q.length;
+  for (const [i, t, rat] of o.vinklar || []) {
+    const p = q[i], a = q[(i + q.length - 1) % q.length], b = q[(i + 1) % q.length];
+    const u = (v) => { const d = Math.hypot(v[0] - p[0], v[1] - p[1]); return [(v[0] - p[0]) / d, (v[1] - p[1]) / d]; };
+    const ua = u(a), ub = u(b);
+    if (rat) { const r = 12; s += `<path d="M${p[0] + ua[0] * r} ${p[1] + ua[1] * r}L${p[0] + (ua[0] + ub[0]) * r} ${p[1] + (ua[1] + ub[1]) * r}L${p[0] + ub[0] * r} ${p[1] + ub[1] * r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`; }
+    else { const r = 20, sw = (ua[0] * ub[1] - ua[1] * ub[0]) > 0 ? 1 : 0; s += `<path d="M${p[0] + ua[0] * r} ${p[1] + ua[1] * r}A${r} ${r} 0 0 ${sw} ${p[0] + ub[0] * r} ${p[1] + ub[1] * r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`; }
+    if (t) { const bx = ua[0] + ub[0], by = ua[1] + ub[1], d = Math.hypot(bx, by) || 1, R = o.vr || 38; s += `<text x="${p[0] + bx / d * R}" y="${p[1] + by / d * R + 5}" text-anchor="middle" style="font-size:14px">${t}</text>`; }
+  }
+  for (const [i, j, t] of o.sidor || []) { const a = q[i], b = q[j], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1; s += `<text x="${mx + dx / d * 18}" y="${my + dy / d * 18 + 5}" text-anchor="middle" style="font-size:14px">${t}</text>`; }
+  (o.namn || []).forEach((n, i) => { if (!n) return; const p = q[i], dx = p[0] - cx, dy = p[1] - cy, d = Math.hypot(dx, dy) || 1; s += `<text x="${p[0] + dx / d * 16}" y="${p[1] + dy / d * 16 + 5}" text-anchor="middle" class="lbl">${n}</text>`; });
+  if (o.hojd) { const [a, b, t] = o.hojd, A = P(a), B = P(b); s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M${B[0]} ${B[1] - 10}h${A[0] > B[0] - 1 && o.hojdV ? -10 : 10}v10" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="${B[0] + (o.hojdV ? -8 : 8)}" y="${(A[1] + B[1]) / 2 + 5}" text-anchor="${o.hojdV ? 'end' : 'start'}" style="font-size:14px">${t}</text>`; }
+  if (o.enhet) s += `<text x="${W - 6}" y="${H - 6}" text-anchor="end" style="font-size:12px">${o.enhet}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${o.al || 'Figur'}">${s}</svg>`;
+}
+// cirkel med radie eller diameter utritad
+const cirkel = (t, o = {}) => { const r = o.r || 60, c = r + 14; return `<svg viewBox="0 0 ${2 * c} ${2 * c}" width="${2 * c}" role="img" aria-label="Cirkel"><circle cx="${c}" cy="${c}" r="${r}" fill="${o.fyll || 'var(--vl)'}" stroke="var(--ink)" stroke-width="2"/><circle cx="${c}" cy="${c}" r="2.5" fill="var(--ink)"/><line x1="${o.diameter ? c - r : c}" y1="${c}" x2="${c + r}" y2="${c}" stroke="var(--ink)" stroke-width="1.6"/><text x="${o.diameter ? c : c + r / 2}" y="${c - 8}" text-anchor="middle" style="font-size:14px">${t}</text></svg>`; };
+
+// skala: två rutor a : b, rätt om a / b stämmer och en av sidorna är 1
+const SKALA = (id, fore, a, b, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'xs', al: 'Bild' })} : ${inp(id, 1, { c: 'xs', al: 'Verklighet' })}</div>`,
+  r: s => { const x = tal(s[0]), y = tal(s[1]); return x > 0 && y > 0 && Math.abs(x / y - a / b) < 1e-9 && (x === 1 || y === 1) ? 1 : 0; }, f, w,
+  e: s => { const x = tal(s[0]), y = tal(s[1]); return x > 0 && y > 0 && Math.abs(y / x - a / b) < 1e-9 ? 'Du har vänt på skalan. Bildens mått står först.' : x > 0 && y > 0 && Math.abs(x / y - a / b) < 1e-9 ? 'Förkorta så att ett av talen blir 1.' : ''; } });
+// klockslag tt.mm (godtar : och ,)
+const KLOCKA = (id, fore, svar, f, w, e) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'sm', mode: 'text', ph: 'tt.mm' })}</div>`, r: s => norm(s[0]).replace(/^kl(ockan)?\.?/i, '').replace(/[:,]/g, '.') === svar ? 1 : 0, f, w, e });
+// tid i timmar och minuter: två rutor
+const TID = (id, fore, h, m, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'xs', al: 'Timmar' })} h ${inp(id, 1, { c: 'xs', al: 'Minuter' })} min</div>`,
+  r: s => { const a = String(s[0] ?? '').trim() === '' ? 0 : tal(s[0]), b = String(s[1] ?? '').trim() === '' ? 0 : tal(s[1]); return lik(a * 60 + b, h * 60 + m) && b < 60 ? 1 : 0; }, f, w,
+  e: s => { const a = tal(s[0]); return !isNaN(a) && lik(a, h + m / 60) && a % 1 ? 'Rätt tid i timmar, men skriv det i timmar och minuter.' : (o.e ? o.e(s) : ''); } });
+// koordinater ( x , y )
+const KO = (id, fore, x, y, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ( ${inp(id, 0, { c: 'xs', mode: 'text', al: 'x-koordinat' })} , ${inp(id, 1, { c: 'xs', mode: 'text', al: 'y-koordinat' })} )</div>`,
+  r: s => eq(s[0], x) && eq(s[1], y) ? 1 : 0, f, w, e: s => eq(s[0], y) && eq(s[1], x) ? 'Du har bytt plats på talen. x-koordinaten (åt sidan) skrivs först.' : '' });
+// koordinatsystem -n..n med punkter {A: [x, y]}
+function koord(P, o = {}) {
+  const n = o.n || 5, S = o.s || 24, m = 18, W = 2 * n * S + 2 * m, X = v => m + (v + n) * S, Y = v => m + (n - v) * S; let s = '';
+  for (let k = -n; k <= n; k++) s += `<line x1="${X(k)}" y1="${Y(-n)}" x2="${X(k)}" y2="${Y(n)}" stroke="#D5DDE3" stroke-width="1"/><line x1="${X(-n)}" y1="${Y(k)}" x2="${X(n)}" y2="${Y(k)}" stroke="#D5DDE3" stroke-width="1"/>`;
+  s += `<line x1="${X(-n)}" y1="${Y(0)}" x2="${X(n) + 8}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(-n)}" x2="${X(0)}" y2="${Y(n) - 8}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${X(n) + 4}" y="${Y(0) - 6}" style="font-size:13px;font-style:italic">x</text><text x="${X(0) + 6}" y="${Y(n) - 2}" style="font-size:13px;font-style:italic">y</text>`;
+  for (let k = -n; k <= n; k++) if (k) s += `<text x="${X(k)}" y="${Y(0) + 14}" text-anchor="middle" style="font-size:10px">${k < 0 ? '–' + (-k) : k}</text><text x="${X(0) - 5}" y="${Y(k) + 4}" text-anchor="end" style="font-size:10px">${k < 0 ? '–' + (-k) : k}</text>`;
+  for (const [t, [x, y]] of Object.entries(P)) s += `<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="var(--d, #2B3440)"/><text x="${X(x) + 7}" y="${Y(y) - 6}" class="lbl" style="font-size:14px;font-weight:700">${t}</text>`;
+  return `<svg viewBox="0 0 ${W + 10} ${W}" width="${W + 10}" role="img" aria-label="Koordinatsystem">${s}</svg>`;
+}
+// linjediagram: pts i verkliga värden; o = {xmax, ymax, xs, ys (rutsteg), xl(v), yl(v) (etikett eller ''), xt, yt, mal, w, h}
+function graf(pts, o) {
+  const W = o.w || 320, H = o.h || 220, l = 46, t = 30, b = 30, r = 84, X = v => l + v / o.xmax * W, Y = v => t + H - v / o.ymax * H; let s = '';
+  for (let v = 0; v <= o.xmax + 1e-9; v += o.xs) { s += `<line x1="${X(v)}" y1="${Y(0)}" x2="${X(v)}" y2="${Y(o.ymax)}" stroke="#D5DDE3"/>`; const e = o.xl(v); if (e) s += `<text x="${X(v)}" y="${Y(0) + 16}" text-anchor="middle" style="font-size:11px">${e}</text>`; }
+  for (let v = 0; v <= o.ymax + 1e-9; v += o.ys) { s += `<line x1="${X(0)}" y1="${Y(v)}" x2="${X(o.xmax)}" y2="${Y(v)}" stroke="#D5DDE3"/>`; const e = o.yl(v); if (e) s += `<text x="${X(0) - 6}" y="${Y(v) + 4}" text-anchor="end" style="font-size:11px">${e}</text>`; }
+  s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(o.xmax) + 10}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(o.ymax) - 10}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${X(o.xmax) + 12}" y="${Y(0) + 4}" style="font-size:12px">${o.xt}</text><text x="${X(0) - 4}" y="${t - 16}" text-anchor="start" style="font-size:12px">${o.yt}</text>`;
+  s += `<polyline points="${pts.map(([x, y]) => X(x) + ',' + Y(y)).join(' ')}" fill="none" stroke="var(--d, #2B3440)" stroke-width="2.6" stroke-linejoin="round"/>`;
+  if (o.mal) { const [x, y] = pts[pts.length - 1]; s += `<text x="${X(x) + 6}" y="${Y(y) - 6}" style="font-size:12px;font-weight:700">${o.mal}</text>`; }
+  return `<svg viewBox="0 0 ${W + l + r} ${H + t + b}" width="${W + l + r}" role="img" aria-label="Diagram">${s}</svg>`;
+}
+// frukter: [['🍋', 4], ['🍊', 6]]
+const frukter = (v, per = 6) => `<div style="display:grid;grid-template-columns:repeat(${per},36px);gap:4px;font-size:30px;line-height:36px">${v.flatMap(([e, n]) => Array(n).fill(`<span>${e}</span>`)).join('')}</div>`;
+// stolp- eller stapeldiagram: etiketter, värden; o = {ymin, ymax, steg, xt, yt, smal, fraga (index som visas med ?), bw, h}
+function stolpar(et, v, o = {}) {
+  const y0 = o.ymin || 0, H = o.h || 160, bw = o.bw || 40, l = 50, t = 30, b = 34, gap = o.smal ? bw : bw * 0.6, W = et.length * (bw + gap) + gap;
+  const Y = x => t + H - (x - y0) / (o.ymax - y0) * H; let s = '';
+  for (let x = y0; x <= o.ymax + 1e-9; x += o.steg) s += `<line x1="${l}" y1="${Y(x)}" x2="${l + W}" y2="${Y(x)}" stroke="#D5DDE3"/><text x="${l - 6}" y="${Y(x) + 4}" text-anchor="end" style="font-size:11px">${String(x).replace('.', ',')}</text>`;
+  et.forEach((e, i) => { const x = l + gap + i * (bw + gap), w = o.smal ? 8 : bw, cx = x + bw / 2;
+    if (o.fraga === i) s += `<text x="${cx}" y="${Y(y0) - 12}" text-anchor="middle" style="font-size:18px;font-weight:700">?</text>`;
+    else s += `<rect x="${cx - w / 2}" y="${Y(v[i])}" width="${w}" height="${Y(y0) - Y(v[i])}" fill="var(--d, #4D7FA8)"/>`;
+    s += `<text x="${cx}" y="${Y(y0) + 16}" text-anchor="middle" style="font-size:11px">${e}</text>`; });
+  s += `<line x1="${l}" y1="${Y(y0)}" x2="${l + W + 8}" y2="${Y(y0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${l}" y1="${Y(y0)}" x2="${l}" y2="${t - 8}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${l - 4}" y="${t - 16}" style="font-size:12px">${o.yt || ''}</text><text x="${l + W / 2}" y="${Y(y0) + 32}" text-anchor="middle" style="font-size:12px">${o.xt || ''}</text>`;
+  return `<svg viewBox="0 0 ${l + W + 20} ${H + t + b + 6}" width="${l + W + 20}" role="img" aria-label="Diagram">${s}</svg>`;
+}
+// cirkeldiagram: [[text, grader]]
+function cirkeldia(d, o = {}) {
+  const r = o.r || 80, c = r + 70, F = ['#B8D9E9', '#F6E3B4', '#CFE6C6', '#E9C9D6', '#D9D2EC']; let a = -90, s = '';
+  d.forEach(([t, g], i) => { const a2 = a + g, R = x => [c + r * Math.cos(x * Math.PI / 180), c + r * Math.sin(x * Math.PI / 180)], [x1, y1] = R(a), [x2, y2] = R(a2), m = (a + a2) / 2, lx = c + (r + 14) * Math.cos(m * Math.PI / 180), ly = c + (r + 14) * Math.sin(m * Math.PI / 180);
+    s += `<path d="M${c} ${c}L${x1} ${y1}A${r} ${r} 0 ${g > 180 ? 1 : 0} 1 ${x2} ${y2}Z" fill="${F[i % 5]}" stroke="var(--ink)" stroke-width="1.4"/><text x="${lx}" y="${ly + 4}" text-anchor="${Math.cos(m * Math.PI / 180) < -0.2 ? 'end' : Math.cos(m * Math.PI / 180) > 0.2 ? 'start' : 'middle'}" style="font-size:12px">${t}</text>`; a = a2; });
+  return `<svg viewBox="0 0 ${2 * c} ${2 * c}" width="${2 * c}" role="img" aria-label="Cirkeldiagram">${s}</svg>`;
+}
+// punktdiagram med namngivna punkter {A: [x, y]}; o = {xmax, ymax, xs, ys, xt, yt}
+function spridning(P, o) {
+  const W = o.w || 260, H = o.h || 200, l = 44, t = 30, b = 34, r = 70, X = v => l + v / o.xmax * W, Y = v => t + H - v / o.ymax * H; let s = '';
+  for (let v = 0; v <= o.xmax + 1e-9; v += o.xs) s += `<line x1="${X(v)}" y1="${Y(0)}" x2="${X(v)}" y2="${Y(o.ymax)}" stroke="#D5DDE3"/><text x="${X(v)}" y="${Y(0) + 16}" text-anchor="middle" style="font-size:11px">${v}</text>`;
+  for (let v = 0; v <= o.ymax + 1e-9; v += o.ys) s += `<line x1="${X(0)}" y1="${Y(v)}" x2="${X(o.xmax)}" y2="${Y(v)}" stroke="#D5DDE3"/><text x="${X(0) - 6}" y="${Y(v) + 4}" text-anchor="end" style="font-size:11px">${v}</text>`;
+  s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(o.xmax) + 10}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(o.ymax) - 10}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${X(o.xmax) + 12}" y="${Y(0) + 4}" style="font-size:12px">${o.xt}</text><text x="${X(0) - 4}" y="${t - 16}" style="font-size:12px">${o.yt}</text>`;
+  for (const [n, [x, y]] of Object.entries(P)) s += `<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--d, #2B3440)"/><text x="${X(x) + 8}" y="${Y(y) - 6}" style="font-size:13px;font-weight:700">${n}</text>`;
+  return `<svg viewBox="0 0 ${W + l + r} ${H + t + b}" width="${W + l + r}" role="img" aria-label="Punktdiagram">${s}</svg>`;
+}
+// kulor i en påse: [['#fff', 4], ['#292A28', 10]]
+const kulor = (v, per = 10) => { const a = v.flatMap(([f, n]) => Array(n).fill(f)); return `<svg viewBox="0 0 ${per * 26 + 8} ${Math.ceil(a.length / per) * 26 + 8}" width="${per * 26 + 8}" role="img" aria-label="Kulor">${a.map((f, i) => `<circle cx="${17 + (i % per) * 26}" cy="${17 + Math.floor(i / per) * 26}" r="11" fill="${f}" stroke="#2B3440" stroke-width="1.4"/>`).join('')}</svg>`; };
+// frekvenstabell att fylla i: värden + frekvenser (facit); rel = true ger kolumn för relativ frekvens i procent; fsyns = frekvenserna visas
+const FREKV = (id, rub, vals, fr, o = {}) => { const n = fr.reduce((a, b) => a + b, 0), cols = (o.fsyns ? 0 : 1) + (o.rel ? 1 : 0);
+  return { id, h: () => `${o.fore ? `<div class="del-d">${o.fore}</div>` : ''}<table class="tab"><tr><th>${rub}</th><th>Frekvens</th>${o.rel ? '<th>Relativ frekvens</th>' : ''}</tr>${vals.map((v, i) => `<tr><td>${v}</td><td>${o.fsyns ? fr[i] : inp(id, i * cols, { c: 'xs', al: `Frekvens ${v}` })}</td>${o.rel ? `<td>${inp(id, i * cols + cols - 1, { c: 'xs', al: `Relativ frekvens ${v}` })} %</td>` : ''}</tr>`).join('')}</table>`,
+    r: s => vals.every((_, i) => (o.fsyns || eq(s[i * cols], fr[i])) && (!o.rel || Math.abs(tal(unit(s[i * cols + cols - 1], /%$/)) - 100 * fr[i] / n) < 0.51)) ? 1 : 0,
+    f: vals.map((v, i) => `${v}: ${o.fsyns ? '' : fr[i]}${o.rel ? (o.fsyns ? '' : ', ') + String(Math.round(1000 * fr[i] / n) / 10).replace('.', ',') + ' %' : ''}`).join(' &nbsp; '),
+    w: o.w || `Räkna hur många gånger varje värde finns.${o.rel ? ` Relativ frekvens = frekvensen / ${n}.` : ''}`, e: o.e }; };
+// blandad form i text
+const blf = (h, t, n) => `<span style="white-space:nowrap">${h}${br(t, n)}</span>`;
+// potens: bas och exponent (exponenten upphöjd)
+const pt = (b, e) => `${b}<sup>${e}</sup>`;
+const POT = (id, fore, bas, exp, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> <span class="gp">${inp(id, 0, { c: 'xs', mode: 'text', al: 'Bas' })}<sup>${inp(id, 1, { c: 'xs', mode: 'text', al: 'Exponent' })}</sup></span></div>`,
+  r: s => norm(s[0]).toLowerCase() === String(bas).toLowerCase() && norm(s[1]).toLowerCase() === String(exp).toLowerCase() ? 1 : 0, f, w, e: o.e });
+// ordning: eleven skriver bokstäverna i ordning, t.ex. C, A, D, B
+const ORDNING = (id, fore, svar, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Ordning', ph: 't.ex. A, B, C, D' })}</div>`,
+  r: s => norm(s[0]).toUpperCase().replace(/[^A-Ö]/g, '') === svar ? 1 : 0, f, w,
+  e: s => norm(s[0]).toUpperCase().replace(/[^A-Ö]/g, '') === [...svar].reverse().join('') ? 'Du har skrivit i omvänd ordning.' : '' });
+// rutnät: kolumner, rader, antal skuggade (de första n rutorna radvis) eller en mängd index
+const rutnat = (k, r, sk, s = 34) => { const S = typeof sk === 'number' ? new Set([...Array(sk).keys()]) : new Set(sk); let u = '';
+  for (let i = 0; i < k * r; i++) u += `<rect x="${4 + (i % k) * s}" y="${4 + Math.floor(i / k) * s}" width="${s}" height="${s}" fill="${S.has(i) ? 'var(--d, #4D7FA8)' : '#fff'}" stroke="#2B3440" stroke-width="1.4"/>`;
+  return `<svg viewBox="0 0 ${k * s + 8} ${r * s + 8}" width="${k * s + 8}" role="img" aria-label="Rutnät">${u}</svg>`; };
+// pengar: sedlar (rektanglar) och mynt (cirklar) med valör
+const pengar = (sedlar, mynt) => { let x = 4, u = ''; const F = { 500: '#E3B6A8', 200: '#CFE6C6', 100: '#9FC3E6', 50: '#E9C77B', 20: '#C7B3DA' };
+  for (const v of sedlar) { u += `<rect x="${x}" y="6" width="74" height="40" rx="4" fill="${F[v] || '#ddd'}" stroke="#2B3440" stroke-width="1.2"/><text x="${x + 37}" y="32" text-anchor="middle" style="font-size:15px;font-weight:700">${v} kr</text>`; x += 82; }
+  for (const v of mynt) { u += `<circle cx="${x + 18}" cy="26" r="18" fill="${v >= 10 ? '#E8D27A' : '#D8D8D8'}" stroke="#2B3440" stroke-width="1.2"/><text x="${x + 18}" y="31" text-anchor="middle" style="font-size:13px;font-weight:700">${v}</text>`; x += 42; }
+  return `<svg viewBox="0 0 ${x + 4} 52" width="${x + 4}" style="max-width:100%" role="img" aria-label="Pengar">${u}</svg>`; };
+// kvadratrot ritad som EN figur (krok + streck över radikanden), dolt √ för uppläsning (som frac.R, nikpet PR 91)
+const R = x => `<span style="display:inline-flex;align-items:flex-start;vertical-align:-.18em;white-space:nowrap"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">√</span><svg aria-hidden="true" viewBox="0 0 12 24" preserveAspectRatio="none" style="width:.62em;height:1.32em;flex:none;display:block"><path d="M0.6 13.5 L3.4 11.6 L6.4 23 L11.3 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span style="border-top:1.5px solid currentColor;margin-top:calc(.0292*1.32em - .75px);padding:.04em .12em 0 .04em;line-height:1.2em">${x}</span></span>`;
+
+// arabiska/persiska siffror och decimaltecken räknas som vanliga (Nikola 2026-11-16)
+const siff = v => String(v ?? '').replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٫،]/g, ',');
+// överslag: godkänt intervall
+const OV = (id, fore, lo, hi, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'sm' })}${o.efter ? ' ' + o.efter : ''}</div>`, r: s => { const v = o.re ? unit(s[0], o.re) : tal(s[0]); return v >= lo && v <= hi ? 1 : 0; }, f, w, e: o.e });
+// flera tal i valfri ordning
+const FLERA = (id, fore, svar, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${svar.map((_, k) => inp(id, k, { c: 'xs', al: `Tal ${k + 1}` })).join(o.sep ?? ' och ')}${o.efter ? ' ' + o.efter : ''}</div>`,
+  r: s => { const a = s.map(tal).sort((x, y) => x - y), b = [...svar].sort((x, y) => x - y); return a.length === b.length && a.every((v, k) => lik(v, b[k])) ? 1 : 0; }, f, w, e: o.e });
+// primfaktorer: t.ex. 2 · 2 · 3 · 7 (godtar · * x och mellanslag)
+const prim = n => n > 1 && [...Array(Math.floor(Math.sqrt(n)) + 1).keys()].slice(2).every(d => n % d);
+const PF = (id, fore, n, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Primfaktorer', ph: 't.ex. 2 · 3 · 5' })}</div>`,
+  r: s => { const t = norm(s[0]).replace(/[·*×x⋅.]/gi, ' ').trim().split(/\s+/).filter(Boolean).map(Number); return t.length > 1 && t.every(prim) && t.reduce((a, b) => a * b, 1) === n ? 1 : 0; }, f, w,
+  e: s => { const t = norm(s[0]).replace(/[·*×x⋅.]/gi, ' ').trim().split(/\s+/).filter(Boolean).map(Number); return t.length && t.reduce((a, b) => a * b, 1) === n && !t.every(prim) ? 'Produkten stämmer, men alla faktorer är inte primtal. Dela upp dem mer.' : ''; } });
+// numeriskt uttryck som ska ge ett visst värde och innehålla vissa tal
+const NU = (id, fore, varde, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Uttryck' })}${o.efter ? ' ' + o.efter : ''}</div>`,
+  r: s => { const t = norm(s[0]).replace(/(kr|°c|°)/gi, '').replace(/,/g, '.').replace(/[·×⋅x]/gi, '*').replace(/:/g, '/'); let v; try { v = rakna(t); } catch (e) { return 0; } return lik(v, varde) && (o.ska || []).every(x => t.includes(x)) && /[-+*/]/.test(t.replace(/^-/, '')) ? 1 : 0; }, f, w,
+  e: s => { const t = norm(s[0]).replace(/,/g, '.'); return t && !/[-+*/·×x:]/i.test(t.replace(/^-/, '')) ? 'Skriv uttrycket med räknetecken, inte bara svaret.' : (o.e ? o.e(s) : ''); } });
+
+
+// Bråk och division visas alltid med täljare ovanför och nämnare under (Nikola 2026-12-10): "a / b" i texten blir ett staplat bråk
+const NUMR = '(?:\\d{1,3}(?: \\d{3})+|\\d+)(?:,\\d+)?';
+const SNED = new RegExp(`(\\([^()]*\\)|${NUMR})\\s?\\/\\s?(${NUMR})`, 'g');
+function stapla(rot) {
+  const w = document.createTreeWalker(rot, NodeFilter.SHOW_TEXT), lista = [];
+  while (w.nextNode()) if (/\d\s?\/\s?\d|\)\s?\/\s?\d/.test(w.currentNode.nodeValue) && !w.currentNode.parentElement.closest('input,textarea,script,style')) lista.push(w.currentNode);
+  for (const n of lista) {
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const h = esc(n.nodeValue).replace(SNED, (m, a, b) => br(a.replace(/^\((.*)\)$/, '$1'), b));
+    const sp = document.createElement('span'); sp.innerHTML = h; n.replaceWith(...sp.childNodes);
+  }
+}
+
+// ---------- kapitlet ----------
+// {"typ": "test", "ak": 9, "kap": 3, "namn": "Algebra"}
+const AVS = { '3.1': 'Uttryck och mönster', '3.2': 'Förenkling av uttryck', '3.3': 'Ekvationer', '3.4': 'Procent och ekvationer', '3.5': 'Proportion', '3.6': 'Ekvationssystem' };
+const TIPS = {
+  '3.1': 'Mönster: differensen (hur mycket det ökar varje gång) står framför n. Siffertermen är det tal som står i "figur 0".',
+  '3.2': 'Minustecken framför en parentes byter tecken på alla termer inuti. Två parenteser: multiplicera varje term i den ena med varje term i den andra.',
+  '3.3': 'Gör samma sak i båda leden. Multiplicera in i parenteserna först och samla sedan variabeltermerna i ett led.',
+  '3.4': 'Ökning med 4 % ger 1,04x. Ställ upp en ekvation, till exempel 1,04x = 520, och dela med förändringsfaktorn.',
+  '3.5': 'Proportionen 2 : 3 betyder 2 delar och 3 delar. Räkna ut hur mycket en del är. Förkorta så långt det går.',
+  '3.6': 'Grafisk metod: lösningen är linjernas skärningspunkt. Ersättningsmetoden: sätt in uttrycket för y (eller x) i den andra ekvationen.'
+};
+const TXT = { mode: 'text' };
+const RF = ['Rätt', 'Fel'];
+const JN = ['Ja', 'Nej'];
+const PROC = { efter: '%', re: /%$/ };
+const KR = { efter: 'kr', re: /kr$/i };
+const ST = { efter: 'st', re: /st$/i };
+const GR = { efter: '°', re: /(°|grader)$/i };
+const CMU = { efter: 'cm', re: /cm$/i };
+const I = t => `<i>${t}</i>`;
+const XE = v => ({ re: new RegExp('^\\s*' + v + '\\s*=', 'i') });
+const EKVL = (id, fore, v, svar, f, w, o = {}) => T1(id, fore ? `${fore} &nbsp;&nbsp;Svar: &nbsp;<i>${v}</i> =` : `<i>${v}</i> =`, svar, f, w, Object.assign(XE(v), o));
+// Ekvationssystem med klammer
+const SY = (r1, r2) => `<span style="display:inline-flex;flex-direction:column;border-left:1.6px solid #333;border-radius:8px 0 0 8px;padding:0 0 0 8px;margin:2px 6px;vertical-align:middle;line-height:1.5"><span>${r1}</span><span>${r2}</span></span>`;
+// Lösning x = .., y = ..
+const XY = (id, fore, x, y, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> <i>x</i> = ${inp(id, 0, { c: 'xs', mode: 'text', al: 'x' })} &nbsp; <i>y</i> = ${inp(id, 1, { c: 'xs', mode: 'text', al: 'y' })}</div>`,
+  r: s => eq(s[0], x) && eq(s[1], y) ? 1 : 0, f, w, e: s => eq(s[0], y) && eq(s[1], x) && x !== y ? 'Du har kastat om x och y.' : '' });
+// Proportion a : b i enklaste form
+const SGD = (a, b) => b ? SGD(b, a % b) : Math.abs(a);
+const PR2 = (id, fore, a, b, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'xs' })} : ${inp(id, 1, { c: 'xs' })}</div>`,
+  r: s => { const x = tal(s[0]), y = tal(s[1]); return Number.isInteger(x) && Number.isInteger(y) && x > 0 && y > 0 && x * b === y * a && SGD(x, y) === 1 ? 1 : 0; }, f, w,
+  e: s => { const x = tal(s[0]), y = tal(s[1]); return x > 0 && y > 0 && x * b === y * a ? 'Förkorta så långt det går.' : x > 0 && y > 0 && x * a === y * b ? 'Du har vänt på ordningen.' : ''; } });
+// Test 3 åk 9 med nya tal (samma uppgifter som Test_kap3_ak9.pdf i egna-uppgifter/ak9/kap3).
+const UPPG = [
+  { nr: 1, avs: '3.1', q: 'Teckna ett uttryck för storleken av den tredje vinkeln. Förenkla uttrycket. (Vinkelsumman i en triangel är 180°.)', fig: () => bild('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfYAAAEnCAYAAABbiWE2AAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjdiNWRkNGJmLTQ5ZmItNDJjZi05ZTQwLTUyZDUwNmNlN2EwOQAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoE86aS95ic/m+flqeDXONnAAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6NjVkZTZjOTQtM2Q5OS00NmNkLTg5ZGEtNDk4ZDQ0ZTc4MDFlbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaFX+68vF8/e5+r5BB18olvIAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYINnEQeICLOAYovkRBc9va31qM0EbjoUmoIwRodEdAKVipGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2iNqDEOZ/KQ9mHZ8r4ZhWxZAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFgg4q+O1CDG6eQ4owLmQbJ5aQCVr6tGo6QAa3tFWmzNzslkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo3YjVkZDRiZi00OWZiLTQyY2YtOWU0MC01MmQ1MDZjZTdhMDkvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo3NGZhZWNkMC1kZWJkLTQ0M2ItYTMyZC1hN2ViM2Y3MmFlZTdyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg2cRB4gIs4Bii+REFz29rfWozQRuOhSagjBGh0R0ApWKiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIBIENDI/3BRf/gafuMpjdcZkaUFXhgDPfZeCpJi7ljf7omN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIPghmjvPJHKX4AqnVgDFMxV1NqAt/ws06XGXLV71/5jrdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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', 300), d: [
+    XU('t3-1', 'Den tredje vinkeln:', o => 150 - 2 * o.x, ['x'], '(150 – 2<i>x</i>)°', '180 – <i>x</i> – (<i>x</i> + 30) = 150 – 2<i>x</i>.', { re: /(°|grader)$/i, efter: '°', enkel: 2 })] },
+  { nr: 2, avs: '3.1', q: 'Antalet tändstickor bildar ett mönster.', fig: () => bild('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABGQAAAEeCAYAAADM9cPFAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjkxM2QzNzcyLTEzZjQtNDJjZi1iZTFmLWVjMDVkYzdhMzJmMwAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoySHEx0NXffPr5iAxlobX1QAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6MmQwOTUwZTAtNjhiNC00ZDhjLTgxOTUtMmIyNGZiZWU2NDUxbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaA3aXT15PsNVQTQJy17nbaQAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIAtovzFBDMAV0nw2J4JYQqGLDw4SCCJLLC3Ms8HZps/ppGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2icbsWtGcF3zY30JMHPFRYJAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggnDToDHqA/t/9iJnUmni/73WpIGFXmpBILFh0XnGQLchkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo5MTNkMzc3Mi0xM2Y0LTQyY2YtYmUxZi1lYzA1ZGM3YTMyZjMvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDplNzJkOWRjMC0zNTBiLTQwNDYtYjUwOC1mNGE2NmI4ZjFjNDNyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggC2i/MUEMwBXSfDYnglhCoYsPDhIIIkssLcyzwdmmz+miY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYID6JUnx7lKSTY8xhW+uZBQ8khKBj0hHUMLfpG5wVCRmUomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYID40y7xyA1+JZkTaIrZPPWLhnUQquTCoS4lEWH0erq3adGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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AxlJkiRJkqTADGQkSZIkSZICM5CRJEmSJEkKzEBGkiRJkiQpMAMZSZIkSZKkwAxkJEmSJEmSAjOQkSRJkiRJCsxARpIkSZIkKTADGUmSJEmSpMAMZCRJkiRJkgIzkJEkSZIkSQrMQEaSJEmSJCkwAxlJkiRJkqTADGQkSZIkSZICM5CRJEmSJEkKzEBGkiRJkiQpMAMZSZIkSZKkwAxkJEmSJEmSAjOQkSRJkiRJCsxARpIkSZIkKTADGUmSJEmSpMAMZCRJkiRJkgIzkJEkSZIkSQrMQEaSJEmSJCkwAxlJkiRJkqTADGQkSZIkSZICM5CRJEmSJEkKzEBGkiRJkiQpMAMZSZIkSZKkwAxkJEmSJEmSAjOQkSRJkiRJCsxARpIkSZIkKTADGUmSJEmSpMAMZCRJkiRJkgIzkJEkSZIkSQrMQEaSJEmSJCkwAxlJkiRJkqTADGQkSZIkSZICM5CRJEmSJEkKzEBGkiRJkiQpMAMZSZIkSZKkwAxkJEmSJEmSAjOQkSRJkiRJCsxARpIkSZIkKTADGUmSJEmSpMAMZCRJkiRJkgIzkJEkSZIkSQrMQEaSJEmSJCkwAxlJkiRJkqTADGQkSZIkSZICM5CRJEmSJEkKzEBGkiRJkiQpMAMZSZIkSZKkwAxkJEmSJEmSAjOQkSRJkiRJCsxARpIkSZIkKTADGUmSJEmSpMAMZCRJkiRJkgIzkJEkSZIkSQrMQEaSJEmSJCkwAxlJkiRJkqTA/j+IBvVnTRPi5QAAAABJRU5ErkJggg==', 480), papper: 'Förklara på papper hur du tänker i a).', d: [
+    T1('t3-2a', 'a)&nbsp; Hur många tändstickor är det i figur 5?', 16, '16 st', 'Figurerna har 4, 7 och 10 stickor. Figur 4: 13, figur 5: 16.', ST),
+    T1('t3-2b', 'b)&nbsp; Vilken är differensen?', 3, '3', 'Varje ny kvadrat behöver 3 nya stickor.'),
+    XU('t3-2c', 'c)&nbsp; Teckna ett uttryck för antalet tändstickor i figur <i>n</i>:', o => 3 * o.n + 1, ['n'], '3<i>n</i> + 1', 'Differensen 3 framför <i>n</i>. Figur 0 skulle ha 1 sticka.', { re: /st$/i, efter: 'st', enkel: 2 })] },
+  { nr: 3, avs: '3.2', q: 'Förenkla uttrycken.', d: [
+    XU('t3-3a', 'a)&nbsp; 9<i>x</i> – (4<i>x</i> + 7) =', o => 5 * o.x - 7, ['x'], '5<i>x</i> – 7', 'Minustecknet byter tecken: 9<i>x</i> – 4<i>x</i> – 7.', { enkel: 2, e: s => samma(s[0], o => 5 * o.x + 7, ['x']) ? 'Minustecknet framför parentesen byter tecken på båda termerna.' : '' }),
+    XU('t3-3b', 'b)&nbsp; 3<i>ab</i> + <i>a</i>(<i>b</i> – 4) + 6<i>a</i> =', o => 4 * o.a * o.b + 2 * o.a, ['a', 'b'], '4<i>ab</i> + 2<i>a</i>', '3<i>ab</i> + <i>ab</i> – 4<i>a</i> + 6<i>a</i>.', { enkel: 2 })] },
+  { nr: 4, avs: '3.2', q: `Elias gör ett fel när han förenklar så här:<br>5<i>b</i>(<i>b</i> + 3) – 2<i>b</i>(<i>b</i> + 4) =<br>= (5${pt(I('b'), 2)} + 15<i>b</i>) – (2${pt(I('b'), 2)} + 8<i>b</i>) =<br>= 5${pt(I('b'), 2)} + 15<i>b</i> – 2${pt(I('b'), 2)} + 8<i>b</i> =<br>= 3${pt(I('b'), 2)} + 23<i>b</i>`, papper: 'Förklara felet på papper.', d: [
+    VAL('t3-4a', 'a)&nbsp; Vilket fel gör Elias?', ['Han byter inte tecken på 8b när parentesen tas bort.', 'Han multiplicerar fel: 5b · 3 ska bli 8b.', 'Han lägger ihop 5b² och 2b² fel på sista raden.'], 0, 'Han byter inte tecken på 8<i>b</i>.', 'Minustecknet framför parentesen gör att + 8<i>b</i> ska bli – 8<i>b</i>.', true),
+    XU('t3-4b', 'b)&nbsp; Gör en korrekt förenkling:', o => 3 * o.b * o.b + 7 * o.b, ['b'], `3${pt(I('b'), 2)} + 7<i>b</i>`, `5${pt(I('b'), 2)} + 15<i>b</i> – 2${pt(I('b'), 2)} – 8<i>b</i>.`, { enkel: 2 })] },
+  { nr: 5, avs: '3.3', q: 'Lös ekvationerna.', d: [
+    EKVL('t3-5a', 'a)&nbsp; 7<i>x</i> + 15 = 10<i>x</i> – 9', 'x', 8, '<i>x</i> = 8', '15 + 9 = 10<i>x</i> – 7<i>x</i> ger 24 = 3<i>x</i>.'),
+    EKVL('t3-5b', 'b)&nbsp; 4(2<i>y</i> – 3) = 3(<i>y</i> + 1)', 'y', 3, '<i>y</i> = 3', '8<i>y</i> – 12 = 3<i>y</i> + 3 ger 5<i>y</i> = 15.')] },
+  { nr: 6, avs: '3.4', q: '”Det regnade 40 % av dagarna på min semester”, sa Omar till sin kompis.', d: [
+    XU('t3-6a', 'a)&nbsp; Omar hade semester i <i>x</i> dagar. Teckna ett uttryck för antalet regndagar:', o => 0.4 * o.x, ['x'], '0,4<i>x</i> dagar', '40 % = 0,4.', { re: /dagar$/i, efter: 'dagar', enkel: 1 }),
+    T1('t3-6b', 'b)&nbsp; Hur många dagar hade Omar semester om det regnade 12 dagar?', 30, '30 dagar', '0,4<i>x</i> = 12 ger <i>x</i> = 30.', { efter: 'dagar', re: /dagar$/i })] },
+  { nr: 7, avs: '3.5', q: 'Skriv proportionen i enklaste form.', d: [
+    PR2('t3-7a', 'a)&nbsp; 21 kr och 35 kr', 3, 5, '3 : 5', 'Dela båda med 7.'),
+    PR2('t3-7b', 'b)&nbsp; 32 kg och 44 kg', 8, 11, '8 : 11', 'Dela båda med 4.')] },
+  { nr: 8, avs: '3.5', q: 'Titta på triangeln.', fig: () => bild('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdcAAAD2CAYAAACEA83mAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmU5MzBmM2QwLWExYzItNDI5MS1iMzNiLTdjMDNhZGE0MGI0YQAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNop50a64NTtXnWFAUp8dba8wAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6YWExNGVlMDgtYmQ4OS00YWRkLTgxMjAtYmMyYWY2NTBjZTZjbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaL5lTZjQ2HDGPxfwMt5+UmQAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIEwBtqcg2KrxFb67t6r3W2fX+lVoAI/ANSI099NFuV8/pGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2h/wUsEVv7LDPZ9C1494xWnAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggdpcgcE1zt88imBgjZr2xcRRNub0wxq0YHaSaNHjjQc5kbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTplOTMwZjNkMC1hMWMyLTQyOTEtYjMzYi03YzAzYWRhNDBiNGEvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo2MjFkOWZlYS1lODE2LTRmZjgtYTFkYi04NmQ4NzA4MzFlNWJyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggTAG2pyDYqvEVvru3qvdbZ9f6VWgAj8A1IjT300W5Xz+iY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIDCUyw/vNMQR5JhWJm6qVaphDtRyu7XzS8CUxBiW/bp2omN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIOJR+UJBRVIrpM3GfNTcTgau5BWsGQyKrPgXbULaHm4WdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2WEBZDoy7C95Pu2uJRdNBPYLd9mcNAKBE3SEL3Lc8U2pTzOyi/KK5BQkdBg6FsZ7TsARxBsHTNCcNIPRsQC4SxrhirD5LYwAAADp0RVh0U29mdHdhcmUATWF0cGxvdGxpYiB2ZXJzaW9uMy4xMS4yLCBodHRwczovL21hdHBsb3RsaWIub3JnL4CN7gAAAAAJcEhZcwAAHsIAAB7CAW7QdT4AACL3SURBVHic7d15fGXnXd/xj7YZ7TPSSLN79u15nvFsnn0fjWa03nvu6CqJncTOYmPHk5YWWigvlgIhBZpQapIGUuiLAAGStllLKVCcpmmgCYSQpPY5hywvkgBOQmIck5jYcRJP/3iOMtfD6B5Jc5dzpe/79dJLd/ld6TceS995zv2d5zRdu3YNERERqZzmejcgIiKy2ChcRUREKkzhKiIiUmEKVxERkQpTuIqIiFSYwlVERKTCFK4iIiIVpnAVERGpMIWriIhIhSlcRUREKkzhKiIiUmEKVxERkQpTuIqIiFSYwlVERKTCFK4iIiIVpnAVERGpMIWriIhIhSlcRUREKqy13g2IiIjcKuvMGmA1sAx4EvhiFMbfqFc/TdeuXavX9xYREVkQ68xyYBp4IXAWWHlDybeBTwDvAX41CuMv1LI/hauIiDQU60wA/AKweY4v+SbwOuC1URg/W7XGSihcRUSkIVhnmoDXA/+i5OEngXcBfwQ8BjQB64DTQAAMlNSuisL4iVr0qnAVEZGGYJ15M/BAcvca8PPAa6Iw/tos9R34IP5h4CtRGM91pXvLFK4iIpJ51pl/Crwhufst4K4ojN85x9ceBl4ZhfHVavV3I4WriIhkmnVmJ/BxoDN56P4ojH9lnl+jKQrjmgWeznMVEZGs+49cD9Z3zzdYAWoZrKBwFRGRDLPOHAMuJHe/DXxfHduZM4WriIhk2b8suf1bURh/vm6dzIPCVUREMsk60wnkSh56S716mS+Fq4iIZNVZYHly+3Hgg3XsZV4UriIiklVnSm5/JArj5+rWyTwpXEVEJKs2ltx+tG5dLIDCVUREsmp1ye2/q1sXC6BwFRGRrGoruV2TDfcrReEqIiJZVbpaXVW3LhZA4SoiIlkVl9y+o25dLIDCVUREsurhktsXrTN2vl/AOrOsgv3MmcJVRESy6o+BTya324Bfts7MKbesM1usM78HrK9Wc+XoqjgiIpIp1pl24EXAVeDoDU//AfC9URh/6iava8YfPn41cBfwVBTGdXmvVuEqIiKZYJ3ZCrwKuJfyA0zP4S9B9wnga8AKYC1wDOgrqXs4CuNLVWk2RWs9vul8WWfeANwDvCoK47fXu5801pkB4P8Bfw8cjML4mTq3JCKSSclq8zJ+tTkBNJUp/zywGf+W5qHkYzZ/BLy+Qm3OW+bD1Trj8IcGPgu8o87tzEkUxo9bZ96OvzTS9wM/XeeWREQyxTrTD7wCeBDYPseX3QWsBEaAw8Ag0AU8BXwJP138J8AfRmH8WIVbnpfMHxa2zvw+/j/kPVEYv7Xe/cyVdWY1/h8E3wF2RmH8t3VuSUSk7qwzh/Cr1BcD7fN8+ckojD9U+a4qL9PTwtaZg/hg/Tsg84eDS0Vh/GXgnUAP/n8kEZElyTrTbp252zrzIeCjwCspE6zrN6xjPDdWs/6qIdPhij9cAPD2KIy/VddOFmZmpX2vdSbzh+BFRCrJOrPZOvMzwF8DvwEcn622qamJ46eO8bM//9O89b/+OuP5xg7XzP7Ct8504w8bAPz2HOpP4yfMTuI3e34a+BvgA8BvR2H8sZLaM8ADwBNRGH+vdeYw8APACfzx+08Cb4zC+G0lr7kMfC+wP6l5BHhdFMa/W6at9+HfB1gPTALvSf2Di4g0sGRAaRh/xG6SlEVc74pexnNj5K5MsH5DXU5JrYrMhiv+IrldwDPAR2YrSnbf+CX8YYYZzwKdwDrgCHAB/+b3jO3AS4DHrDMfBH6L528QfQI4YZ3ZHoXxa60zPwa85ib9nbHO3B2F8W/drLcojJ+zzvwxUMRPwb2n7J9YRKRBWWf6gJfjjzjuTKvfY3cTFAMuXDzH8vblaeUNJ+vhCvDnKYeE38T1YP1F4BdmTi62zmwGxvBheTMrgbfg3xt9DfBpYBvw7/D/4vpx68zXgZ/Ej3S/CfgCsBf4FfzJym+0zrw7CuNvzPI9PowP1/Nl/gwiIg3JOnMAv0p9CdBRrrZtWRtDwxcoTOfZY/fUor26yXK4zhyb/8RsBdaZE8B9yd1/FYXx60qfj8L488Cbk4+b6QLeGYXxXSWPfco6M42f9F0HPAT8VBTG/7qk5mPWmQD4HP6E5VHgXbN8j5nD0TusM4NRGH9ltj+PiEgjsM4sB6bxp0meTKtft34t+akcY7lRVqxYUfX+siDL4bou+VwujO5PPn+GhZ8s/BM3PhCF8TetMw8Dd+MPS7/uJjWPWWc+hj/svJ/Zw/XxktvrKf/nERHJLOvMJvy8yn08/0Lm/0hTUxNHjx8hmM5z9PgRWlpaatJjVmQ5XAeTz18tU3Mm+fzeKIwXcsLuU1EYPzrLc19MPj8ahfFTKTX9Zb7HEyW3B2etEhHJIOtME3ARf+g3T8qAUk9vD2OTo+SncmzYuHgGlOYry+E6c5mgb5ap2ZB8/vQCv8ffl3nuW/OoaStTU9r/fE+YFhGpC+vMSuBl+EO/u9Lqd+3ZRWE6z9DwhUU5oDRfWQ7Xx/HviZZbFc4E8LPVb2fBSvvXIWERyTTrzD78KvWl+LMuZtXW1sb54XMUigHG7aGpqdy2wEtLlsP1K/gNmstdGeEJYABYU5OOFkbhKiKZlpzSOIUP1dNp9WvWriFIBpRW9q2sdnsNKcvh+gj+3NQdZWo+BlzCv/f6s7VoagFmzvf6Gv6KDiIimWCd2YgfUPoe5rBIOXL8MIViwLGTR5fcgNJ8ZTlcP4C/YsKxMjXvxIfriHXm9iiMH6lJZ/Mz0/8HozD+Tl07EZElLxlQuoBfpQZA2ZTs7ulmdGKEYCrHxk0ba9HiopDlcH1/8nm1dWZbFMZ/eZOaX8dvW7gdeK91Jn/j9G+ya8j5KIzfXd12ZzVzvu776vT9RUSwzvRyfUApdQeHnbt2EEwHXLx8gfZ2zWLOV2bDNQrjv7LOfAA4B1zB75p0Y80z1pki8DCwFfi4deZ9wEzA7sKPkEdAzcPVOrMVOICfKn5b+WoRkcqzzuzFr1Lvxg+JzqqtrY1zQ2cpTAfYvUYDSrcgs+GaeDM+XO/mJuEKEIXxJ6wzR4Cfw4fw5eRjxhPA/6hyn7N5KdCEPw/3S3XqQUSWGOtMG35A6SrXt5Kd1Zq1q8ldmWQ8N0Zff1/V+1sKsh6u78Jf2Wa/deZg6ZVtSkVh/DlgOrmy/VH8Zg1fT177iZvsTfxW/PVhy2088RPAa/EXO5/NXfj3K7594xPJlSHuSe6+oczXEBGpCOvMBvzOdfcDa9PqDx+9g2A6z4mTx2lp1YBSJWU6XKMwftY686PArwE/it8Av1z9E8Dvz+HrfofyoUkUxt/mJqF5Q823uL6RxI3uxE86/04Uxh9M60lEZCGSAaVz+EO/V0gZUOrq7vIDSsU8t2lAqWoyHa6J38BfR/WKdeZAFMYfr3M/qawzLcCP48P5B+rcjogsQtaZHvzRsauATavfvnM7hWKeiyNDdHSUvXiNVEDmwzUK42vWmRfhB4PKriQzpAf4EeDxKIw/We9mRGTxsM44fKDeA3SXq21tbeXs0BkKxYC9+5wGlGoo8+EKEIXxZ/BXvmkIURg/Cbyj3n2IyOKQDCgF+EO/59PqB1cPkr8yyXh+nP5VGlCqh4YIVxGRpcg6s47rA0qpl5g5dPgghemAk6dPaECpzhSuIiIZkgwoncGvUqdI+T3d1dXJSLKD0qYtm2rRosyBwlVEJAOSAaWX4t9P3ZtWv237VoLpgEsjF+no1IBS1ihcRUTqyDpj8IH6Mvww5KxaWlo4e+EMhemA2/fv1YBShilcRURqzDrTCuTxh36H0uoHBgfIXZlkIj/GqoFyV+GUrFC4iojUiHVmLf7ybg8AG9LqD95xgKCY59TZk7S26td1I9HflohIFSUDSqfwq9Qi0FauvrOzk5HxS+SLebZs3VyLFqUKFK4iIlVgnekGXoJ/P3VfWv2WbVsoFPNcGh2ms6uz6v1JdSlcRUQqyDqzGx+oLwd6y9W2tLRw+vwpCsWA/Qf3aUBpEVG4iojcomRAKYcP1eG0+lUDq8gVJpgIxhkYHKh6f1J7ClcRkQWyzqwB7sMPKN2WVr//4D4K0wGnz53SgNIip79dEZF5SAaUTuAHlF5AyoBSR2cHl0aHKRTzbN2+tRYtSgYoXEVE5sA60wW8GH/o90Ba/eYtmwimAy6PDdPV1VXt9iRjFK4iImVYZ3biA/UVwIpytc0tzZw+e4rCdMCBQ/s1oLSEKVxFRG5gnWkBJvCHfi+n1fev6meyMMFkMM7g6sGq9yfZp3AVEUlYZwbxA0qvAlIvMbPvwO0ExTxnzp+mra3sW6+yxChcRWRJSwaUjuFXqS8ElpWrb+9o/+6A0rYd22rRojQghauILEnWmU7gLnyoHkyr37R5E0Exx+XxS3R3d1e9P2lsClcRWVKsMzuAB/EDSn3lapubmzl15iTBdJ5Dhw9qQEnmTOEqIoteMqA0hl+ljqbV9/WtZCIYJ3dlktVrVle9P1l8FK4ismhZZwaAe/EDSlvS6vfucxSmA85eOKMBJbklClcRWXSsM0fxq9QXAcvL1ba3t3NxZIjCdMCOndtr0p8sfgpXEVkUrDMdwJ34DR8Op9Xftmkj+WKe0fHLdPdoQEkqS+EqIg3NOrMNP6D0SqC/XG1zczMnTh+nUAw4dOQgzc3NNelRlh6Fq4g0HOtMM34w6dX4QaWyY7wr+1YykR8nd2WCNWvX1KJFWeIUriLSMKwzq/Ar1AeB1EvMuNstQTHg3NAZli0ruzeESEUpXEUk86wzh/Gr1DuB9nK1y5cvZ3hkiKCYZ+funTXpT+RGClcRySTrTDt+2vcqcDStfsPGDQTFHKMTI/T09lS9P5FyFK4ikinWma3481LvBVaVq21qauLEqeME03kOH71DA0qSGQpXEam7ZEDpMv7Q7wQpA0orVq5gIj9GrjDJ2vVra9GiyLwoXEWkbqwz/fg9fh8EUndwMG4PhemA80PnWLZcA0qSXQpXEak568wh/Cr1xaQMKC1bvoyLl/2A0u49u2rSn8itUriKSE1YZ5YDL8CH6vG0+vUb1hFM5RmdHKF3RW/V+xOpJIWriFSVdWYzfkDpPmCgXG1TUxPHTh6lUAw4cvywBpSkYSlcRaTikgGlYfwqdRIom5K9K3oZz42Rn5pk3fp1tWhRpKoUriJSMdaZPuDl+AGl1B0c9tjdBMWACxfPsby97MVrRBqKwlVEbpl15gB+lfoSoKNcbduyNoaGL1CYzrPH7qlFeyI1p3AVkQVJBpSm8TsonUyrX7d+LfmpHGO5UVasWFH1/kTqSeEqIvNindkEPIAfUFpdrrapqYmjx48QTOc5evwILS0tNelRpN4UriKSyjrTBFzEH/rNkzKg1NPbw3hulNyVHBs2rq9FiyKZonAVkVlZZ1YCL8Mf+k3dwWHXnl0UpvMMDV/QgJLUnHXmTaTsRw18OgrjH6t2LwpXEflHrDP78KvUlwKd5Wrb2to4P3yOQjHAuD00NZXdFlikmgJgQ0rNnwAKVxGpDevMMmAKH6qn0+rXrF1DkAworexbWe32RObjLcCfzvLc39aiAYWryBJnndmIH1D6HmBNWv2R44cpFAOOnTyqASXJqv8VhfFv1rMBhavIEpQMKF3Ar1IDoGxKdvd0MzoxQjCVY+OmjbVoUaShKVxFlhDrTC/XB5RSd3DYuWsHwXTAxcsXaG8ve/EaESmhcBVZAqwze/Gr1LuBrnK1bW1tnBs6S2E6wO41GlCSRrTVOvMKYBD4OhABH47C+Ju1akDhKrJIWWfa8ANKV4GzafVr1q4md2WS8dwYff19Ve9PpIpec5PHvmydeW0Uxm+sRQMKV5FFxjqzAbg/+VibVn/46B0E03lOnDquASVZDJ4B/hz4G+AbwHb89pyrgTdYZ/ZGYfxAtZtQuIosAsmA0jn8od8rpAwodXV3MTY5Qn4qz20aUJLF49XA+6Mw/lrpg9aZrcBv4kP2fuvMH0Zh/I5qNqJwFWlg1pke4B78oV+bVr9953YKxTwXR4bo6Ch78RqRhhOF8Xtnefyz1pkxIAbWA98HKFxF5PmsMw4fqPcA3eVqW1tbOTt0hkIxYO8+pwElWZKiMP6adeYtwI8Ax6wzy6IwfrZa30/hKtIgkgGlAH/o63xa/eDqQfJXJhnPj9O/SgNKIsCnks8t+D2Iv1itb6RwFck468w6rg8opV5i5tDhgxSmA06ePkFLqwaUREqUXkj4H6r5jRSuIhmUDCidwa9Sp0j5We3q6mQk2UFp05ZNtWhRpBGNJ5+/cOPQU6UpXEUyxDrTjd/o4SqwN61+2/atBNMBl0Yu0tGpASVZuqwzW6Iw/lyZ5+8FRpO7/6Xa/ShcRTLAOmPwgfoyoKdcbUtLC+eGzhIU89y+f68GlES8n7PO7ALeCXwE+ALwHLADeDFQTOoeA3662s0oXEXqxDrTCuTxh36H0uoHBgfIXZlkMhinf1V/1fsTaUC3Jx+zeRR4QRTGX6l2IwpXkRqzzqzFX97tAdIv7MzBOw4QFPOcOnuS1lb9yIrM4oeB/42/FvF2YABYBjwBPAK8F3hXFMbfqkUz+kkVqYFkQOkUfpVaBNrK1Xd2djIyfomgmGfz1s21aFGkoUVh/Cn8qTb/od69gMJVpKqSAaWX4N9P3ZdWv2XbFgrFPJdGh+ns6qx6fyJSHQpXkSqwzuzGB+rLgd5ytS0tLZw+f4pCMWD/wX0aUBJZBBSuIhWSDChN4g/9DqfVrxpYRa4wwUQwzsDgQNX7E5HaUbiK3CLrzBrgPvyA0m1p9fsP7qMwHXD63CkNKIksUvrJFlmAZEDpBH6V+gJSBpQ6Oju4PHaJYCrH1u1ba9GiiNSRwlVkHqwzXfgT0q8CB9LqN2/ZRDAdcHlsmK6urmq3JyIZoXAVmQPrzE58oL6C52/+/Y80tzRz+uwpCtMBBw7t14CSyBKkcBWZhXWmBZjAH/q9nFbfv6qfycIEk8EEg6s1oCSylClcRW5gnRnEDyi9Cki9xMy+A7cTFPOcOX+atrayb72KyBKhcBXhuwNKx/Cr1Bfit02bVXtHO5dGhykU82zbsa0WLYpIA1G4ypJmnekE7sSH6qG0+k2bNxEUc1wev0R3d3fV+xORxqRwlSXJOrMDeBA/oNRXrra5uZlTZ04STOc5dPigBpREJJXCVZaMZEBpDL9KHU0pp6+/j8lgnMnCBKvXrK56fyKyeChcZdGzzgwA9+IHlLak1e/d5yhMB5y9cEYDSiKyIApXWbSsM0fxq9QXAcvL1ba3tzM8epGgmGfHzu016U9EFi+Fqywq1pkO/IDSVeBwWv1tmzaSL+YZHb9Md48GlESkMhSusihYZ7bhB5ReCfSXq21ububE6eMUigGHjhykubm5Jj2KyNKhcJWGZZ1pxg8mvRo/qFR2jHdl30om8uPkrkywZu2aWrQoIkuUwlUajnVmFX6F+iCQeokZd7slKAacGzrDsmVl94YQEakIhas0DOvMYfwq9U6gvVzt8uXLGR4ZIijm2bl7Z036ExGZoXCVTLPOtOOnfa8CR9PqN2zcQFDMMToxQk9vT9X7ExG5GYWrZJJ1Ziv+vNR7gVXlapubmzl+6hhBMc/ho3doQElE6k7hKpmRDChdxh/6nSBlQGnFyhVM5MfIFSZZu35tLVoUEZkThavUnXWmH7/H74NA6g4Oxu2hMB1wfugcy5ZrQElEskfhKnVjnTmEX6XeBXSUq122fBkXL/sBpd17dtWkPxGRhVK4Sk1ZZ5YDL8CH6vG0+vUb1hFM5RmdHKF3RW/V+xMRqQSFq9SEdWYzfkDpPmCgXG1TUxPHTh6lUAw4cvywBpREpOEoXKVqkgGlYfwqdRIom5K9K3oZz42Rn5pk3fp1tWhRRKQqFK5ScdaZPuDl+AGl1B0c9tjdBMWACxfPsby97MVrREQagsJVKsY6cwC/Sn0JKQNKbcvauHhpiKCYY4/dU4v2RERqRuEqtyQZUJrG76B0Mq1+3fq15KdyjOVGWbFiRdX7ExGpB4WrLIh1ZhPwAH5AaXW52qamJo4eP0Iwnefo8SO0tLTUpEcRkXpRuMqcWWeagIv4Q7950gaUensYy42Su5Jjw8b1tWhRRCQTFK6SyjqzEngZfkBpd1r9rj27KEznGRq+oAElEVmSFK4yK+vMPvwq9aVAZ7natrY2zg+fo1AMMG4PTU1ltwUWEVnUFK7yPNaZZcAUPlRPp9WvWbuGIBlQWtm3strtiYg0BIWrAGCd2YgfUPoeYE1a/ZHjhykUA46dPKoBJRGRGyhcl7BkQOkCfpUaAGVTsrunm7HJUYKpHBtu21CLFkVEGpLCdQmyzvTiB5SuAqk7OOzctYNgOuDi5Qu0t7dXvT8RkUancF1CrDN78avUu4GucrVtbW2cv3iOoJjH7jUaUBIRmQeF6yJnnWkDruBD9Wxa/Zq1q8ldmWQ8N0Zff1/V+xMRWYwUrouUdWYDcH/ysTat/vDROwim85w4dVwDSiIit0jhuogkA0rn8KvUK6QMKHV1dzE2OUJ+Ks9tmzbWokURkSVB4boIWGd6gHvwA0o2rX77zu0UinkujgzR0VH24jUiIrIACtcGZp1x+EC9B+guV9va2sq5obMExTx79zkNKImIVJHCtcEkA0oB/tDv+bT6wdWD5K9MMp4fp3+VBpRERGpB4dogrDPruD6glHqJmTuOHCIo5jl5+gQtrRpQEhGpJYVrhiUDSmfwq9QpUv6+uro6GZkYIZjKsWnLplq0KCIiN6FwzSDrTDd+o4erwN60+m3btxJMB1wauUhHpwaURETqTeGaIdYZgw/UlwE95WpbWlq+O6B0+/69GlASEckQhWudWWdagTz+0O9QWv3A4AC5K5NMBuP0r+qven8iIjJ/Ctc6sc6sxV/e7QEg9RIzB+84QFDMc+rsSVpb9dcmIpJl+i1dQ8mA0in8KrUItJWr7+zsZGT8EkExz+atm2vRooiIVIDCtQaSAaUX40N1X1r9lm1bKBTzXBodprOrs+r9iYhIZSlcq8g6sxs/oPRyoLdcbUtLC6fPn6JQDNh/cJ8GlEREGpjCtcKSAaVJ/Cp1OK1+1cAqcoUJJoJxBgYHqt6fiIhUn8K1Qqwza4D78ANKt6XV7z+4j8J0wOlzpzSgJCKyyOi3+i1IBpRO4FepLyBlQKmjs4PLY5cIpnJs3b61Fi2KiEgdKFwXwDrThR9QugocSKvfvGUTwXTA5bFhurq6qt2eiIjUmcJ1HqwzO/GB+gpgRbna5pZmTp89RWE64MCh/RpQEhFZQhSuKawzLcAE/tDv5bT6/lX9TBYmmAwmGFytASURkaVI4ToL68wgfkDpVUDqJWb2HbidoJjnzPnTtLWVfetVREQWOYVriWRA6Rh+lfpCYFm5+vaOdi6PDhMU82zbsa0WLYqISANQuALWmU7gTnyoHkqr37R5E0Exx+XxS3R3d1e9PxERaSxLOlytMzuAB/EDSn3laptbmjl15iRBMc+hwwc1oCQiIrNacuGaDCiN4Vepo2n1ff19TAbj5K5MMrh6sOr9iYhI41sy4WqdGQDuxQ8obUmr37vPUZgOOHvhjAaURERkXhZ9uFpnjuJXqS8ClperbW9vZ3j0IkExz46d22vSn4iILD6LMlytMx34MH01cDit/rZNG8kX84yOX6a7RwNKIiJyaxZVuFpntuEHlF4J9JerbW5u5uSZEwRTeQ4dOUhzc3NNehQRkcWv4cPVOtOMH0x6NX5QqewY78q+lUzkx8ldmWDN2jW1aFFERJaYhgzX5LDvmwEL7AFSj+W62x1BMc+5oTMsW1Z2bwgREamDh//gffzZn3wUgCe/+uTNSn7IOvMZ4NPAw1EYf6Z23c1P07Vr1+rdw7xYZ+4A/hNzuBoNwOatmykU8+zcvbOqfYmUunbtGs899xwALS0tc37dk199ki889kWefvpp2tuXs2btWgYGV1WrTZFMedNDv0gc/sV8XvIu4N4ojJ+sTkcL14jh+iHgeL37EBGRmvsa0HvDY++PwnioHs2U04hTPCvr3YCIiNTFKLAN+J2Sxy4kp1xmSkOFq3XmFP49VhERWYKiMP4s/lTLx0sePlindmbVMOGaTAX/Qr37EBGR+orC+Gng0ZKHMpdljTQt/ArgjuT2LwFvxa9ifzV57P8C/7IOfYnczAjw48ntSeCJW/x6vwbsAv4I+MFb/FoiWfRvgTPJ7R8A/vgmNaWBWrqXwSer1dRCNUS4Wmd6gH+T3P088P1RGD9jnfkEfnK4GdgShfGH6tWjSCnrTOn+mR+NwvhLt/j1nklufkn/n8tiZJ3ZWnL3bVEYP1am9hCwL7n718AHq9nbQmRuKT2LHwNmdnz4oSiMnwGIwvgbwGeTx9cnm/OLLCrWmduAvcndP61nLyLVkPzu3pjc/XJKsB4B3pPcfQ64GoXxt6rb4fxlfuWaXHP1nyV3PxSF8dtvKHkEmFklHAAerlFrIrXyevw/hL+OPzwsstgcKrn9lHXmn9/wfCuwGjiZfDThT8u5Pwrj/16TDucp8+EK/Dwws6XS99/k+UeBQnJ7PwpXWUSsMw/gJyMBfjAK46/Usx+RKikN123Avy9T+xTwM8CbozC+1VmGqsn0YWHrzCUgl9x9exTGH75JWekb3Pur35VIbVhnxoE3JnffGoXxm+vZj0gVHUov+a5u4EeBf1KlXiois+FqnWkFHkruPgP80Cylj5TcPlDFlkRqxjozBLwTaAPejb/Sk8hiVXqe6m78//elH53ATuD78IeDO4CftM78SI37nLMsHxa+it+YH+ChKIw/P0vdp4Bn8YeO91hnlkVh/GwtGhSpBuvMWeC/Ae3A7wF3RmH87fp2JVId1plers/N/D3w6SiMb9yX99vAZ4CHrDN/DbwjefwHrTMPRWH8D7Xpdu4yGa7WmVXAT5Q8tNo681CZlzyDD9c2wAEfq1pzIlWU7EL2u0AX8D5gSv9YlEXuINcvFfrxmwTrjd4F/AP+Z6QXf/535n7nZzJcgZ8C+kruz+eQ2H4y+B9aJI115iR+pdoNfADIz5x2JrKIlR4STv3dHYXxtWT1OrMVbiYvzJ25cLXO3A7cn9x9Fnh6Di+bOSYPGmqSBmSdOYYP1h78zjSTyXncIotd6TDTn6cVW2eaeH6gZnKCPnPhih9imrkAZnEu5zAlU8X/M7l7oDptiVRHco3iP8Af4vowMBaF8VP17UqkZkrDdS5HHc9z/cjmU0BY6YYqIVPhap2ZAmauy/f+eZwcHJfc1spVas468yL83qgzukpuf8Q6852S+8dv2A7x9cCK5PZW4BHrzGzf6pNRGI/car8iWWCd6eD64d2nef7v8pvV9wNvKnnobVl96yQz4WqdWY7/JQNwDb9x85xEYfw31pmZi+j2WWc2RWH8V1VoU2Q2PcDmWZ7beMP9G3/uSk+JS3v/SCtaWUz2cf1I5SNRGH/nZkXWmRXAFeA1wG3Jw18AfrjqHS5QZsIVv/vStuT2b0dh/NF5vv4vgJkL5u4HFK5SS+8BPj7H2r+94f4D+HCei7nMIIg0itJDwnusM4/e8HwT/qjOeq5PFAP8JTAahfHjZFQmwtU6s47r/wL5JrCQE4Njnh+uv1OmVqSikh/yBf2gR2GcuctlidRIabj24k+lLOfLwC8DP5P1gb9MhCtwDn9uH8D/KbNhRDkzJ90DfLUiXYmISDU9BvznMs9/E7+xxOeAP8NfvCVzV8C5maZr19LO1xUREZH5yOzewiIiIo1K4SoiIlJhClcREZEKU7iKiIhUmMJVRESkwhSuIiIiFaZwFRERqTCFq4iISIUpXEVERCpM4SoiIlJhClcREZEKU7iKiIhUmMJVRESkwhSuIiIiFaZwFRERqTCFq4iISIUpXEVERCpM4SoiIlJhClcREZEKU7iKiIhUmMJVRESkwhSuIiIiFaZwFRERqTCFq4iISIUpXEVERCpM4SoiIlJh/x8Zhx0WmkaKpAAAAABJRU5ErkJggg==', 300), d: [
+    PR2('t3-8a', 'a)&nbsp; Vilken är proportionen mellan längden av sidorna BC och AB?', 5, 12, '5 : 12', 'BC = 5 cm och AB = 12 cm.'),
+    T1('t3-8b', 'b)&nbsp; Proportionen mellan AB och AC är 12 : 13. Hur lång är sidan AC?', 13, '13 cm', 'AB är 12 delar = 12 cm, så en del är 1 cm. AC = 13 cm.', CMU)] },
+  { nr: 9, avs: '3.5', q: 'Proportionen mellan tre tal är 2 : 3 : 5. Summan av talen är 150. Vilka är de tre talen?', d: [
+    T1('t3-9a', 'Första talet:', 30, '30', '2 + 3 + 5 = 10 delar. 150 / 10 = 15 per del. 2 · 15 = 30.'),
+    T1('t3-9b', 'Andra talet:', 45, '45', '3 · 15 = 45.'),
+    T1('t3-9c', 'Tredje talet:', 75, '75', '5 · 15 = 75. Kontroll: 30 + 45 + 75 = 150.')] },
+  { nr: 10, avs: '3.6', q: `Lös ekvationssystemet med grafisk metod. &nbsp;${SY(`${I('y')} = 2${I('x')} – 4`, `${I('y')} = 5 – ${I('x')}`)}`, papper: 'Rita de två linjerna i ett koordinatsystem på papper.', d: [
+    XY('t3-10', 'Linjerna skär varandra där', 3, 2, '<i>x</i> = 3, <i>y</i> = 2', 'Skärningspunkten är (3, 2). Kontroll: 2 · 3 – 4 = 2 och 5 – 3 = 2.')] },
+  { nr: 11, avs: '3.6', q: `Lös ekvationssystemet med insättningsmetoden. &nbsp;${SY(`${I('y')} = ${I('x')} + 3`, `2${I('x')} + ${I('y')} = 18`)}`, d: [
+    XY('t3-11', 'Lösning:', 5, 8, '<i>x</i> = 5, <i>y</i> = 8', '2<i>x</i> + (<i>x</i> + 3) = 18 ger 3<i>x</i> = 15, <i>x</i> = 5 och <i>y</i> = 8.')] },
+];
+
+
+const DELAR = UPPG.flatMap(u => u.d.map(d => Object.assign(d, { u })));
+const key = u => u.key || (TYP === 'utm' ? `${u.avs}-${u.nr}` : String(u.nr));
+
+// ---------- lagring ----------
+const tom = () => ({ svar: {}, u: {} });
+let S = tom();
+try { const r = JSON.parse(localStorage.getItem(NYCKEL)); if (r && r.svar) S = Object.assign(tom(), r); } catch (e) {}
+const spara = () => { try { localStorage.setItem(NYCKEL, JSON.stringify(S)); } catch (e) {} };
+const us = u => S.u[key(u)] || (S.u[key(u)] = { forsok: 0, klar: false, direkt: false, visat: false, ok: {} });
+
+// ---------- rendering ----------
+const app = document.getElementById('app');
+const ARBETE = TYP === 'utm'
+  ? 'Uppgifterna är kluriga. Räkna och rita på papper först. Fastnar du kan du ta en <b>ledtråd</b>. Skriv sedan svaret här och klicka på <b>Kolla svaret</b>.'
+  : 'Räkna på papper och skriv svaret här. Klicka på <b>Kolla svaret</b> efter varje uppgift. Blir det fel får du försöka igen, och efter två försök kan du se svaret och en förklaring.';
+function kortHtml(u, i) {
+  let rub = '';
+  if (TYP === 'utm' && (i === 0 || UPPG[i - 1].avs !== u.avs)) rub = `<h2 class="avsnitt" id="a${u.avs}">${u.avs} ${AVS[u.avs]}</h2>`;
+  return `${rub}<section class="kort" id="u${key(u)}"><div class="fh"><span class="nr">${u.nr}</span><div class="fq">${TYP !== 'utm' ? `<span class="tagg">${u.avs} ${AVS[u.avs]}</span><br>` : ''}${u.q}</div></div>
+    <div class="innehall">${u.fig ? `<figure>${u.fig()}</figure>` : ''}${u.d.map(d => `<div class="del" data-d="${d.id}">${d.h()}<div class="fbplats"></div></div>`).join('')}
+    ${u.papper ? `<p class="mini">✏️ ${u.papper}</p>` : ''}
+    ${u.led ? `<div class="led" id="led${key(u)}">💡 <b>Ledtråd:</b> ${u.led}</div>` : ''}
+    <div class="verktyg"><button class="knapp kolla" type="button">Kolla svaret</button>${u.led ? '<button class="knapp sek ledk" type="button">💡 Ledtråd</button>' : ''}<button class="knapp sek visa" type="button" hidden>Visa svaret</button></div></div></section>`;
+}
+function rita() {
+  const n = UPPG.length;
+  app.innerHTML = `<div class="hero"><h1>Test kapitel 3, interaktiv</h1><p>Algebra · Åk 9 · ${n} uppgifter${TYP === 'utm' ? ` i ${Object.keys(AVS).length} avsnitt` : ''}</p>
+    <p>Samma sorts uppgifter som i testet på papper, men med nya tal. Några uppgifter ser lite annorlunda ut här så att datorn kan rätta dem.</p></div>
+    <div class="trycktips"><b>✏️ Så gör du:</b> ${ARBETE}</div>
+    <div class="info"><span aria-hidden="true">🔒</span><span><b>Det du skriver sparas bara i den här webbläsaren.</b> Ingenting skickas till läraren. Du kan stänga sidan och fortsätta senare på samma dator.</span></div>
+    ${TYP === 'utm' ? `<p class="liten">Hoppa till avsnitt: ${Object.keys(AVS).map(a => `<a href="#a${a}" style="color:var(--ink);font-weight:600">${a}</a>`).join(' · ')}</p>` : ''}
+    ${UPPG.map(kortHtml).join('')}
+    <div id="resultat"></div>
+    <div style="text-align:center"><button class="lank" id="radera" type="button">Börja om (radera mina svar på den här datorn)</button></div>`;
+  for (const d of DELAR) (S.svar[d.id] || []).forEach((v, k) => {
+    if (v == null || v === '') return;
+    app.querySelectorAll(`[data-p="${d.id}"][data-k="${k}"]`).forEach(el => { if (el.type === 'radio') el.checked = el.value === String(v); else el.value = v; });
+  });
+  stapla(app);
+  koppla();
+  UPPG.forEach(u => visa(u));
+  status(); slut();
+}
+function las(id) {
+  const ut = [];
+  app.querySelectorAll(`[data-p="${id}"]`).forEach(el => {
+    const k = +el.dataset.k;
+    if (el.type === 'radio') { if (el.checked) ut[k] = el.value; else if (ut[k] === undefined) ut[k] = ''; }
+    else ut[k] = siff(el.value.trim());
+  });
+  return ut;
+}
+const ifylld = d => { const s = las(d.id), opt = new Set([...app.querySelectorAll(`[data-p="${d.id}"][data-valfri]`)].map(e => +e.dataset.k)); return s.length && s.every((v, k) => opt.has(k) || (v !== '' && v != null)); };
+function koppla() {
+  app.querySelectorAll('[data-p]').forEach(el => {
+    el.addEventListener(el.type === 'radio' ? 'change' : 'input', () => { S.svar[el.dataset.p] = las(el.dataset.p); spara(); });
+    if (el.type !== 'radio') el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.closest('.kort').querySelector('.kolla').click(); } });
+  });
+  UPPG.forEach(u => {
+    const k = document.getElementById('u' + key(u));
+    k.querySelector('.kolla').onclick = () => kolla(u);
+    k.querySelector('.visa').onclick = () => { const st = us(u); st.visat = true; st.klar = true; spara(); visa(u); status(); slut(); };
+    const l = k.querySelector('.ledk'); if (l) l.onclick = () => { document.getElementById('led' + key(u)).classList.add('syns'); l.hidden = true; us(u).led = true; spara(); };
+  });
+  document.getElementById('radera').onclick = function () {
+    if (this.dataset.s !== '1') { this.dataset.s = '1'; this.textContent = 'Är du säker? Klicka igen för att radera alla dina svar.'; return; }
+    try { localStorage.removeItem(NYCKEL); } catch (e) {}
+    S = tom(); rita(); scrollTo(0, 0);
+  };
+}
+function kolla(u) {
+  const st = us(u);
+  if (st.klar) return;
+  const k = document.getElementById('u' + key(u));
+  const tomma = u.d.filter(d => !st.ok[d.id] && !ifylld(d));
+  if (tomma.length) {
+    tomma.forEach(d => k.querySelector(`[data-d="${d.id}"] .fbplats`).innerHTML = '<div class="fb halv"><span class="m">Skriv ett svar först.</span></div>');
+    return;
+  }
+  st.forsok++;
+  u.d.forEach(d => { S.svar[d.id] = las(d.id); if (!st.ok[d.id] && d.r(S.svar[d.id]) > 0) st.ok[d.id] = true; });
+  if (u.d.every(d => st.ok[d.id])) { st.klar = true; st.direkt = st.forsok === 1; }
+  spara(); visa(u, true); status(); slut();
+}
+const tipsFel = d => { const t = d.e && d.e(S.svar[d.id] || []); return t ? `<span class="why vf">💡 ${t}</span>` : ''; };
+function visa(u, nyss) {
+  const st = us(u), k = document.getElementById('u' + key(u));
+  if (!st.forsok && !st.visat) { if (st.led) { const l = k.querySelector('.ledk'); if (l) { l.hidden = true; document.getElementById('led' + key(u)).classList.add('syns'); } } return; }
+  u.d.forEach(d => {
+    const el = k.querySelector(`[data-d="${d.id}"]`), ok = st.ok[d.id];
+    el.classList.toggle('ok', !!ok); el.classList.toggle('fel', !ok && !st.visat);
+    if (ok || st.klar) el.querySelectorAll('[data-p]').forEach(i => i.disabled = true);
+    let fb = '';
+    if (ok) fb = `<div class="fb ok"><span class="m">✓ Rätt!</span>${st.klar && d.w ? `<span class="why">${d.w}</span>` : ''}</div>`;
+    else if (st.visat) fb = `<div class="fb halv"><span class="m">Rätt svar: ${d.f}</span>${tipsFel(d)}<span class="why">${d.w}</span></div>`;
+    else fb = `<div class="fb nej"><span class="m">✗ Inte rätt än. Försök igen!</span>${tipsFel(d)}</div>`;
+    el.querySelector('.fbplats').innerHTML = fb;
+  });
+  if (st.led) { const l = k.querySelector('.ledk'); if (l) l.hidden = true; const ld = document.getElementById('led' + key(u)); if (ld) ld.classList.add('syns'); }
+  k.querySelector('.kolla').hidden = st.klar;
+  k.querySelector('.visa').hidden = st.klar || st.forsok < 2;
+  if (st.klar) { const l = k.querySelector('.ledk'); if (l) l.hidden = true; }
+  k.classList.toggle('klar', st.klar); k.classList.toggle('direkt', st.klar && st.direkt); k.classList.toggle('hjalp', st.klar && !st.direkt);
+  stapla(k);
+  if (nyss && !st.klar) { const f = k.querySelector('.del.fel input:not([disabled])'); f && f.focus({ preventScroll: true }); }
+}
+function status() {
+  const n = UPPG.filter(u => us(u).klar).length;
+  if (!document.getElementById('status')) document.body.insertAdjacentHTML('beforeend', `<div class="status" id="status"><div class="wrap"><div class="prog"><small></small><div class="bar"><i></i></div></div><a class="knapp sek" href="#resultat" style="text-decoration:none">Mitt resultat</a></div></div>`);
+  const st = document.getElementById('status');
+  st.querySelector('small').textContent = `${n} av ${UPPG.length} uppgifter klara`;
+  st.querySelector('.bar i').style.width = (n / UPPG.length * 100) + '%';
+}
+function slut() {
+  const klara = UPPG.filter(u => us(u).klar), direkt = klara.filter(u => us(u).direkt), kvar = UPPG.length - klara.length;
+  const hjalp = klara.filter(u => !us(u).direkt);
+  const per = {};
+  hjalp.forEach(u => (per[u.avs] = per[u.avs] || []).push(u));
+  const lista = Object.keys(per).length ? `<div class="trana"><h3>Det här kan du träna mer på</h3><ul>${Object.keys(per).map(a => `<li><b>${a} ${AVS[a]}</b> (uppgift ${per[a].map(u => `<a href="#u${key(u)}">${u.nr}</a>`).join(', ')}). ${TIPS[a] || ''}</li>`).join('')}</ul>
+    <p class="liten" style="margin-top:8px">Titta på avsnittet under <b>Lektioner</b> och träna mer i <b>Interaktiva övningar</b>.</p></div>` : '';
+  const helt = !kvar && !hjalp.length ? `<div class="trana"><h3>Starkt jobbat! 🎉</h3><p style="margin:0">Du klarade allt på första försöket.${TYP !== 'utm' ? ' Vill du ha mer utmaning? Prova <b>Utmana dig</b>.' : ' Prova <b>Nå toppen</b> också!'}</p></div>` : '';
+  const resEl = document.getElementById('resultat'); setTimeout(() => stapla(resEl));
+  resEl.innerHTML = `<section class="res" aria-live="polite"><h2>Mitt resultat</h2>
+    <div class="stor">${direkt.length}<small> av ${UPPG.length} rätt på första försöket</small></div>
+    <p class="liten">${kvar ? `Du har ${kvar} ${kvar === 1 ? 'uppgift' : 'uppgifter'} kvar.` : 'Du har gjort alla uppgifter.'} Grön siffra = rätt direkt, gul = rätt efter fler försök eller med hjälp av svaret.</p>${lista}${helt}</section>`;
+}
+rita();
+})();
+</script>
+</body></html>
