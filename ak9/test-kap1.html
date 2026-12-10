@@ -548,6 +548,7 @@ const us = u => S.u[key(u)] || (S.u[key(u)] = { forsok: 0, klar: false, direkt: 
 const app = document.getElementById('app');
 const ARBETE = TYP === 'utm'
   ? 'Uppgifterna är kluriga. Räkna och rita på papper först. Fastnar du kan du ta en <b>ledtråd</b>. Skriv sedan svaret här och klicka på <b>Kolla svaret</b>.'
+  : TYP === 'topp' ? 'Det här är ett test med kluriga uppgifter från hela kapitlet. Räkna på papper och skriv svaret här. Klicka på <b>Kolla svaret</b> efter varje uppgift. Blir det fel får du försöka igen, och efter två försök kan du se svaret och en förklaring.'
   : 'Räkna på papper och skriv svaret här. Klicka på <b>Kolla svaret</b> efter varje uppgift. Blir det fel får du försöka igen, och efter två försök kan du se svaret och en förklaring.';
 function kortHtml(u, i) {
   let rub = '';
@@ -654,7 +655,7 @@ function slut() {
   hjalp.forEach(u => (per[u.avs] = per[u.avs] || []).push(u));
   const lista = Object.keys(per).length ? `<div class="trana"><h3>Det här kan du träna mer på</h3><ul>${Object.keys(per).map(a => `<li><b>${a} ${AVS[a]}</b> (uppgift ${per[a].map(u => `<a href="#u${key(u)}">${u.nr}</a>`).join(', ')}). ${TIPS[a] || ''}</li>`).join('')}</ul>
     <p class="liten" style="margin-top:8px">Titta på avsnittet under <b>Lektioner</b> och träna mer i <b>Interaktiva övningar</b>.</p></div>` : '';
-  const helt = !kvar && !hjalp.length ? `<div class="trana"><h3>Starkt jobbat! 🎉</h3><p style="margin:0">Du klarade allt på första försöket.${TYP !== 'utm' ? ' Vill du ha mer utmaning? Prova <b>Utmana dig</b>.' : ' Prova <b>Nå toppen</b> också!'}</p></div>` : '';
+  const helt = !kvar && !hjalp.length ? `<div class="trana"><h3>Starkt jobbat! 🎉</h3><p style="margin:0">Du klarade allt på första försöket.${TYP === 'topp' ? ' Du har nått toppen!' : TYP !== 'utm' ? ' Vill du ha mer utmaning? Prova <b>Utmana dig</b>.' : ' Prova <b>Nå toppen</b> också!'}</p></div>` : '';
   const resEl = document.getElementById('resultat'); setTimeout(() => stapla(resEl));
   resEl.innerHTML = `<section class="res" aria-live="polite"><h2>Mitt resultat</h2>
     <div class="stor">${direkt.length}<small> av ${UPPG.length} rätt på första försöket</small></div>
