@@ -4,6 +4,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="../bilder/kompass-liten.png">
+<link rel="apple-touch-icon" href="../bilder/appikon/ikon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#F4F3EF">
 <style>
 
 :root{--ink:#3A6D5A;--main:#5A8D7A;--l:#86C7AA;--vl:#E2F4EA;--w:#F1FAF5;--ram:#BFE6D2;--bg:#E8F0E9;--txt:#1E2B3A;--mut:#5B6472;
@@ -280,6 +283,20 @@ const NU = (id, fore, varde, f, w, o = {}) => ({ id, h: () => `<div class="rad">
   r: s => { const t = norm(s[0]).replace(/(kr|°c|°)/gi, '').replace(/,/g, '.').replace(/[·×⋅x]/gi, '*').replace(/:/g, '/'); let v; try { v = rakna(t); } catch (e) { return 0; } return lik(v, varde) && (o.ska || []).every(x => t.includes(x)) && /[-+*/]/.test(t.replace(/^-/, '')) ? 1 : 0; }, f, w,
   e: s => { const t = norm(s[0]).replace(/,/g, '.'); return t && !/[-+*/·×x:]/i.test(t.replace(/^-/, '')) ? 'Skriv uttrycket med räknetecken, inte bara svaret.' : (o.e ? o.e(s) : ''); } });
 
+
+// Bråk och division visas alltid med täljare ovanför och nämnare under (Nikola 2026-12-10): "a / b" i texten blir ett staplat bråk
+const NUMR = '(?:\\d{1,3}(?: \\d{3})+|\\d+)(?:,\\d+)?';
+const SNED = new RegExp(`(\\([^()]*\\)|${NUMR})\\s?\\/\\s?(${NUMR})`, 'g');
+function stapla(rot) {
+  const w = document.createTreeWalker(rot, NodeFilter.SHOW_TEXT), lista = [];
+  while (w.nextNode()) if (/\d\s?\/\s?\d|\)\s?\/\s?\d/.test(w.currentNode.nodeValue) && !w.currentNode.parentElement.closest('input,textarea,script,style')) lista.push(w.currentNode);
+  for (const n of lista) {
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const h = esc(n.nodeValue).replace(SNED, (m, a, b) => br(a.replace(/^\((.*)\)$/, '$1'), b));
+    const sp = document.createElement('span'); sp.innerHTML = h; n.replaceWith(...sp.childNodes);
+  }
+}
+
 // ---------- kapitlet ----------
 // {"typ": "utm", "ak": 7, "kap": 1, "namn": "Taluppfattning"}
 // Utmana dig åk 7 kap 1 med nya tal (samma uppgifter som utmana-dig/ak7-kap1/bygg/innehall.py).
@@ -390,7 +407,7 @@ const UPPG = [
     VAL('u17-2a', 'a)&nbsp; Vilket fel gör Ida?', ['Hon räknar fel antal nollor.', 'Hon dividerar med 0,001 i stället för att multiplicera.', 'Hon borde dividera med 0,01.'], 1, 'Hon dividerar med 0,001.', 'Att dividera med 0,001 är samma sak som att multiplicera med 1 000.', true),
     T1('u17-2b', 'b)&nbsp; Vad är en tusendel av 40?', .04, '0,04', '40 · 0,001 = 0,04, eller 40 / 1 000 = 0,04.')] },
   { avs: '1.7', nr: 3, q: 'En miljon kronor i tvåhundralappar väger 4,5 kg.', led: 'Hur många tvåhundralappar är en miljon kronor? En miljard är 1 000 miljoner.', d: [
-    T1('u17-3a', 'a)&nbsp; Hur mycket väger en tvåhundralapp?', .9, '0,9 g', '1 000 000 / 200 = 5 000 sedlar. 4 500 g / 5 000 = 0,9 g.', { re: /g/i, efter: 'g', e: s => eq(unit(s[0], /g/i), .0009) ? 'Rätt i kg, men svara i gram.' : '' }),
+    T1('u17-3a', 'a)&nbsp; Hur mycket väger en tvåhundralapp?', .9, '0,9 g', `1 000 000 / 200 = 5 000 sedlar. ${br('4 500 g', '5 000')} = 0,9 g.`, { re: /g/i, efter: 'g', e: s => eq(unit(s[0], /g/i), .0009) ? 'Rätt i kg, men svara i gram.' : '' }),
     T1('u17-3b', 'b)&nbsp; Hur mycket väger en miljard kronor i tvåhundralappar?', 4500, '4 500 kg', 'En miljard är 1 000 miljoner: 1 000 · 4,5 kg = 4 500 kg.', { re: /kg/i, efter: 'kg' })] },
   { avs: '1.7', nr: 4, q: 'Farmor har 12 flaskor saft. Varje flaska rymmer 0,5 liter. Nu vill hon hälla över saften i mindre flaskor som rymmer 0,2 liter.', led: 'Hur många liter saft finns det? Hur många gånger får 0,2 liter plats i det?', d: [
     VAL('u17-4a', 'a)&nbsp; Med vilken uträkning kan du räkna ut hur många små flaskor saften räcker till?', [br('0,5 · 0,2', '12'), br('12 · 0,5', '0,2'), br('12 · 0,2', '0,5'), '12 · 0,2'], 1, br('12 · 0,5', '0,2'), 'Saften är 12 · 0,5 liter. Dela med 0,2 liter.'),
@@ -433,7 +450,7 @@ const ARBETE = TYP === 'utm'
 function kortHtml(u, i) {
   let rub = '';
   if (TYP === 'utm' && (i === 0 || UPPG[i - 1].avs !== u.avs)) rub = `<h2 class="avsnitt" id="a${u.avs}">${u.avs} ${AVS[u.avs]}</h2>`;
-  return `${rub}<section class="kort" id="u${key(u)}"><div class="fh"><span class="nr">${u.nr}</span><div class="fq">${TYP === 'rep' ? `<span class="tagg">${u.avs} ${AVS[u.avs]}</span><br>` : ''}${u.q}</div></div>
+  return `${rub}<section class="kort" id="u${key(u)}"><div class="fh"><span class="nr">${u.nr}</span><div class="fq">${TYP !== 'utm' ? `<span class="tagg">${u.avs} ${AVS[u.avs]}</span><br>` : ''}${u.q}</div></div>
     <div class="innehall">${u.fig ? `<figure>${u.fig()}</figure>` : ''}${u.d.map(d => `<div class="del" data-d="${d.id}">${d.h()}<div class="fbplats"></div></div>`).join('')}
     ${u.papper ? `<p class="mini">✏️ ${u.papper}</p>` : ''}
     ${u.led ? `<div class="led" id="led${key(u)}">💡 <b>Ledtråd:</b> ${u.led}</div>` : ''}
@@ -441,8 +458,8 @@ function kortHtml(u, i) {
 }
 function rita() {
   const n = UPPG.length;
-  app.innerHTML = `<div class="hero"><h1>${TYP === 'utm' ? 'Utmana dig' : 'Repetition'} kapitel 1, interaktiv</h1><p>Taluppfattning · Åk 7 · ${n} uppgifter${TYP === 'utm' ? ` i ${Object.keys(AVS).length} avsnitt` : ''}</p>
-    <p>Samma sorts uppgifter som i ${TYP === 'utm' ? 'Utmana dig-häftet' : 'repetitionen på papper'}, men med nya tal. Några uppgifter ser lite annorlunda ut här så att datorn kan rätta dem.</p></div>
+  app.innerHTML = `<div class="hero"><h1>Utmana dig kapitel 1, interaktiv</h1><p>Taluppfattning · Åk 7 · ${n} uppgifter${TYP === 'utm' ? ` i ${Object.keys(AVS).length} avsnitt` : ''}</p>
+    <p>Samma sorts uppgifter som i Utmana dig-häftet, men med nya tal. Några uppgifter ser lite annorlunda ut här så att datorn kan rätta dem.</p></div>
     <div class="trycktips"><b>✏️ Så gör du:</b> ${ARBETE}</div>
     <div class="info"><span aria-hidden="true">🔒</span><span><b>Det du skriver sparas bara i den här webbläsaren.</b> Ingenting skickas till läraren. Du kan stänga sidan och fortsätta senare på samma dator.</span></div>
     ${TYP === 'utm' ? `<p class="liten">Hoppa till avsnitt: ${Object.keys(AVS).map(a => `<a href="#a${a}" style="color:var(--ink);font-weight:600">${a}</a>`).join(' · ')}</p>` : ''}
@@ -453,6 +470,7 @@ function rita() {
     if (v == null || v === '') return;
     app.querySelectorAll(`[data-p="${d.id}"][data-k="${k}"]`).forEach(el => { if (el.type === 'radio') el.checked = el.value === String(v); else el.value = v; });
   });
+  stapla(app);
   koppla();
   UPPG.forEach(u => visa(u));
   status(); slut();
@@ -517,6 +535,7 @@ function visa(u, nyss) {
   k.querySelector('.visa').hidden = st.klar || st.forsok < 2;
   if (st.klar) { const l = k.querySelector('.ledk'); if (l) l.hidden = true; }
   k.classList.toggle('klar', st.klar); k.classList.toggle('direkt', st.klar && st.direkt); k.classList.toggle('hjalp', st.klar && !st.direkt);
+  stapla(k);
   if (nyss && !st.klar) { const f = k.querySelector('.del.fel input:not([disabled])'); f && f.focus({ preventScroll: true }); }
 }
 function status() {
@@ -533,8 +552,9 @@ function slut() {
   hjalp.forEach(u => (per[u.avs] = per[u.avs] || []).push(u));
   const lista = Object.keys(per).length ? `<div class="trana"><h3>Det här kan du träna mer på</h3><ul>${Object.keys(per).map(a => `<li><b>${a} ${AVS[a]}</b> (uppgift ${per[a].map(u => `<a href="#u${key(u)}">${u.nr}</a>`).join(', ')}). ${TIPS[a] || ''}</li>`).join('')}</ul>
     <p class="liten" style="margin-top:8px">Titta på avsnittet under <b>Lektioner</b> och träna mer i <b>Interaktiva övningar</b>.</p></div>` : '';
-  const helt = !kvar && !hjalp.length ? `<div class="trana"><h3>Starkt jobbat! 🎉</h3><p style="margin:0">Du klarade allt på första försöket.${TYP === 'rep' ? ' Vill du ha mer utmaning? Prova <b>Utmana dig</b>.' : ' Prova <b>Nå toppen</b> också!'}</p></div>` : '';
-  document.getElementById('resultat').innerHTML = `<section class="res" aria-live="polite"><h2>Mitt resultat</h2>
+  const helt = !kvar && !hjalp.length ? `<div class="trana"><h3>Starkt jobbat! 🎉</h3><p style="margin:0">Du klarade allt på första försöket.${TYP !== 'utm' ? ' Vill du ha mer utmaning? Prova <b>Utmana dig</b>.' : ' Prova <b>Nå toppen</b> också!'}</p></div>` : '';
+  const resEl = document.getElementById('resultat'); setTimeout(() => stapla(resEl));
+  resEl.innerHTML = `<section class="res" aria-live="polite"><h2>Mitt resultat</h2>
     <div class="stor">${direkt.length}<small> av ${UPPG.length} rätt på första försöket</small></div>
     <p class="liten">${kvar ? `Du har ${kvar} ${kvar === 1 ? 'uppgift' : 'uppgifter'} kvar.` : 'Du har gjort alla uppgifter.'} Grön siffra = rätt direkt, gul = rätt efter fler försök eller med hjälp av svaret.</p>${lista}${helt}</section>`;
 }
