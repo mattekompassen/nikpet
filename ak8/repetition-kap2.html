@@ -425,6 +425,8 @@ const pengar = (sedlar, mynt) => { let x = 4, u = ''; const F = { 500: '#E3B6A8'
   for (const v of sedlar) { u += `<rect x="${x}" y="6" width="74" height="40" rx="4" fill="${F[v] || '#ddd'}" stroke="#2B3440" stroke-width="1.2"/><text x="${x + 37}" y="32" text-anchor="middle" style="font-size:15px;font-weight:700">${v} kr</text>`; x += 82; }
   for (const v of mynt) { u += `<circle cx="${x + 18}" cy="26" r="18" fill="${v >= 10 ? '#E8D27A' : '#D8D8D8'}" stroke="#2B3440" stroke-width="1.2"/><text x="${x + 18}" y="31" text-anchor="middle" style="font-size:13px;font-weight:700">${v}</text>`; x += 42; }
   return `<svg viewBox="0 0 ${x + 4} 52" width="${x + 4}" style="max-width:100%" role="img" aria-label="Pengar">${u}</svg>`; };
+// kvadratrot ritad som EN figur (krok + streck över radikanden), dolt √ för uppläsning (som frac.R, nikpet PR 91)
+const R = x => `<span style="display:inline-flex;align-items:flex-start;vertical-align:-.18em;white-space:nowrap"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">√</span><svg aria-hidden="true" viewBox="0 0 12 24" preserveAspectRatio="none" style="width:.62em;height:1.32em;flex:none;display:block"><path d="M0.6 13.5 L3.4 11.6 L6.4 23 L11.3 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span style="border-top:1.5px solid currentColor;margin-top:calc(.0292*1.32em - .75px);padding:.04em .12em 0 .04em;line-height:1.2em">${x}</span></span>`;
 
 // arabiska/persiska siffror och decimaltecken räknas som vanliga (Nikola 2026-11-16)
 const siff = v => String(v ?? '').replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٫،]/g, ',');
@@ -516,6 +518,7 @@ const us = u => S.u[key(u)] || (S.u[key(u)] = { forsok: 0, klar: false, direkt: 
 const app = document.getElementById('app');
 const ARBETE = TYP === 'utm'
   ? 'Uppgifterna är kluriga. Räkna och rita på papper först. Fastnar du kan du ta en <b>ledtråd</b>. Skriv sedan svaret här och klicka på <b>Kolla svaret</b>.'
+  : TYP === 'topp' ? 'Det här är ett test med kluriga uppgifter från hela kapitlet. Räkna på papper och skriv svaret här. Klicka på <b>Kolla svaret</b> efter varje uppgift. Blir det fel får du försöka igen, och efter två försök kan du se svaret och en förklaring.'
   : 'Räkna på papper och skriv svaret här. Klicka på <b>Kolla svaret</b> efter varje uppgift. Blir det fel får du försöka igen, och efter två försök kan du se svaret och en förklaring.';
 function kortHtml(u, i) {
   let rub = '';
@@ -622,7 +625,7 @@ function slut() {
   hjalp.forEach(u => (per[u.avs] = per[u.avs] || []).push(u));
   const lista = Object.keys(per).length ? `<div class="trana"><h3>Det här kan du träna mer på</h3><ul>${Object.keys(per).map(a => `<li><b>${a} ${AVS[a]}</b> (uppgift ${per[a].map(u => `<a href="#u${key(u)}">${u.nr}</a>`).join(', ')}). ${TIPS[a] || ''}</li>`).join('')}</ul>
     <p class="liten" style="margin-top:8px">Titta på avsnittet under <b>Lektioner</b> och träna mer i <b>Interaktiva övningar</b>.</p></div>` : '';
-  const helt = !kvar && !hjalp.length ? `<div class="trana"><h3>Starkt jobbat! 🎉</h3><p style="margin:0">Du klarade allt på första försöket.${TYP !== 'utm' ? ' Vill du ha mer utmaning? Prova <b>Utmana dig</b>.' : ' Prova <b>Nå toppen</b> också!'}</p></div>` : '';
+  const helt = !kvar && !hjalp.length ? `<div class="trana"><h3>Starkt jobbat! 🎉</h3><p style="margin:0">Du klarade allt på första försöket.${TYP === 'topp' ? ' Du har nått toppen!' : TYP !== 'utm' ? ' Vill du ha mer utmaning? Prova <b>Utmana dig</b>.' : ' Prova <b>Nå toppen</b> också!'}</p></div>` : '';
   const resEl = document.getElementById('resultat'); setTimeout(() => stapla(resEl));
   resEl.innerHTML = `<section class="res" aria-live="polite"><h2>Mitt resultat</h2>
     <div class="stor">${direkt.length}<small> av ${UPPG.length} rätt på första försöket</small></div>
