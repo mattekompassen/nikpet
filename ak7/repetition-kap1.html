@@ -266,6 +266,147 @@ const GP = (id, fore, v, f, w, o = {}) => ({ id, h: () => `<div class="rad"><spa
   e: s => { const g = gp(s, 0); return g && Math.abs(g.v - v) <= Math.abs(v) * 1e-9 && !g.ok ? 'Rätt värde, men i grundpotensform ska faktorn vara minst 1 och mindre än 10.' : (o.e ? o.e(s, g) : ''); } });
 
 
+// ---------- gemensamma figurer (SVG/HTML) för alla kapitel ----------
+const pris = v => `<div class="pris">${v.map(([n, p]) => `<span>${n}<b>${p}</b></span>`).join('')}</div>`;
+// bråkbild: rektanglar med n delar, k färgade
+function bit(k, n, x, y) { let s = ''; const w = 26, h = 54; for (let i = 0; i < n; i++) s += `<rect x="${x + i * w}" y="${y}" width="${w}" height="${h}" fill="${i < k ? 'var(--l)' : '#fff'}" stroke="#2B3440" stroke-width="1.6"/>`; return [s, x + n * w]; }
+function brakbild(delar) { let s = '', x = 6; for (const d of delar) { if (typeof d === 'string') { s += `<text x="${x + 14}" y="44" text-anchor="middle" style="font-size:26px;font-weight:700">${d}</text>`; x += 28; } else { const [t, nx] = bit(d[0], d[1], x, 6); s += t; x = nx + 10; } } return `<svg viewBox="0 0 ${x} 66" width="${x}" role="img" aria-label="Bråkbild">${s}</svg>`; }
+// rutmönster: figs = [[[kolumn, rad], ...], ...] (rad uppåt). Etikett "Figur 1, 2, 3"
+function rutor(figs, o = {}) {
+  const r = o.r || 22, gap = 34; let x = 10, s = '', H = Math.max(...figs.map(f => Math.max(...f.map(p => p[1])) - Math.min(...f.map(p => p[1])) + 1)) * r;
+  figs.forEach((f, i) => {
+    const c0 = Math.min(...f.map(p => p[0])), r0 = Math.min(...f.map(p => p[1])), w = (Math.max(...f.map(p => p[0])) - c0 + 1) * r;
+    for (const [c, rr] of f) s += `<rect x="${x + (c - c0) * r}" y="${10 + H - (rr - r0 + 1) * r}" width="${r}" height="${r}" fill="${o.fyll || 'var(--vl)'}" stroke="${o.kant || 'var(--ink)'}" stroke-width="1.5"/>`;
+    s += `<text x="${x + w / 2}" y="${H + 34}" text-anchor="middle" style="font-size:14px">${o.namn ? o.namn[i] : 'Figur ' + (i + 1)}</text>`; x += w + gap;
+  });
+  return `<svg viewBox="0 0 ${x} ${H + 44}" width="${x}" role="img" aria-label="Mönster av rutor">${s}</svg>`;
+}
+// prickar/mynt i rader: figs = [[antal per rad, ...], ...]
+function prickar(figs, o = {}) {
+  const d = o.d || 18; let x = 10, s = '', H = Math.max(...figs.map(f => f.length)) * d;
+  figs.forEach((f, i) => { const w = Math.max(...f) * d; f.forEach((n, rad) => { for (let k = 0; k < n; k++) s += `<circle cx="${x + k * d + d / 2}" cy="${10 + H - rad * d - d / 2}" r="${d / 2 - 2}" fill="${o.fyll || '#E9C46A'}" stroke="#8A6D1F" stroke-width="1.2"/>`; });
+    s += `<text x="${x + w / 2}" y="${H + 32}" text-anchor="middle" style="font-size:14px">Figur ${i + 1}</text>`; x += w + 34; });
+  return `<svg viewBox="0 0 ${x} ${H + 42}" width="${x}" role="img" aria-label="Mönster">${s}</svg>`;
+}
+// påsar med okänt antal kulor: [påse, kulor] = [påse, kulor]
+function pasar(v, h, namn = ['A', 'B']) {
+  const pase = (x, t) => `<path d="M${x + 10} 40h70l8 80H${x}z" fill="#F3E6C8" stroke="#8B7550" stroke-width="2"/><path d="M${x + 22} 26h46l12 14H${x + 10}z" fill="#E6D3A8" stroke="#8B7550" stroke-width="2"/><text x="${x + 45}" y="146" text-anchor="middle" class="lbl">${t}</text>`;
+  const kulor = (x, n) => { let s = ''; const per = n > 8 ? 4 : n; for (let i = 0; i < n; i++) s += `<circle cx="${x + (i % per) * 20 + 10}" cy="${110 - Math.floor(i / per) * 20}" r="8" fill="${['#4A90C2', '#E07A5F', '#E9B949', '#2E6B2E'][i % 4]}" stroke="#333"/>`; return [s, x + Math.min(n, per) * 20]; };
+  let s = pase(10, namn[0]); let [k1, x1] = kulor(150, v); s += `<text x="125" y="90" class="lbl" style="font-size:24px">+</text>` + k1;
+  s += `<text x="${x1 + 20}" y="90" class="lbl" style="font-size:24px">=</text>` + pase(x1 + 50, namn[1]); let [k2, x2] = kulor(x1 + 190, h); s += `<text x="${x1 + 160}" y="90" class="lbl" style="font-size:24px">+</text>` + k2;
+  return `<svg viewBox="0 0 ${x2 + 10} 156" width="${x2 + 10}" role="img" aria-label="Två påsar med kulor">${s}</svg>`;
+}
+// rektangel med mått
+const rekt = (b, h, bt, ht, o = {}) => { const W = o.w || 160, H = Math.round(W * h / b); return `<svg viewBox="0 0 ${W + 90} ${H + 40}" width="${W + 90}" role="img" aria-label="Rektangel"><rect x="10" y="10" width="${W}" height="${H}" fill="${o.fyll || 'var(--vl)'}" stroke="var(--ink)" stroke-width="2"/><text x="${10 + W / 2}" y="${H + 32}" text-anchor="middle" style="font-size:15px">${bt}</text><text x="${W + 18}" y="${10 + H / 2 + 5}" style="font-size:15px">${ht}</text></svg>`; };
+const bild = (src, w) => `<img src="${src}" alt="" style="max-width:100%;width:${w || 420}px;height:auto">`;
+// tabell
+const tabell = (rader, o = {}) => `<table class="tab">${rader.map((r, i) => `<tr>${r.map(c => (i === 0 && o.huvud !== false) || (o.forstaKol && r.indexOf(c) === 0) ? `<th>${c}</th>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+// ekvation som eleven skriver själv: godkänd om x = losning stämmer och ekvationen inte gäller för alla x
+const EKV = (id, fore, losning, v = 'x', f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Ekvation' })}</div>`,
+  r: s => { const d = String(s[0] || '').split('='); if (d.length !== 2) return 0; const g = t => { const o = {}; o[v] = t; return uttrV(d[0], o) - uttrV(d[1], o); }; const a = g(losning), b = g(losning + 1.37); return isFinite(a) && isFinite(b) && Math.abs(a) < 1e-9 && Math.abs(b) > 1e-9 ? 1 : 0; }, f, w,
+  e: s => String(s[0] || '').includes('=') ? '' : 'En ekvation har ett likhetstecken (=).' });
+// uttryck med valfritt innehåll som ska ha ett visst värde för en viss variabel
+const VARDE = (id, fore, v, x, mal, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'bred', mode: 'text', al: 'Uttryck' })}</div>`,
+  r: s => { const ob = {}; ob[v] = x; const a = uttrV(s[0], ob); if (!isFinite(a) || Math.abs(a - mal) > 1e-9) return 0; return o.inte && samma(s[0], o.inte, [v]) ? 0 : 1; }, f, w, e: o.e });
+// polygon (triangel, parallellogram …) med vinklar, sidmått, hörnnamn och höjd. pts i "cm", y uppåt
+function poly(pts, o = {}) {
+  const S = o.s || 40, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys), m = 34;
+  const P = ([x, y]) => [m + (x - x0) * S, m + (y1 - y) * S];
+  const W = (Math.max(...xs) - x0) * S + 2 * m, H = (y1 - Math.min(...ys)) * S + 2 * m;
+  const q = pts.map(P); let s = `<polygon points="${q.map(p => p.join(',')).join(' ')}" fill="${o.fyll || 'var(--vl)'}" stroke="var(--ink)" stroke-width="2"/>`;
+  const cx = q.reduce((a, p) => a + p[0], 0) / q.length, cy = q.reduce((a, p) => a + p[1], 0) / q.length;
+  for (const [i, t, rat] of o.vinklar || []) {
+    const p = q[i], a = q[(i + q.length - 1) % q.length], b = q[(i + 1) % q.length];
+    const u = (v) => { const d = Math.hypot(v[0] - p[0], v[1] - p[1]); return [(v[0] - p[0]) / d, (v[1] - p[1]) / d]; };
+    const ua = u(a), ub = u(b);
+    if (rat) { const r = 12; s += `<path d="M${p[0] + ua[0] * r} ${p[1] + ua[1] * r}L${p[0] + (ua[0] + ub[0]) * r} ${p[1] + (ua[1] + ub[1]) * r}L${p[0] + ub[0] * r} ${p[1] + ub[1] * r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`; }
+    else { const r = 20, sw = (ua[0] * ub[1] - ua[1] * ub[0]) > 0 ? 1 : 0; s += `<path d="M${p[0] + ua[0] * r} ${p[1] + ua[1] * r}A${r} ${r} 0 0 ${sw} ${p[0] + ub[0] * r} ${p[1] + ub[1] * r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`; }
+    if (t) { const bx = ua[0] + ub[0], by = ua[1] + ub[1], d = Math.hypot(bx, by) || 1, R = o.vr || 38; s += `<text x="${p[0] + bx / d * R}" y="${p[1] + by / d * R + 5}" text-anchor="middle" style="font-size:14px">${t}</text>`; }
+  }
+  for (const [i, j, t] of o.sidor || []) { const a = q[i], b = q[j], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1; s += `<text x="${mx + dx / d * 18}" y="${my + dy / d * 18 + 5}" text-anchor="middle" style="font-size:14px">${t}</text>`; }
+  (o.namn || []).forEach((n, i) => { if (!n) return; const p = q[i], dx = p[0] - cx, dy = p[1] - cy, d = Math.hypot(dx, dy) || 1; s += `<text x="${p[0] + dx / d * 16}" y="${p[1] + dy / d * 16 + 5}" text-anchor="middle" class="lbl">${n}</text>`; });
+  if (o.hojd) { const [a, b, t] = o.hojd, A = P(a), B = P(b); s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M${B[0]} ${B[1] - 10}h${A[0] > B[0] - 1 && o.hojdV ? -10 : 10}v10" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="${B[0] + (o.hojdV ? -8 : 8)}" y="${(A[1] + B[1]) / 2 + 5}" text-anchor="${o.hojdV ? 'end' : 'start'}" style="font-size:14px">${t}</text>`; }
+  if (o.enhet) s += `<text x="${W - 6}" y="${H - 6}" text-anchor="end" style="font-size:12px">${o.enhet}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${o.al || 'Figur'}">${s}</svg>`;
+}
+// cirkel med radie eller diameter utritad
+const cirkel = (t, o = {}) => { const r = o.r || 60, c = r + 14; return `<svg viewBox="0 0 ${2 * c} ${2 * c}" width="${2 * c}" role="img" aria-label="Cirkel"><circle cx="${c}" cy="${c}" r="${r}" fill="${o.fyll || 'var(--vl)'}" stroke="var(--ink)" stroke-width="2"/><circle cx="${c}" cy="${c}" r="2.5" fill="var(--ink)"/><line x1="${o.diameter ? c - r : c}" y1="${c}" x2="${c + r}" y2="${c}" stroke="var(--ink)" stroke-width="1.6"/><text x="${o.diameter ? c : c + r / 2}" y="${c - 8}" text-anchor="middle" style="font-size:14px">${t}</text></svg>`; };
+
+// skala: två rutor a : b, rätt om a / b stämmer och en av sidorna är 1
+const SKALA = (id, fore, a, b, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'xs', al: 'Bild' })} : ${inp(id, 1, { c: 'xs', al: 'Verklighet' })}</div>`,
+  r: s => { const x = tal(s[0]), y = tal(s[1]); return x > 0 && y > 0 && Math.abs(x / y - a / b) < 1e-9 && (x === 1 || y === 1) ? 1 : 0; }, f, w,
+  e: s => { const x = tal(s[0]), y = tal(s[1]); return x > 0 && y > 0 && Math.abs(y / x - a / b) < 1e-9 ? 'Du har vänt på skalan. Bildens mått står först.' : x > 0 && y > 0 && Math.abs(x / y - a / b) < 1e-9 ? 'Förkorta så att ett av talen blir 1.' : ''; } });
+// klockslag tt.mm (godtar : och ,)
+const KLOCKA = (id, fore, svar, f, w, e) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'sm', mode: 'text', ph: 'tt.mm' })}</div>`, r: s => norm(s[0]).replace(/^kl(ockan)?\.?/i, '').replace(/[:,]/g, '.') === svar ? 1 : 0, f, w, e });
+// tid i timmar och minuter: två rutor
+const TID = (id, fore, h, m, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'xs', al: 'Timmar' })} h ${inp(id, 1, { c: 'xs', al: 'Minuter' })} min</div>`,
+  r: s => { const a = String(s[0] ?? '').trim() === '' ? 0 : tal(s[0]), b = String(s[1] ?? '').trim() === '' ? 0 : tal(s[1]); return lik(a * 60 + b, h * 60 + m) && b < 60 ? 1 : 0; }, f, w,
+  e: s => { const a = tal(s[0]); return !isNaN(a) && lik(a, h + m / 60) && a % 1 ? 'Rätt tid i timmar, men skriv det i timmar och minuter.' : (o.e ? o.e(s) : ''); } });
+// koordinater ( x , y )
+const KO = (id, fore, x, y, f, w) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ( ${inp(id, 0, { c: 'xs', mode: 'text', al: 'x-koordinat' })} , ${inp(id, 1, { c: 'xs', mode: 'text', al: 'y-koordinat' })} )</div>`,
+  r: s => eq(s[0], x) && eq(s[1], y) ? 1 : 0, f, w, e: s => eq(s[0], y) && eq(s[1], x) ? 'Du har bytt plats på talen. x-koordinaten (åt sidan) skrivs först.' : '' });
+// koordinatsystem -n..n med punkter {A: [x, y]}
+function koord(P, o = {}) {
+  const n = o.n || 5, S = o.s || 24, m = 18, W = 2 * n * S + 2 * m, X = v => m + (v + n) * S, Y = v => m + (n - v) * S; let s = '';
+  for (let k = -n; k <= n; k++) s += `<line x1="${X(k)}" y1="${Y(-n)}" x2="${X(k)}" y2="${Y(n)}" stroke="#D5DDE3" stroke-width="1"/><line x1="${X(-n)}" y1="${Y(k)}" x2="${X(n)}" y2="${Y(k)}" stroke="#D5DDE3" stroke-width="1"/>`;
+  s += `<line x1="${X(-n)}" y1="${Y(0)}" x2="${X(n) + 8}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(-n)}" x2="${X(0)}" y2="${Y(n) - 8}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${X(n) + 4}" y="${Y(0) - 6}" style="font-size:13px;font-style:italic">x</text><text x="${X(0) + 6}" y="${Y(n) - 2}" style="font-size:13px;font-style:italic">y</text>`;
+  for (let k = -n; k <= n; k++) if (k) s += `<text x="${X(k)}" y="${Y(0) + 14}" text-anchor="middle" style="font-size:10px">${k < 0 ? '–' + (-k) : k}</text><text x="${X(0) - 5}" y="${Y(k) + 4}" text-anchor="end" style="font-size:10px">${k < 0 ? '–' + (-k) : k}</text>`;
+  for (const [t, [x, y]] of Object.entries(P)) s += `<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="var(--d, #2B3440)"/><text x="${X(x) + 7}" y="${Y(y) - 6}" class="lbl" style="font-size:14px;font-weight:700">${t}</text>`;
+  return `<svg viewBox="0 0 ${W + 10} ${W}" width="${W + 10}" role="img" aria-label="Koordinatsystem">${s}</svg>`;
+}
+// linjediagram: pts i verkliga värden; o = {xmax, ymax, xs, ys (rutsteg), xl(v), yl(v) (etikett eller ''), xt, yt, mal, w, h}
+function graf(pts, o) {
+  const W = o.w || 320, H = o.h || 220, l = 46, t = 30, b = 30, r = 84, X = v => l + v / o.xmax * W, Y = v => t + H - v / o.ymax * H; let s = '';
+  for (let v = 0; v <= o.xmax + 1e-9; v += o.xs) { s += `<line x1="${X(v)}" y1="${Y(0)}" x2="${X(v)}" y2="${Y(o.ymax)}" stroke="#D5DDE3"/>`; const e = o.xl(v); if (e) s += `<text x="${X(v)}" y="${Y(0) + 16}" text-anchor="middle" style="font-size:11px">${e}</text>`; }
+  for (let v = 0; v <= o.ymax + 1e-9; v += o.ys) { s += `<line x1="${X(0)}" y1="${Y(v)}" x2="${X(o.xmax)}" y2="${Y(v)}" stroke="#D5DDE3"/>`; const e = o.yl(v); if (e) s += `<text x="${X(0) - 6}" y="${Y(v) + 4}" text-anchor="end" style="font-size:11px">${e}</text>`; }
+  s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(o.xmax) + 10}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(o.ymax) - 10}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${X(o.xmax) + 12}" y="${Y(0) + 4}" style="font-size:12px">${o.xt}</text><text x="${X(0) - 4}" y="${t - 16}" text-anchor="start" style="font-size:12px">${o.yt}</text>`;
+  s += `<polyline points="${pts.map(([x, y]) => X(x) + ',' + Y(y)).join(' ')}" fill="none" stroke="var(--d, #2B3440)" stroke-width="2.6" stroke-linejoin="round"/>`;
+  if (o.mal) { const [x, y] = pts[pts.length - 1]; s += `<text x="${X(x) + 6}" y="${Y(y) - 6}" style="font-size:12px;font-weight:700">${o.mal}</text>`; }
+  return `<svg viewBox="0 0 ${W + l + r} ${H + t + b}" width="${W + l + r}" role="img" aria-label="Diagram">${s}</svg>`;
+}
+// frukter: [['🍋', 4], ['🍊', 6]]
+const frukter = (v, per = 6) => `<div style="display:grid;grid-template-columns:repeat(${per},36px);gap:4px;font-size:30px;line-height:36px">${v.flatMap(([e, n]) => Array(n).fill(`<span>${e}</span>`)).join('')}</div>`;
+// stolp- eller stapeldiagram: etiketter, värden; o = {ymin, ymax, steg, xt, yt, smal, fraga (index som visas med ?), bw, h}
+function stolpar(et, v, o = {}) {
+  const y0 = o.ymin || 0, H = o.h || 160, bw = o.bw || 40, l = 50, t = 30, b = 34, gap = o.smal ? bw : bw * 0.6, W = et.length * (bw + gap) + gap;
+  const Y = x => t + H - (x - y0) / (o.ymax - y0) * H; let s = '';
+  for (let x = y0; x <= o.ymax + 1e-9; x += o.steg) s += `<line x1="${l}" y1="${Y(x)}" x2="${l + W}" y2="${Y(x)}" stroke="#D5DDE3"/><text x="${l - 6}" y="${Y(x) + 4}" text-anchor="end" style="font-size:11px">${String(x).replace('.', ',')}</text>`;
+  et.forEach((e, i) => { const x = l + gap + i * (bw + gap), w = o.smal ? 8 : bw, cx = x + bw / 2;
+    if (o.fraga === i) s += `<text x="${cx}" y="${Y(y0) - 12}" text-anchor="middle" style="font-size:18px;font-weight:700">?</text>`;
+    else s += `<rect x="${cx - w / 2}" y="${Y(v[i])}" width="${w}" height="${Y(y0) - Y(v[i])}" fill="var(--d, #4D7FA8)"/>`;
+    s += `<text x="${cx}" y="${Y(y0) + 16}" text-anchor="middle" style="font-size:11px">${e}</text>`; });
+  s += `<line x1="${l}" y1="${Y(y0)}" x2="${l + W + 8}" y2="${Y(y0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${l}" y1="${Y(y0)}" x2="${l}" y2="${t - 8}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${l - 4}" y="${t - 16}" style="font-size:12px">${o.yt || ''}</text><text x="${l + W / 2}" y="${Y(y0) + 32}" text-anchor="middle" style="font-size:12px">${o.xt || ''}</text>`;
+  return `<svg viewBox="0 0 ${l + W + 20} ${H + t + b + 6}" width="${l + W + 20}" role="img" aria-label="Diagram">${s}</svg>`;
+}
+// cirkeldiagram: [[text, grader]]
+function cirkeldia(d, o = {}) {
+  const r = o.r || 80, c = r + 70, F = ['#B8D9E9', '#F6E3B4', '#CFE6C6', '#E9C9D6', '#D9D2EC']; let a = -90, s = '';
+  d.forEach(([t, g], i) => { const a2 = a + g, R = x => [c + r * Math.cos(x * Math.PI / 180), c + r * Math.sin(x * Math.PI / 180)], [x1, y1] = R(a), [x2, y2] = R(a2), m = (a + a2) / 2, lx = c + (r + 14) * Math.cos(m * Math.PI / 180), ly = c + (r + 14) * Math.sin(m * Math.PI / 180);
+    s += `<path d="M${c} ${c}L${x1} ${y1}A${r} ${r} 0 ${g > 180 ? 1 : 0} 1 ${x2} ${y2}Z" fill="${F[i % 5]}" stroke="var(--ink)" stroke-width="1.4"/><text x="${lx}" y="${ly + 4}" text-anchor="${Math.cos(m * Math.PI / 180) < -0.2 ? 'end' : Math.cos(m * Math.PI / 180) > 0.2 ? 'start' : 'middle'}" style="font-size:12px">${t}</text>`; a = a2; });
+  return `<svg viewBox="0 0 ${2 * c} ${2 * c}" width="${2 * c}" role="img" aria-label="Cirkeldiagram">${s}</svg>`;
+}
+// punktdiagram med namngivna punkter {A: [x, y]}; o = {xmax, ymax, xs, ys, xt, yt}
+function spridning(P, o) {
+  const W = o.w || 260, H = o.h || 200, l = 44, t = 30, b = 34, r = 70, X = v => l + v / o.xmax * W, Y = v => t + H - v / o.ymax * H; let s = '';
+  for (let v = 0; v <= o.xmax + 1e-9; v += o.xs) s += `<line x1="${X(v)}" y1="${Y(0)}" x2="${X(v)}" y2="${Y(o.ymax)}" stroke="#D5DDE3"/><text x="${X(v)}" y="${Y(0) + 16}" text-anchor="middle" style="font-size:11px">${v}</text>`;
+  for (let v = 0; v <= o.ymax + 1e-9; v += o.ys) s += `<line x1="${X(0)}" y1="${Y(v)}" x2="${X(o.xmax)}" y2="${Y(v)}" stroke="#D5DDE3"/><text x="${X(0) - 6}" y="${Y(v) + 4}" text-anchor="end" style="font-size:11px">${v}</text>`;
+  s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(o.xmax) + 10}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(o.ymax) - 10}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  s += `<text x="${X(o.xmax) + 12}" y="${Y(0) + 4}" style="font-size:12px">${o.xt}</text><text x="${X(0) - 4}" y="${t - 16}" style="font-size:12px">${o.yt}</text>`;
+  for (const [n, [x, y]] of Object.entries(P)) s += `<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--d, #2B3440)"/><text x="${X(x) + 8}" y="${Y(y) - 6}" style="font-size:13px;font-weight:700">${n}</text>`;
+  return `<svg viewBox="0 0 ${W + l + r} ${H + t + b}" width="${W + l + r}" role="img" aria-label="Punktdiagram">${s}</svg>`;
+}
+// kulor i en påse: [['#fff', 4], ['#292A28', 10]]
+const kulor = (v, per = 10) => { const a = v.flatMap(([f, n]) => Array(n).fill(f)); return `<svg viewBox="0 0 ${per * 26 + 8} ${Math.ceil(a.length / per) * 26 + 8}" width="${per * 26 + 8}" role="img" aria-label="Kulor">${a.map((f, i) => `<circle cx="${17 + (i % per) * 26}" cy="${17 + Math.floor(i / per) * 26}" r="11" fill="${f}" stroke="#2B3440" stroke-width="1.4"/>`).join('')}</svg>`; };
+// frekvenstabell att fylla i: värden + frekvenser (facit); rel = true ger kolumn för relativ frekvens i procent; fsyns = frekvenserna visas
+const FREKV = (id, rub, vals, fr, o = {}) => { const n = fr.reduce((a, b) => a + b, 0), cols = (o.fsyns ? 0 : 1) + (o.rel ? 1 : 0);
+  return { id, h: () => `${o.fore ? `<div class="del-d">${o.fore}</div>` : ''}<table class="tab"><tr><th>${rub}</th><th>Frekvens</th>${o.rel ? '<th>Relativ frekvens</th>' : ''}</tr>${vals.map((v, i) => `<tr><td>${v}</td><td>${o.fsyns ? fr[i] : inp(id, i * cols, { c: 'xs', al: `Frekvens ${v}` })}</td>${o.rel ? `<td>${inp(id, i * cols + cols - 1, { c: 'xs', al: `Relativ frekvens ${v}` })} %</td>` : ''}</tr>`).join('')}</table>`,
+    r: s => vals.every((_, i) => (o.fsyns || eq(s[i * cols], fr[i])) && (!o.rel || Math.abs(tal(unit(s[i * cols + cols - 1], /%$/)) - 100 * fr[i] / n) < 0.51)) ? 1 : 0,
+    f: vals.map((v, i) => `${v}: ${o.fsyns ? '' : fr[i]}${o.rel ? (o.fsyns ? '' : ', ') + String(Math.round(1000 * fr[i] / n) / 10).replace('.', ',') + ' %' : ''}`).join(' &nbsp; '),
+    w: o.w || `Räkna hur många gånger varje värde finns.${o.rel ? ` Relativ frekvens = frekvensen / ${n}.` : ''}`, e: o.e }; };
+
 // arabiska/persiska siffror och decimaltecken räknas som vanliga (Nikola 2026-11-16)
 const siff = v => String(v ?? '').replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٫،]/g, ',');
 // överslag: godkänt intervall
@@ -310,10 +451,6 @@ const TIPS = {
   '1.7': 'Delat med ett litet decimaltal: förläng så att nämnaren blir ett heltal, till exempel 15 / 0,3 = 150 / 3.',
   '1.8': 'Avrunda till tal som är lätta att räkna med, till exempel 4 · 20 i stället för 3,9 · 21.'
 };
-const pris = v => `<div class="pris">${v.map(([n, p]) => `<span>${n}<b>${p}</b></span>`).join('')}</div>`;
-// bråkbild: rektanglar med n delar, k färgade
-function bit(k, n, x, y) { let s = ''; const w = 26, h = 54; for (let i = 0; i < n; i++) s += `<rect x="${x + i * w}" y="${y}" width="${w}" height="${h}" fill="${i < k ? 'var(--l)' : '#fff'}" stroke="#2B3440" stroke-width="1.6"/>`; return [s, x + n * w]; }
-function brakbild(delar) { let s = '', x = 6; for (const d of delar) { if (typeof d === 'string') { s += `<text x="${x + 14}" y="44" text-anchor="middle" style="font-size:26px;font-weight:700">${d}</text>`; x += 28; } else { const [t, nx] = bit(d[0], d[1], x, 6); s += t; x = nx + 10; } } return `<svg viewBox="0 0 ${x} 66" width="${x}" role="img" aria-label="Bråkbild">${s}</svg>`; }
 const TXT = { mode: 'text' };
 const UPPG = [
   { nr: 1, avs: '1.2', q: 'Leo köper en mössa och tre par vantar.', fig: () => pris([['Mössa', '139 kr'], ['Vantar', '45 kr/par']]), d: [
