@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="icon" href="../../bilder/kompass-liten.png"><link rel="apple-touch-icon" href="../../bilder/appikon/ikon-180.png"><link rel="manifest" href="../../manifest.webmanifest"><title>Hur säker är jag? Trygg start Åk 8 · Lektion 5.1 Hur stor är sannolikheten?</title>
+<style>
+:root{--g:#0F5F82;--gm:#1A86B0;--gl:#D3E9F3;--gvl:#EEF6FA;--rod:#E07A5F;--gul:#E9B949;--txt:#292A28;--gra:#5F6368;--bg:#F4F3EF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Carlito,Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,var(--gm),var(--g));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:16px}
+header small{opacity:.85;font-weight:bold;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+header h1{margin:4px 0 6px;font-size:30px}
+header p{margin:0;opacity:.95}
+.steg{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.steg span{background:#fff;border:1.5px solid var(--gl);border-radius:99px;padding:5px 14px;font-size:14px;color:var(--gra)}
+.steg span.akt{background:var(--g);border-color:var(--g);color:#fff;font-weight:bold}
+.kort{background:#fff;border:1.5px solid var(--gl);border-left:7px solid var(--gm);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.kort h2{margin:0 0 8px;font-size:20px;color:var(--g)}
+.kort h2 b{background:var(--g);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px}
+.mrad{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--gvl);flex-wrap:wrap}
+.mrad:first-of-type{border-top:0}
+.mrad .t{flex:1 1 260px}
+.knappar{display:flex;gap:6px;flex-wrap:wrap}
+.knappar button{border:1.5px solid var(--gl);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:15px;cursor:pointer;color:var(--txt)}
+.knappar button:hover{border-color:var(--gm)}
+.knappar button.val[data-v="2"]{background:var(--g);border-color:var(--g);color:#fff}
+.knappar button.val[data-v="1"]{background:#E9B949;border-color:#C6962A;color:#292A28}
+.knappar button.val[data-v="0"]{background:#E07A5F;border-color:#B95E44;color:#fff}
+.fraga{padding:10px 0;border-top:1px solid var(--gvl)}
+.fraga:first-of-type{border-top:0}
+.fraga .q{font-weight:bold;margin-bottom:6px}
+.fraga .q i{font-weight:normal;color:var(--gra);font-size:14px;display:block}
+.alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}
+.alt label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--gl);border-radius:10px;padding:7px 10px;cursor:pointer;background:#fff}
+.alt label:hover{border-color:var(--gm)}
+.alt input{accent-color:var(--g);width:18px;height:18px}
+.alt label.ratt{border-color:#3B8B3B;background:#EAF5E6}
+.alt label.ratt::after{content:"✔";margin-left:auto;color:#3B8B3B;font-weight:bold}
+.alt label.fel::after{content:"✘";margin-left:auto;color:#C0392B;font-weight:bold}
+.alt label.fel{border-color:#C0392B;background:#FCEDE8}
+.fork{margin-top:6px;background:#FFF6DE;border-left:4px solid var(--gul);border-radius:8px;padding:6px 10px;font-size:15px;display:none}
+.visa .fork{display:block}
+.huvudknapp{display:block;margin:6px auto 22px;background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 26px;font:inherit;font-weight:bold;font-size:18px;cursor:pointer}
+.huvudknapp:disabled{background:#AEB3B0;cursor:not-allowed}
+.info{text-align:center;color:var(--gra);font-size:15px;margin-top:-8px;margin-bottom:18px}
+.dold{display:none}
+.summa{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.summa div{background:#fff;border:1.5px solid var(--gl);border-radius:14px;padding:12px;text-align:center}
+.summa b{display:block;font-size:30px;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:7px 6px;border-top:1px solid var(--gvl);text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;color:var(--gra);letter-spacing:.03em}
+.etk{display:inline-block;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:bold;white-space:nowrap}
+.e2{background:var(--gl);color:var(--g)}.e1{background:#FBEBC0;color:#7A5A10}.e0{background:#FADAD0;color:#8C3A22}
+.rek a{color:var(--g);font-weight:bold}
+.rek{margin-top:8px;background:var(--gvl);border-radius:10px;padding:8px 12px;font-size:15px}
+.rek b{color:var(--g)}
+.tillbaka{display:inline-block;margin:0 0 10px;color:var(--g);font-weight:bold;text-decoration:none;font-size:15px}
+footer a{color:var(--gra)}
+footer{text-align:center;color:var(--gra);font-size:13px;padding:10px 0 24px}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.08;margin:0 .12em}.br>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .18em}
+.bild{margin:6px 0 8px;overflow-x:auto}.bild table{width:auto;border:1.5px solid var(--gl)}.bild td,.bild th{border:1px solid var(--gl);text-align:center;padding:4px 12px}
+@media (max-width:520px){table{font-size:13.5px}td,th{padding:6px 3px}header h1{font-size:24px}.knappar button{padding:6px 8px;font-size:14px}}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px}h1,h2{font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.3px}.lval{background:#fff;border:1.5px solid var(--gl);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.lval h2{margin:0 0 4px;font-size:20px;color:var(--g)}.lval p{margin:0 0 10px;color:var(--gra);font-size:15px}
+.lval .lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.lval button{text-align:left;border:1.5px solid var(--gl);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:15px;cursor:pointer;color:var(--txt)}
+.lval button b{color:var(--g);margin-right:6px}.lval button.val{background:var(--g);border-color:var(--g);color:#fff}.lval button.val b{color:#fff}
+.lval .alla{margin-top:8px;border-style:dashed}
+.stod{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}
+.stod button{border:1.5px solid var(--gl);background:var(--gvl);border-radius:99px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--g);font-weight:bold}
+.led{display:none;background:#EEF4FB;border-left:4px solid #6C9BD2;border-radius:8px;padding:6px 10px;font-size:15px;margin-bottom:8px}
+.led.visas{display:block}
+.mrad .tal{border:0;background:none;cursor:pointer;font-size:17px;padding:0 4px}
+</style></head><body><div class="wrap">
+<header><small>Åk 8 · Lektion 5.1 Hur stor är sannolikheten?</small><h1>Hur säker är jag? Trygg start</h1>
+<p>Här är frågorna lite enklare än i Hur säker är jag? 1–3. Först skattar du hur säker du är på varje mål. Sedan svarar du på en fråga per mål. Till sist ser du om din känsla stämde och vad du ska träna mer på. Inget sparas.</p></header>
+<div class="steg"><span id="s1" class="akt">1 Skatta dig själv</span><span id="s2">2 Kontrollfrågor</span><span id="s3">3 Resultat</span></div>
+
+<section id="val" class="lval"><h2>Välj lektioner</h2><p>Börja gärna med en eller två lektioner. Du kan göra fler sen.</p><div class="lk" id="lk"></div><button class="alla" id="alla">Välj alla</button></section>
+<section id="del1" class="dold"></section>
+<button class="huvudknapp" id="starta" disabled>Börja</button>
+<button class="huvudknapp dold" id="till2" disabled>Gå vidare till frågorna</button>
+<p class="info" id="kvar"></p>
+
+<section id="del2" class="dold"></section>
+<button class="huvudknapp dold" id="ratta">Rätta</button>
+
+<section id="del3" class="dold"></section>
+<button class="huvudknapp dold" id="om">Börja om</button>
+<footer>Mattekompassen</footer>
+</div>
+<script>
+let DATA = [{"nr": "5.1", "namn": "Hur stor är sannolikheten?", "mal": [{"mal": "Räkna ut en sannolikhet", "q": "En påse har 3 röda och 7 gröna kulor. Vad är sannolikheten att få röd?", "alt": ["<span class=\"br\"><span>3</span><span>10</span></span>", "<span class=\"br\"><span>3</span><span>7</span></span>", "<span class=\"br\"><span>7</span><span>10</span></span>"], "fork": "3 röda av 10: <span class=\"br\"><span>3</span><span>10</span></span>.", "bild": "", "led": "Hur många kulor finns det totalt?"}, {"mal": "Räkna ut ungefär hur många", "q": "Sannolikheten för vinst är <span class=\"br\"><span>1</span><span>5</span></span>. Ungefär hur många vinster på 50 försök?", "alt": ["10", "5", "250"], "fork": "50 / 5 = 10.", "bild": "", "led": "Räkna en femtedel av 50."}, {"mal": "Räkna sannolikhet för två händelser", "q": "Du singlar slant två gånger. Vad är sannolikheten för krona båda gångerna?", "alt": ["<span class=\"br\"><span>1</span><span>4</span></span>", "<span class=\"br\"><span>1</span><span>2</span></span>", "<span class=\"br\"><span>2</span><span>4</span></span>"], "fork": "<span class=\"br\"><span>1</span><span>2</span></span> · <span class=\"br\"><span>1</span><span>2</span></span> = <span class=\"br\"><span>1</span><span>4</span></span>.", "bild": "", "led": "Multiplicera sannolikheterna."}], "tb": "https://drive.google.com/file/d/1wp6uk1c71tZmaSK5jhneA9Or1xxZYPLM/view", "lek": "https://drive.google.com/file/d/1Hzi3BLrd8USaBZis75dMDWKvUD34TnCA/view", "ts": "https://drive.google.com/file/d/10Likv-gW8T4YDL89F82khGaDRv8r33UE/view"}];
+const SK = ["Osäker", "Ganska säker", "Säker"];
+const skatt = {}, svar = {}, ordning = {};
+const id = (a, m) => a + "-" + m;
+let tot = DATA.reduce((s, a) => s + a.mal.length, 0);
+function blanda(n) { const r = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+
+function del1() {
+  document.getElementById("del1").innerHTML = DATA.map(a => `<div class="kort"><h2><b>${a.nr}</b>${a.namn}</h2>` +
+    a.mal.map((m, i) => `<div class="mrad"><div class="t">Jag kan ${m.mal.charAt(0).toLowerCase() + m.mal.slice(1)}.</div>
+      <div class="knappar" data-k="${id(a.nr, i)}">${[2, 1, 0].map(v => `<button data-v="${v}">${SK[v]}</button>`).join("")}</div></div>`).join("") + `</div>`).join("");
+  document.querySelectorAll(".knappar").forEach(k => k.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    k.querySelectorAll("button").forEach(x => x.classList.remove("val")); b.classList.add("val");
+    skatt[k.dataset.k] = +b.dataset.v; kollaDel1();
+  }));
+  kollaDel1();
+}
+function kollaDel1() {
+  const n = Object.keys(skatt).length;
+  document.getElementById("till2").disabled = n < tot;
+  document.getElementById("kvar").textContent = n < tot ? `Du har skattat ${n} av ${tot} mål.` : "Bra! Nu kan du gå vidare.";
+}
+function del2() {
+  document.getElementById("del2").innerHTML = DATA.map(a => `<div class="kort"><h2><b>${a.nr}</b>${a.namn}</h2>` +
+    a.mal.map((m, i) => { const k = id(a.nr, i); ordning[k] = blanda(m.alt.length);
+      return `<div class="fraga" id="f-${k}"><div class="q">${m.q}<i>Mål: ${m.mal}</i></div><div class="stod">${m.led ? `<button type="button" class="ledk">💡 Ledtråd</button>` : ""}<button type="button" class="las">🔊 Läs upp</button></div>${m.led ? `<div class="led">${m.led}</div>` : ""}${m.bild ? `<div class="bild">${m.bild}</div>` : ""}
+      <div class="alt">${ordning[k].map(j => `<label data-j="${j}"><input type="radio" name="${k}" value="${j}"><span>${m.alt[j]}</span></label>`).join("")}</div>
+      <div class="fork">${m.fork}</div></div>`; }).join("") + `</div>`).join("");
+  document.querySelectorAll("#del2 input").forEach(inp => inp.addEventListener("change", () => { svar[inp.name] = +inp.value; }));
+}
+function kommentar(s, r) {
+  if (r && s === 2) return "Du kan det, och du visste det. Bra!";
+  if (r) return "Rätt! Du kan mer än du trodde.";
+  if (s === 2) return "Läs förklaringen. Öva lite till, så sitter det snart.";
+  return "Det här tränar du på i Öva. Du klarar det!";
+}
+const UTMANA = "";
+const ENLEKTION = true;
+const lnk = (u, t) => u ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : `<b>${t}</b>`;
+function rek(a, ratt) {
+  const kap = String(a.nr).split(".")[0];
+  if (ENLEKTION && ratt === a.mal.length) return `<b>Tips:</b> Du klarade allt i ${a.nr}! Gå vidare till nästa lektion. När du gjort alla lektionerna kan du prova ${lnk("trygg-start-kapitel-" + kap + ".html", "Hur säker är jag? för hela kapitlet")}.`;
+  if (ratt === a.mal.length) return `<b>Tips:</b> Du klarade allt i ${a.nr}! Är du redo för nästa steg? Prova ${lnk("kapitel-" + kap + ".html", "Hur säker är jag? 1")} för kapitel ${kap}.`;
+  return `<b>Tips:</b> Träna med ${lnk("../trygg-start-ova-" + a.nr + ".html", "Öva " + a.nr + " " + a.namn)}` + (a.ts ? ` och läs i ${lnk(a.ts, "Trygg start-häftet")}.` : ".");
+}
+function ratta() {
+  const obes = DATA.flatMap(a => a.mal.map((m, i) => id(a.nr, i))).filter(k => !(k in svar));
+  if (obes.length && !confirmFri(obes.length)) return;
+  let rattTot = 0, stamde = 0, merAn = 0, trodde = 0;
+  let html = "";
+  DATA.forEach(a => {
+    let ratt = 0, rader = "";
+    a.mal.forEach((m, i) => {
+      const k = id(a.nr, i), r = svar[k] === 0, s = skatt[k];
+      if (r) { ratt++; rattTot++; }
+      if ((r && s === 2) || (!r && s === 0)) stamde++;
+      if (r && s < 2) merAn++;
+      if (!r && s === 2) trodde++;
+      rader += `<tr><td>${m.mal}</td><td><span class="etk e${s}">${SK[s]}</span></td><td>${r ? "✔ Rätt" : "✘ Fel"}</td><td>${kommentar(s, r)}</td></tr>`;
+      const f = document.getElementById("f-" + k); f.classList.add("visa");
+      f.querySelectorAll("label").forEach(l => { const j = +l.dataset.j; if (j === 0) l.classList.add("ratt"); else if (svar[k] === j) l.classList.add("fel"); });
+      f.querySelectorAll("input").forEach(x => x.disabled = true);
+    });
+    html += `<div class="kort"><h2><b>${a.nr}</b>${a.namn} · ${ratt} av ${a.mal.length} rätt</h2>
+      <table><tr><th>Mål</th><th>Din känsla</th><th>Svar</th><th>Kommentar</th></tr>${rader}</table><div class="rek">${rek(a, ratt)}</div></div>`;
+  });
+  document.getElementById("del3").innerHTML = `<div class="summa">
+    <div><b>${rattTot} / ${tot}</b>rätt svar</div><div><b>${stamde}</b>gånger stämde din känsla</div>
+    <div><b>${merAn}</b>gånger kunde du mer än du trodde</div><div><b>${trodde}</b>gånger trodde du att du kunde</div></div>
+    <p class="info" style="margin-top:0">Rätt och fel syns också vid frågorna längre ned, med en förklaring.</p>` + html;
+  visa(3);
+}
+function confirmFri(n) {
+  const el = document.getElementById("kvarFr");
+  if (el) { el.remove(); return true; }
+  const p = document.createElement("p"); p.id = "kvarFr"; p.className = "info";
+  p.textContent = `Du har ${n} fråga(or) kvar. Tryck på Rätta en gång till om du vill rätta ändå.`;
+  document.getElementById("ratta").after(p); return false;
+}
+function visa(n) {
+  ["s1", "s2", "s3"].forEach((s, i) => document.getElementById(s).classList.toggle("akt", i === n - 1));
+  document.getElementById("del1").classList.toggle("dold", n !== 1);
+  document.getElementById("till2").classList.toggle("dold", n !== 1);
+  document.getElementById("kvar").classList.toggle("dold", n !== 1);
+  document.getElementById("del2").classList.toggle("dold", n === 1);
+  document.getElementById("ratta").classList.toggle("dold", n !== 2);
+  document.getElementById("del3").classList.toggle("dold", n !== 3);
+  document.getElementById("om").classList.toggle("dold", n !== 3);
+  const fr = document.getElementById("kvarFr"); if (fr && n !== 2) fr.remove();
+  if (n === 3) document.getElementById("del2").before(document.getElementById("del3"));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.getElementById("till2").onclick = () => { del2(); visa(2); };
+document.getElementById("ratta").onclick = ratta;
+document.getElementById("om").onclick = () => { location.reload(); };
+const valda = new Set();
+document.getElementById("lk").innerHTML = DATA.map(a => `<button data-nr="${a.nr}"><b>${a.nr}</b>${a.namn}</button>`).join("");
+function kollaVal() {
+  document.querySelectorAll("#lk button").forEach(b => b.classList.toggle("val", valda.has(b.dataset.nr)));
+  document.getElementById("starta").disabled = !valda.size;
+  document.getElementById("alla").textContent = valda.size === DATA.length ? "Ta bort alla" : "Välj alla";
+}
+document.getElementById("lk").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  valda.has(b.dataset.nr) ? valda.delete(b.dataset.nr) : valda.add(b.dataset.nr); kollaVal(); });
+document.getElementById("alla").onclick = () => { if (valda.size === DATA.length) valda.clear(); else DATA.forEach(a => valda.add(a.nr)); kollaVal(); };
+function starta() {
+  DATA = DATA.filter(a => valda.has(a.nr)); tot = DATA.reduce((s, a) => s + a.mal.length, 0);
+  ["val", "starta"].forEach(i => document.getElementById(i).classList.add("dold"));
+  ["del1", "till2", "kvar"].forEach(i => document.getElementById(i).classList.remove("dold"));
+  del1(); window.scrollTo({ top: 0 });
+}
+document.getElementById("starta").onclick = starta;
+function las(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t.replace(/−/g, " minus ").replace(/√/g, " roten ur ").replace(/²/g, " i kvadrat ").replace(/³/g, " i kubik ").replace(/·/g, " gånger ").replace(/\//g, " delat med ")); u.lang = "sv-SE"; u.rate = 0.9; speechSynthesis.speak(u); }
+function bråkText(el) { const c = el.cloneNode(true); c.querySelectorAll(".br").forEach(b => { const [t, n] = b.children; b.textContent = ` ${t.textContent} ${({2:"halvor",3:"tredjedelar",4:"fjärdedelar",10:"tiondelar"})[+n.textContent] || ("delat med " + n.textContent)} `; }); c.querySelectorAll("sup").forEach(x => { x.textContent = x.textContent === "2" ? " i kvadrat " : " upphöjt till " + x.textContent + " "; }); c.querySelectorAll("i,.stod,.led").forEach(x => x.remove()); return c.textContent; }
+document.getElementById("del2").addEventListener("click", e => {
+  const f = e.target.closest(".fraga"); if (!f) return;
+  if (e.target.closest(".ledk")) f.querySelector(".led").classList.toggle("visas");
+  if (e.target.closest(".las")) { const alt = [...f.querySelectorAll(".alt label span")].map((s, i) => "Alternativ " + (i + 1) + ": " + bråkText(s)).join(". ");
+    las(bråkText(f.querySelector(".q")) + ". " + alt); }
+});
+if (!window.speechSynthesis) document.head.insertAdjacentHTML("beforeend", "<style>.las{display:none}</style>");
+if (ENLEKTION) { valda.add(DATA[0].nr); starta(); }
+kollaVal();
+</script></body></html>
