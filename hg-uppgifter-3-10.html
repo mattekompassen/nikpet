@@ -147,9 +147,9 @@ h2.avsnitt{font-family:Fraunces,Georgia,serif;font-size:23px;margin:30px 0 0;col
 .del.fel input.svar{border-color:var(--nejram)}
 .mini{font-size:14px;color:var(--mut);margin:8px 0 0}
 .pris{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
-.pris span{display:inline-flex;flex-direction:column;align-items:center;min-width:110px;background:var(--w);border:2px solid var(--ram);border-radius:12px;padding:8px 12px;font-weight:600}
-.pris span i{font-style:normal;font-size:28px;line-height:1.2}
-.pris span b{color:var(--ink);font-size:17px}
+.pris>span{display:inline-flex;flex-direction:column;align-items:center;min-width:110px;background:var(--w);border:2px solid var(--ram);border-radius:12px;padding:8px 12px;font-weight:600}
+.pris>span>i{font-style:normal;font-size:28px;line-height:1.2}
+.pris>span>b{color:var(--ink);font-size:17px}
 .hand{font-family:"Comic Sans MS","Segoe Print",cursive;background:#FFFDF5;border:1px dashed #D8CFA8;border-radius:10px;padding:8px 14px;display:inline-block;line-height:1.7}
 .tva{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
 .mitt{text-align:center;font-size:19px;margin:10px 0}
@@ -544,6 +544,19 @@ const lAnt = v => { const m = /^(.*?)\s*(mm|cm|dm|km|mil|m)$/i.exec(String(v ?? 
 const LANGD = (id, fore, meter, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'enh', mode: 'text', ph: 't.ex. 3 m' })}</div>`,
   r: s => { const x = lAnt(s[0]); return x !== null && Math.abs(x - meter) < 1e-9 * Math.max(1, meter) ? 1 : 0; }, f, w,
   e: s => lAnt(s[0]) === null ? 'Skriv talet och enheten, till exempel 3 m eller 45 cm.' : (o.e ? o.e(s) : '') });
+
+// bråkstapel: BSTAP(n, k, {rad, lod, s}) n rutor, k färgade; BMED(svg, 'a') bild med etikett under
+const BSTAP = (n, k, o = {}) => { const rad = o.rad || 1, kol = n / rad, s = o.s || 34; let g = '';
+  for (let i = 0; i < n; i++) { const x = o.lod ? 0 : (i % kol) * s, y = o.lod ? i * (s / 2.4) : Math.floor(i / kol) * s, w = o.lod ? s * 1.6 : s, h = o.lod ? s / 2.4 : s;
+    g += `<rect x="${2 + x}" y="${2 + y}" width="${w}" height="${h}" fill="${(o.lod ? n - 1 - i : i) < k ? '#3E7A57' : '#fff'}" stroke="#2b2b2b" stroke-width="1.6"/>`; }
+  const W = o.lod ? s * 1.6 + 4 : kol * s + 4, H = o.lod ? n * s / 2.4 + 4 : rad * s + 4;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${k} av ${n} rutor färgade">${g}</svg>`; };
+const BMED = (bild, t) => `<div style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin:0 18px 8px 0;vertical-align:top">${bild}<b>${t}</b></div>`;
+// flera olika bråk med samma värde (eller test): BRFLERA(id, antal, v, facit, förklaring, {test(b), fore})
+const BRFLERA = (id, ant, v, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${o.fore || ''}</span> ${Array.from({ length: ant }, (_, i) => bråk(id, 2 * i, 'Bråk ' + (i + 1))).join(' &nbsp; ')}</div>`,
+  r: s => { const b = Array.from({ length: ant }, (_, i) => bv(s, 2 * i)); if (b.some(x => !x)) return 0; if (!b.every(x => o.test ? o.test(x) : lik(x.v, v))) return 0;
+    return new Set(Array.from({ length: ant }, (_, i) => tal(s[2 * i]) + '/' + tal(s[2 * i + 1]))).size === ant ? 1 : 0; }, f, w,
+  e: s => { const b = Array.from({ length: ant }, (_, i) => bv(s, 2 * i)); if (b.some(x => !x)) return 'Skriv täljare och nämnare i alla bråken.'; if (!b.every(x => o.test ? o.test(x) : lik(x.v, v))) return o.fel || 'Minst ett av bråken har inte rätt värde.'; return 'Bråken ska vara olika.'; } });
 
 // arabiska/persiska siffror och decimaltecken räknas som vanliga (Nikola 2026-11-16)
 const siff = v => String(v ?? '').replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٫،]/g, ',');
