@@ -522,7 +522,7 @@ const tlFmt = v => { const s = String(Math.abs(v)).replace('.', ','); const [h, 
 const TLINJE = (min, max, delar, pilar = [], o = {}) => { const B = o.b || 460, m = 30, L = B - 2 * m - 18, px = v => m + (v - min) / (max - min) * L, y = 62;
   let s = `<svg width="${B}" height="96" viewBox="0 0 ${B} 96" style="max-width:100%;height:auto" role="img" aria-label="Tallinje från ${min} till ${max} med pilar ${pilar.map(p => p[1]).join(', ')}"><path d="M${m - 12} ${y}H${B - 10}M${B - 18} ${y - 6}l8 6-8 6" fill="none" stroke="#333" stroke-width="1.8"/>`;
   for (let k = 0; k <= delar; k++) { const x = px(min + k * (max - min) / delar); s += `<path d="M${x} ${y - 8}v16" stroke="#333" stroke-width="1.8"/>`; }
-  for (const v of (o.etik || [min, max])) s += `<text x="${px(v)}" y="${y + 28}" text-anchor="middle" font-size="17">${tlFmt(v)}</text>`;
+  for (const v of (o.etik || [min, max])) s += `<text x="${px(v)}" y="${y + 28}" text-anchor="middle" font-size="17">${tlFmt(v)}${o.suf || ''}</text>`;
   for (const [v, t] of pilar) { const x = px(v); s += `<path d="M${x} ${y - 44}V${y - 13}" stroke="#222" stroke-width="2"/><path d="M${x - 6} ${y - 21}l6 9 6-9z" fill="#222"/><text x="${x}" y="${y - 49}" text-anchor="middle" font-size="17" font-weight="700">${t}</text>`; }
   return s + '</svg>'; };
 // siffror i en rad (t.ex. "Använd siffrorna 4 7 2 5")
@@ -531,6 +531,19 @@ const SIFFROR = v => `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:4px
 const LUCKOR = (id, txt, svar, f, w, o = {}) => ({ id, h: () => { let k = 0; return `<div class="rad"><span>${txt.replace(/▢/g, () => inp(id, k++, { c: o.c || 'xs', mode: o.mode, al: `Ruta ${k}` }))}</span></div>`; },
   r: s => { const v = s.map(tal); if (v.some(isNaN)) return 0; return (o.test ? o.test(v, s) : v.length === svar.length && v.every((x, k) => lik(x, svar[k]))) ? 1 : 0; }, f, w,
   e: s => s.some(x => !norm(x)) ? 'Skriv ett tal i varje ruta.' : (o.e ? o.e(s) : '') });
+// klockslag tt.mm, godtar 13:40, 13.40, kl. 13.40 och 1.00 = 01.00
+const klNorm = v => { const m = /^(\d{1,2})[.:,](\d{2})$/.exec(norm(v).replace(/^kl(ockan)?\.?/i, '')); return m ? `${+m[1] % 24}.${m[2]}` : '#'; };
+const KL2 = (id, fore, svar, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'sm', mode: 'text', ph: 'tt.mm' })}${o.efter ? ' ' + o.efter : ''}</div>`,
+  r: s => klNorm(s[0]) === klNorm(svar) ? 1 : 0, f, w, e: s => klNorm(s[0]) === '#' ? 'Skriv klockslaget som tt.mm, till exempel 13.40.' : (o.e ? o.e(s) : '') });
+// tid i flera enheter: TIDS(id, fore, [3, 48, 25], ['h', 'min', 's'], facit, förklaring)
+const TIDS = (id, fore, v, enh, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${enh.map((u, k) => inp(id, k, { c: 'xs', al: u }) + ' ' + u).join(' ')}</div>`,
+  r: s => v.every((x, k) => eq(s[k] === '' && x === 0 ? '0' : s[k], x)) ? 1 : 0, f, w, e: o.e });
+// längd med valfri enhet: LANGD(id, fore, meter, facit, förklaring, {e}) – eleven skriver t.ex. 1,5 m eller 150 cm
+const LF = { mm: .001, cm: .01, dm: .1, m: 1, km: 1000, mil: 10000 };
+const lAnt = v => { const m = /^(.*?)\s*(mm|cm|dm|km|mil|m)$/i.exec(String(v ?? '').trim()); if (!m) return null; const x = tal(m[1]); return isNaN(x) ? null : x * LF[m[2].toLowerCase()]; };
+const LANGD = (id, fore, meter, f, w, o = {}) => ({ id, h: () => `<div class="rad"><span>${fore}</span> ${inp(id, 0, { c: 'enh', mode: 'text', ph: 't.ex. 3 m' })}</div>`,
+  r: s => { const x = lAnt(s[0]); return x !== null && Math.abs(x - meter) < 1e-9 * Math.max(1, meter) ? 1 : 0; }, f, w,
+  e: s => lAnt(s[0]) === null ? 'Skriv talet och enheten, till exempel 3 m eller 45 cm.' : (o.e ? o.e(s) : '') });
 
 // arabiska/persiska siffror och decimaltecken räknas som vanliga (Nikola 2026-11-16)
 const siff = v => String(v ?? '').replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٫،]/g, ',');
