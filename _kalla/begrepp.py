@@ -123,7 +123,7 @@ CSS = """
 .bt-bar{height:10px;border-radius:999px;background:var(--vl);overflow:hidden;margin-bottom:16px}.bt-bar i{display:block;height:100%;background:var(--ink);border-radius:999px;transition:width .3s}
 .bt-kort{background:#fff;border:2px solid var(--ram);border-radius:22px;padding:22px 24px}.bt-kort h3{margin:0 0 6px;font-size:24px}
 .bt-bild{margin:8px 0 16px;font-size:20px}.bt-bild img.foto{max-height:150px;max-width:100%;border-radius:10px}
-.bg-alt.tva{max-width:420px}
+.bg-alt.tva{max-width:420px}.bg-alt.med-hogt button{display:flex;align-items:center;gap:10px}.bg-alt.med-hogt .bg-hogt{--o:#5E8C8A;--od:#1F5F68}.bg-fraga .bg-hogt{--o:#5E8C8A;--od:#1F5F68;margin-left:10px;vertical-align:middle}
 .bt-avbryt{font:inherit;font-weight:600;font-size:15px;border:0;background:none;color:#5F6368;cursor:pointer;margin:14px 0 0;padding:6px 0;text-decoration:underline}
 .bt-klar{text-align:center}.bt-stor{font-size:56px}.bt-poang{font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:700;color:var(--ink);margin:4px 0}.bt-namn{color:#5F6368;font-size:15px}
 .bt-missar{text-align:left;max-width:720px;margin:18px auto;background:var(--vl);border-radius:16px;padding:14px 18px}.bt-missar h3{font-size:20px}
