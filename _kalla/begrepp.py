@@ -1,6 +1,6 @@
 # Sidan Matematiska begrepp (skiss). Används av skiss.py (och senare av bygg.py).
 CSS = """
-.bk-bak{overflow-y:auto!important;scrollbar-width:thin}.bk-text{font-size:15px;line-height:1.4;margin-top:2px}.bk-text p{margin:0 0 4px}.bk-skv{display:table;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--od);background:color-mix(in srgb,var(--o) 45%,#fff);border-radius:999px;padding:1px 8px}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.05;margin:0 2px}.frac>i{font-style:normal}.frac>i:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+.bk-bak{overflow-y:auto!important;scrollbar-width:thin}.bk-text{font-size:15px;line-height:1.4;margin-top:2px}.bk-text p{margin:0 0 4px}.bk-skv{display:table;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--od);background:color-mix(in srgb,var(--o) 45%,#fff);border-radius:999px;padding:1px 8px}.bk-talrad{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 14px}.bk-talrad>span{white-space:nowrap}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.05;margin:0 2px}.frac>i{font-style:normal}.frac>i:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
 .bk-bild img.foto,.bg-bildv img.foto{max-height:95px;max-width:100%;height:auto;border-radius:8px}.bk-bild img.ekv,.bg-bildv img.ekv,.bk-text img.ekv{display:inline-block;vertical-align:middle;margin:0 2px}.bk-bild img.foto,.bg-bildv img.foto{display:block;margin:2px auto}
 .bk-bild p,.bg-bildv p{margin:2px 0}.bk-bild table,.bg-bildv table{border-collapse:collapse;font-size:12px;margin:2px auto}.bk-bild td,.bk-bild th,.bg-bildv td,.bg-bildv th{border:1px solid #ccc;padding:1px 5px}
 .bk-bak .bk-bild{font-size:14px!important;font-weight:500!important;flex:none!important;line-height:1.35}
@@ -138,7 +138,7 @@ CSS = """
 .bg-ruta:hover,.bt-ruta:hover{border-color:var(--o);box-shadow:0 6px 14px color-mix(in srgb,var(--o) 22%,transparent)}
 .bg-ruta b,.bt-ruta b{color:var(--od)}.bg-ruta small,.bt-ruta small{color:color-mix(in srgb,var(--od) 78%,#fff);opacity:1}
 .bg-rsym,.bt-ruta .bg-rsym{background:#fff;color:var(--od);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--o) 45%,#fff);font-size:21px}
-.bg-rsym .ik{width:24px;height:24px}.bg-rsym i{font-family:Georgia,serif;font-weight:700}
+.bg-rsym .ik{width:24px;height:24px}.bg-rsym i{font-family:Fraunces,Georgia,serif;font-weight:700}
 .bt-ruta.hela{--o:#C0A993;--od:#5E4A36;--ol:#F7EFE4;background:var(--ol);border-color:color-mix(in srgb,var(--o) 55%,#fff)}.bt-ruta.hela .bg-rsym{background:#fff}
 .bt-ruta.allab{--o:#CC97A1;--od:#7E4D57;--ol:#FCEEF1}
 /* Samma layout som Matematikverkstad (Nikola 2026-11-07): grå delar, vita kort, ikon i färgad cirkel */
@@ -178,7 +178,7 @@ def kropp(panel, c, rot='', test=False):
         mitt = '<div id="bg" data-test="1"></div><a class="knapp" href="index.html" onclick="var r=document.referrer,b=this.href.match(/.*[/]/)[0];if(r.indexOf(b)==0&&r.match(/[^#]*/)[0]!=location.href.match(/[^#]*/)[0]&&history.length>1){history.back();return false}">← Tillbaka</a>'
     else:
         top = panel(c, 'Matematiska begrepp', 'Lär dig mattebegrepp och resonemangsord, testa dig själv och tävla i Mattequiz.', '',
-                    [('Startsida', 'index.html'), ('Matematiska begrepp', None)], ikon())
+                    [('Startsida', 'index.html'), ('Matematiska begrepp', None)])  # ingen ikon i sidhuvudet (Nikola 2026-11-24)
         mitt = '<div id="bg"></div><a class="knapp" href="index.html" onclick="var r=document.referrer,b=this.href.match(/.*[/]/)[0];if(r.indexOf(b)==0&&r.match(/[^#]*/)[0]!=location.href.match(/[^#]*/)[0]&&history.length>1){history.back();return false}">← Tillbaka</a>'
     return (top
             + f'<main><section><div class="wrap">{mitt}</div></section></main>'

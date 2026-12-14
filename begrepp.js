@@ -85,10 +85,27 @@
   const DELAR = {'potens / bas / exponent': ['potens', 'bas', 'exponent'], 'koordinatsystem / koordinataxlar / x-axel och y-axel / koordinat / origo': ['koordinatsystem / koordinater', 'x-axel och y-axel', 'origo']};
   // OMRADE: ord som finns i flera områden placeras i ett
   const OMRADE = {'enklaste form': 'tal', 'förkortning': 'tal', 'förlängning': 'tal'};
+  // Talrader (t.ex. 0,5 −0,6 0,9) får luft mellan talen och radbryts bara mellan tal (Nikola 2026-12-14)
+  const BIT = /(?:<img[^>]*>|<span class="frac">(?:<i>[^]*?<\/i>){2}<\/span>|[^\s<])+/g;
+  const TAL = /^[–−-]?(?:\d[\d,./\u00a0]*|π|…|<img[^>]*>|<span class="frac">(?:<i>[^]*?<\/i>){2}<\/span>)+$/;
+  const talrad = h => {
+    if (h.replace(BIT, '').trim()) return h;
+    const t = [];
+    for (const x of h.match(BIT) || []) {
+      const f = t[t.length - 1];
+      if (f && /^[–−-]$/.test(f)) t[t.length - 1] += x;  // ensamt minustecken hör till talet efter
+      else if (f && /^[–−-]?\d{1,3}$/.test(f) && /^\d{3}$/.test(x)) t[t.length - 1] += '\u00a0' + x;  // 2 108 är ett tal
+      else t.push(x);
+    }
+    return t.length >= 3 && t.every(x => TAL.test(x) && !/,$/.test(x) && !/class="foto"/.test(x)) ? `<span class="bk-talrad">${t.map(x => `<span>${x}</span>`).join('')}</span>` : h;
+  };
+  // "4,7 ≈ 5 5 är ett närmevärde" -> förklaringen på egen rad
+  const egenRad = h => h.replace(/(≈ \d+(?:,\d+)?) (?=\d+(?:,\d+)? är )/g, '$1<br>');
+  const luft = h => !h ? h : /<p>/.test(h) ? h.replace(/<p>([^]*?)<\/p>/g, (m, x) => `<p>${talrad(egenRad(x))}</p>`) : talrad(egenRad(h));
   const lagg = (b, ord) => {
     const id = ord.toLowerCase();
     if (NYCKEL[id]) { if (!NYCKEL[id].ak.includes(b.ak)) NYCKEL[id].ak.push(b.ak); NYCKEL[id].kaps.push(b.ak + ':' + b.kap); return; }
-    const o = {id, kaps: [b.ak + ':' + b.kap], ord, delar: ord.replace(/ \([^)]*\)$/, '').split(' / '), forkl: text(b.besk), forklHtml: b.besk, om: OMRADE[id] || b.om, ak: [b.ak], kap: `Åk ${b.ak} kap ${b.kap}`, bild: b.ex, exText: text(b.ex)};
+    const o = {id, kaps: [b.ak + ':' + b.kap], ord, delar: ord.replace(/ \([^)]*\)$/, '').split(' / '), forkl: text(b.besk), forklHtml: b.besk, om: OMRADE[id] || b.om, ak: [b.ak], kap: `Åk ${b.ak} kap ${b.kap}`, bild: luft(b.ex), exText: text(b.ex)};
     ORD.push(o); NYCKEL[id] = o;
   };
   const SENARE = [];
@@ -98,11 +115,11 @@
     lagg(b, NAMN[k] || b.ord);
   }
   for (const b of SENARE) for (const d of DELAR[b.ord.toLowerCase()]) if (NYCKEL[d]) lagg(b, NYCKEL[d].ord);
-  // Kompletterande begrepp ur Skolverkets ordlista (BG_SKV i begrepp-skolverket.js), utan årskurs och kapitel
+  // Kompletterande begrepp (BG_SKV i begrepp-skolverket.js), utan årskurs och kapitel. Etiketten 'Ur Skolverkets ordlista' borttagen 2026-12-14 (Nikola)
   for (const b of window.BG_SKV || []) {
     const id = b.ord.toLowerCase();
     if (NYCKEL[id]) continue;
-    const o = {id, kaps: [], ord: b.ord, delar: b.ord.replace(/ \([^)]*\)$/, '').split(' / '), forkl: text(b.besk), forklHtml: b.besk + '<span class="bk-skv">Ur Skolverkets ordlista</span>', om: b.om, ak: [], kap: 'Skolverket', bild: b.ex, exText: text(b.ex), skv: true};
+    const o = {id, kaps: [], ord: b.ord, delar: b.ord.replace(/ \([^)]*\)$/, '').split(' / '), forkl: text(b.besk), forklHtml: b.besk, om: b.om, ak: [], kap: 'Skolverket', bild: luft(b.ex.replace(/ &nbsp; (?!och)/g, '<br>')), exText: text(b.ex), skv: true};
     ORD.push(o); NYCKEL[id] = o;
   }
   ORD.sort((a, b) => a.ord.localeCompare(b.ord, 'sv'));  // bokstavsordning
