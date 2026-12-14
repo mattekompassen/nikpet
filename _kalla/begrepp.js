@@ -298,11 +298,14 @@
 <div class="bk-bak"><div class="bk-topp"><h4>${helord(k.ord)}</h4>${hogt(k.ord)}</div>${bak}</div></div></div>`;
   };
   const kyta = () => $('#bg-yta');
-  const khuvud = (rub, fr) => `<div class="bg-ovhuvud"><h3>${rub}</h3><span class="bg-poang">Rätt: ${KP.r} av ${KP.n}</span></div>${fr ? `<p class="bg-fraga">${fr}</p>` : ''}`;
+  const khuvud = (rub, fr, las) => `<div class="bg-ovhuvud"><h3>${rub}</h3><span class="bg-poang">Rätt: ${KP.r} av ${KP.n}</span></div>${fr ? `<p class="bg-fraga">${fr}${las ? `<button class="bg-hogt" type="button" data-tal="${esc(las)}" aria-label="Lyssna på frågan" title="Lyssna">${ik('hogt')}</button>` : ''}</p>` : ''}`;
+  // Uppläsning av svarsalternativ (Nikola 2026-12-14): högtalaren ligger i knappen men svarar inte
+  const altHogt = s => `<span class="bg-hogt" role="img" data-tal="${esc(s)}" aria-label="Lyssna" title="Lyssna">${ik('hogt')}</span>`;
   const kres = (txt, ok) => { const s = kyta().querySelector('.bg-res'); s.innerHTML = txt; s.className = 'bg-res ' + (ok ? 'ok' : 'fel'); const n = kyta().querySelector('.bg-nasta'); n.hidden = false; n.onclick = ova; n.focus(); };
   const kurval = () => KO.filter(k => !KF || k.g === KF);
   function kval(alt, ratt, efter) {
-    kyta().querySelectorAll('.bg-alt button').forEach(b => b.onclick = () => {
+    kyta().querySelectorAll('.bg-alt button').forEach(b => b.onclick = e => {
+      if (e.target.closest('.bg-hogt')) return;
       const r_ = +b.dataset.i === ratt; KP.n++; if (r_) KP.r++;
       kyta().querySelectorAll('.bg-alt button').forEach(x => { x.disabled = true; if (+x.dataset.i === ratt) x.classList.add('par'); });
       if (!r_) b.classList.add('fel');
@@ -315,7 +318,7 @@
     if (KTYP === 'fler') {
       const k = val(KO.filter(x => x.g === 'fler')), mat = Math.random() < .5, men = mat ? k.ms : k.vs;
       const re = new RegExp(ICKE + '(' + k.sok + ')' + SLUT, 'i');
-      kyta().innerHTML = khuvud('Vardag eller matte?', `”${markera(men, re)}”<br><small class="kk-fr">Vilken betydelse har ordet <b>${esc(k.ord)}</b> här?</small>`)
+      kyta().innerHTML = khuvud('Vardag eller matte?', `”${markera(men, re)}”<br><small class="kk-fr">Vilken betydelse har ordet <b>${esc(k.ord)}</b> här?</small>`, `${men} Vilken betydelse har ordet ${k.ord} här? Vardag eller matte?`)
         + `<div class="bg-alt"><button type="button" data-i="0">${ik('hus')} Vardag</button><button type="button" data-i="1">${ik('vinkel')} Matte</button></div>` + nasta();
       return kval(null, mat ? 1 : 0, r_ => `${r_ ? 'Rätt! ' : ''}<b>I vardagen:</b> ${esc(k.vardag)}<br><b>I matten:</b> ${esc(k.matte)}`);
     }
@@ -324,12 +327,12 @@
     const k = val(l), andra = blanda(l.filter(x => x !== k && x.g === k.g).length >= 3 ? l.filter(x => x !== k && x.g === k.g) : l.filter(x => x !== k)).slice(0, 3), alt = blanda([k, ...andra]);
     if (KTYP === 'lucka') {
       const borjan = /^\[|[.!?] \[/.test(k.ex), form = x => { const f = x.lucka; return borjan ? f[0].toUpperCase() + f.slice(1) : f.toLowerCase(); };
-      kyta().innerHTML = khuvud('Vilket ord passar?', esc(k.ex).replace(/\[[^\]]+\]/, '<span class="bg-lucka">?</span>'))
-        + `<div class="bg-alt">${alt.map((x, i) => `<button type="button" data-i="${i}">${esc(form(x))}</button>`).join('')}</div>` + nasta();
+      kyta().innerHTML = khuvud('Vilket ord passar?', esc(k.ex).replace(/\[[^\]]+\]/, '<span class="bg-lucka">?</span>'), k.ex.replace(/\[[^\]]+\]/, 'lucka'))
+        + `<div class="bg-alt med-hogt">${alt.map((x, i) => `<button type="button" data-i="${i}">${altHogt(form(x))}<span>${esc(form(x))}</span></button>`).join('')}</div>` + nasta();
       return kval(alt, alt.indexOf(k), r_ => { kyta().querySelector('.bg-lucka').textContent = form(k); return `${r_ ? 'Rätt! ' : `Det rätta ordet är <b>${esc(form(k))}</b>. `}<b>${esc(k.ord)}</b>: ${esc(k.forkl)}`; });
     }
-    kyta().innerHTML = khuvud('Vad betyder ordet?', `Vad betyder <b>${esc(k.ord)}</b>?`)
-      + `<div class="bg-alt kk-lang">${alt.map((x, i) => `<button type="button" data-i="${i}">${esc(x.forkl)}</button>`).join('')}</div>` + nasta();
+    kyta().innerHTML = khuvud('Vad betyder ordet?', `Vad betyder <b>${esc(k.ord)}</b>?`, `Vad betyder ${k.ord}?`)
+      + `<div class="bg-alt kk-lang med-hogt">${alt.map((x, i) => `<button type="button" data-i="${i}">${altHogt(x.forkl)}<span>${esc(x.forkl)}</span></button>`).join('')}</div>` + nasta();
     kval(alt, alt.indexOf(k), r_ => `${r_ ? 'Rätt! ' : `<b>${esc(k.ord)}</b>: ${esc(k.forkl)}<br>`}Exempel: ${exHtml(k)}`);
   }
   // ---------- Upplägg: steg 1 Vilka ord? -> steg 2 Läs korten / Öva ----------
