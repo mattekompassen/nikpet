@@ -144,7 +144,14 @@
   const fel = o => { if (o) { SVARA[o.id] = 2; spara(); } };
   const ratt = o => { if (o && SVARA[o.id]) { SVARA[o.id]--; if (SVARA[o.id] <= 0) delete SVARA[o.id]; spara(); } };
 
-  const tal = s => { try { const u = new SpeechSynthesisUtterance(s); u.lang = 'sv-SE'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
+  // En lucka (…) läses som en kort paus: delarna läses var för sig med 0,7 s tystnad emellan
+  let talNr = 0;
+  const tal = s => { try {
+    speechSynthesis.cancel(); const nr = ++talNr, delar = s.split('…').map(x => x.replace(/^[\s:,;]+/, '').trim());
+    const las = i => { if (nr !== talNr || i >= delar.length) return; if (!delar[i]) return setTimeout(() => las(i + 1), 700);
+      const u = new SpeechSynthesisUtterance(delar[i]); u.lang = 'sv-SE'; u.rate = .9; u.onend = () => setTimeout(() => las(i + 1), i + 1 < delar.length ? 700 : 0); speechSynthesis.speak(u); };
+    las(0);
+  } catch (e) {} };
   const hogt = s => `<button class="bg-hogt" type="button" data-tal="${esc(s)}" aria-label="Lyssna på ordet" title="Lyssna">${ik('hogt')}</button>`;
   el.addEventListener('click', e => { const b = e.target.closest('.bg-hogt'); if (b) { e.stopPropagation(); tal(b.dataset.tal); } });
 
@@ -300,6 +307,8 @@
   const kyta = () => $('#bg-yta');
   const khuvud = (rub, fr, las) => `<div class="bg-ovhuvud"><h3>${rub}</h3><span class="bg-poang">Rätt: ${KP.r} av ${KP.n}</span></div>${fr ? `<p class="bg-fraga">${fr}${las ? `<button class="bg-hogt" type="button" data-tal="${esc(las)}" aria-label="Lyssna på frågan" title="Lyssna">${ik('hogt')}</button>` : ''}</p>` : ''}`;
   // Uppläsning av svarsalternativ (Nikola 2026-12-14): högtalaren ligger i knappen men svarar inte
+  // Luckan läses som en kort paus (Nikola 2026-12-14: 'lucka' lät konstigt)
+  const lasTxt = h => text(h.replace(/<span class="bg-lucka">\?<\/span>/g, ' … ').replace(/<br>/g, ' ')).replace(/_{2,}/g, '…').replace(/[”"]/g, '');
   const altHogt = s => `<span class="bg-hogt" role="img" data-tal="${esc(s)}" aria-label="Lyssna" title="Lyssna">${ik('hogt')}</span>`;
   const kres = (txt, ok) => { const s = kyta().querySelector('.bg-res'); s.innerHTML = txt; s.className = 'bg-res ' + (ok ? 'ok' : 'fel'); const n = kyta().querySelector('.bg-nasta'); n.hidden = false; n.onclick = ova; n.focus(); };
   const kurval = () => KO.filter(k => !KF || k.g === KF);
@@ -327,7 +336,7 @@
     const k = val(l), andra = blanda(l.filter(x => x !== k && x.g === k.g).length >= 3 ? l.filter(x => x !== k && x.g === k.g) : l.filter(x => x !== k)).slice(0, 3), alt = blanda([k, ...andra]);
     if (KTYP === 'lucka') {
       const borjan = /^\[|[.!?] \[/.test(k.ex), form = x => { const f = x.lucka; return borjan ? f[0].toUpperCase() + f.slice(1) : f.toLowerCase(); };
-      kyta().innerHTML = khuvud('Vilket ord passar?', esc(k.ex).replace(/\[[^\]]+\]/, '<span class="bg-lucka">?</span>'), k.ex.replace(/\[[^\]]+\]/, 'lucka'))
+      kyta().innerHTML = khuvud('Vilket ord passar?', esc(k.ex).replace(/\[[^\]]+\]/, '<span class="bg-lucka">?</span>'), k.ex.replace(/\[[^\]]+\]/, '…'))
         + `<div class="bg-alt med-hogt">${alt.map((x, i) => `<button type="button" data-i="${i}">${altHogt(form(x))}<span>${esc(form(x))}</span></button>`).join('')}</div>` + nasta();
       return kval(alt, alt.indexOf(k), r_ => { kyta().querySelector('.bg-lucka').textContent = form(k); return `${r_ ? 'Rätt! ' : `Det rätta ordet är <b>${esc(form(k))}</b>. `}<b>${esc(k.ord)}</b>: ${esc(k.forkl)}`; });
     }
@@ -481,12 +490,13 @@
     function visa() {
       const f = T.fragor[T.nr], n = T.fragor.length;
       el.innerHTML = `<div class="bt-topp"><span><b>${esc(T.v.namn)}</b></span><span>Fråga ${T.nr + 1} av ${n}</span></div><div class="bt-bar"><i style="width:${T.nr / n * 100}%"></i></div>
-        <div class="bt-kort"><h3>${f.rub}</h3>${f.q ? `<p class="bg-fraga">${f.q}</p>` : ''}${f.bild ? `<div class="bt-bild">${f.bild}</div>` : ''}
-        <div class="bg-alt${f.lang ? ' kk-lang' : ''}${f.alt.length === 2 ? ' tva' : ''}">${f.alt.map((a, i) => `<button type="button" data-i="${i}">${a}</button>`).join('')}</div>
+        <div class="bt-kort"><h3>${f.rub}</h3>${f.q ? `<p class="bg-fraga">${f.q}<button class="bg-hogt" type="button" data-tal="${esc(lasTxt(f.q))}" aria-label="Lyssna på frågan" title="Lyssna">${ik('hogt')}</button></p>` : ''}${f.bild ? `<div class="bt-bild">${f.bild}</div>` : ''}
+        <div class="bg-alt med-hogt${f.lang ? ' kk-lang' : ''}${f.alt.length === 2 ? ' tva' : ''}">${f.alt.map((a, i) => `<button type="button" data-i="${i}">${altHogt(lasTxt(a))}<span>${a}</span></button>`).join('')}</div>
         <div class="bg-ovfot"><span class="bg-res" aria-live="polite"></span><button type="button" class="bg-nasta" hidden>${T.nr + 1 < n ? 'Nästa fråga →' : 'Se resultatet →'}</button></div></div>
         <button type="button" class="bt-avbryt">← Avbryt testet</button>`;
       el.querySelector('.bt-avbryt').onclick = valj;
-      el.querySelectorAll('.bg-alt button').forEach(b => b.onclick = () => {
+      el.querySelectorAll('.bg-alt button').forEach(b => b.onclick = e => {
+        if (e.target.closest('.bg-hogt')) return;
         const r_ = +b.dataset.i === f.ratt;
         el.querySelectorAll('.bg-alt button').forEach(x => { x.disabled = true; if (+x.dataset.i === f.ratt) x.classList.add('par'); });
         if (r_) T.ratt++; else { b.classList.add('fel'); T.missar.push(f.facit); }
