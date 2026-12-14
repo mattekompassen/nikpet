@@ -289,7 +289,7 @@
   const exHtml = k => esc(k.ex).replace(/\[([^\]]+)\]/g, '<mark>$1</mark>');
   let KF = '', KFLIK = 'kort', KTYP = '', KP = {r: 0, n: 0};
   const kkort = k => {
-    const g = KGM[k.g], bok = k.bok ? `<div class="kk-bok"><b>I ordlistan (${esc(k.bok.b.ord)}, åk ${k.bok.b.ak}):</b> ${markera(k.bok.m, k.re)}</div>` : '';
+    const g = KGM[k.g], bok = k.bok ? `<div class="kk-bok"><b>Så används ordet på kortet ${esc(k.bok.b.ord)}:</b> ${markera(k.bok.m, k.re)}</div>` : '';
     const bak = k.g === 'fler'
       ? `<p class="kk-v"><b>I vardagen:</b> ${esc(k.vardag)}</p><p class="kk-m"><b>I matten:</b> ${esc(k.matte)}</p>`
       : `<p>${esc(k.forkl)}</p><p class="kk-ex"><b>Exempel:</b> ${exHtml(k)}</p>${bok}`;
