@@ -69,10 +69,10 @@ body{font-family:Inter,system-ui,sans-serif;font-size:16px}h1,h2{font-family:Int
 .alt:has(svg){grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.alt label svg{max-width:260px!important;flex:1}
 </style></head><body><div class="wrap">
 <header><small>Redo för högstadiet? · Tal och huvudräkning från åk 6</small><h1>Hur säker är jag?<span id="nvrub"></span></h1>
-<p>Repetera tal och huvudräkning från åk 6 innan du börjar åk 7. Välj nivå E eller C. Först skattar du hur säker du är på varje mål. Sedan svarar du på en fråga per mål. Till sist ser du om din känsla stämde och vad du ska träna mer på. Inget sparas.</p></header>
+<p>Repetera tal och huvudräkning från åk 6 innan du börjar åk 7. Välj nivå 1 eller 2. Först skattar du hur säker du är på varje mål. Sedan svarar du på en fråga per mål. Till sist ser du om din känsla stämde och vad du ska träna mer på. Inget sparas.</p></header>
 <div class="steg"><span id="s1" class="akt">1 Skatta dig själv</span><span id="s2">2 Kontrollfrågor</span><span id="s3">3 Resultat</span></div>
 
-<section id="val" class="lval"><h2>Välj nivå</h2><p>Alla sju avsnitt finns med, 1.1–1.7. Börja med E om du är osäker. Du kan göra C efteråt.</p><div class="nivaer"><button data-n="E"><b>Nivå E</b><span>Grunderna: en fråga i taget, ett steg i taget.</span></button><button data-n="C"><b>Nivå C</b><span>Lite svårare: flera steg, byte av enheter och att förklara.</span></button></div></section>
+<section id="val" class="lval"><h2>Välj nivå</h2><p>Alla sju avsnitt finns med, 1.1–1.7. Börja med nivå 1 om du är osäker. Du kan göra nivå 2 efteråt.</p><div class="nivaer"><button data-n="E"><b>Nivå 1</b><span>Grunderna: en fråga i taget, ett steg i taget.</span></button><button data-n="C"><b>Nivå 2</b><span>Lite svårare: flera steg, byte av enheter och att förklara.</span></button></div></section>
 <section id="del1" class="dold"></section>
 <button class="huvudknapp dold" id="till2" disabled>Gå vidare till frågorna</button>
 <p class="info dold" id="kvar"></p>
@@ -126,7 +126,7 @@ function kommentar(s, r) {
 const UTMANA = "";
 const lnk = (u, t, ny) => u ? `<a href="${u}"${ny === false ? "" : ' target="_blank" rel="noopener"'}>${t}</a>` : `<b>${t}</b>`;
 function rek(a, ratt) {
-  if (ratt === a.mal.length) return NV === "E" ? `<b>Tips:</b> Du klarade allt i ${a.nr}. Prova nivå C när du är klar med alla avsnitt.` : `<b>Tips:</b> Snyggt! ${a.nr} ${a.namn} sitter. Du är redo för den delen av åk 7.`;
+  if (ratt === a.mal.length) return NV === "E" ? `<b>Tips:</b> Du klarade allt i ${a.nr}. Prova nivå 2 när du är klar med alla avsnitt.` : `<b>Tips:</b> Snyggt! ${a.nr} ${a.namn} sitter. Du är redo för den delen av åk 7.`;
   if (ratt === a.mal.length - 1) return `<b>Tips:</b> Läs förklaringen till frågan du missade och gör ${lnk(a.tb, "Tillbakablick " + a.nr)}. Träna sedan med ${lnk(a.ia, "Interaktiva uppgifter " + a.nr, false)}.`;
   return `<b>Tips:</b> Titta på ${lnk(a.lek, "lektionen " + a.nr + " " + a.namn)} och träna med ${lnk(a.ia, "Interaktiva uppgifter " + a.nr, false)}.`;
 }
@@ -182,7 +182,7 @@ document.getElementById("ratta").onclick = ratta;
 document.getElementById("om").onclick = () => { location.reload(); };
 document.querySelector(".nivaer").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
   NV = b.dataset.n; DATA = NIVA[NV]; tot = DATA.reduce((s, a) => s + a.mal.length, 0);
-  document.getElementById("nvrub").textContent = " · Nivå " + NV; document.title = "Hur säker är jag? Nivå " + NV + " · Tal och huvudräkning åk 6";
+  document.getElementById("nvrub").textContent = " · Nivå " + (NV === "E" ? 1 : 2); document.title = "Hur säker är jag? Nivå " + (NV === "E" ? 1 : 2) + " · Tal och huvudräkning åk 6";
   document.getElementById("val").classList.add("dold");
   ["del1", "till2", "kvar"].forEach(i => document.getElementById(i).classList.remove("dold"));
   del1(); window.scrollTo({ top: 0 }); });
