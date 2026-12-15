@@ -69,7 +69,7 @@ body{font-family:Inter,system-ui,sans-serif;font-size:16px}h1,h2{font-family:Int
 .alt:has(svg){grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.alt label svg{max-width:260px!important;flex:1}
 </style></head><body><div class="wrap">
 <header><small>Redo för högstadiet? · Geometri från åk 6</small><h1>Hur säker är jag?<span id="nvrub"></span></h1>
-<p>Repetera mellanstadiets geometri innan du börjar med geometrin i åk 7. Välj nivå E eller C. Först skattar du hur säker du är på varje mål. Sedan svarar du på en fråga per mål. Till sist ser du om din känsla stämde och vad du ska träna mer på. Inget sparas.</p></header>
+<p>Repetera geometri från åk 6 innan du börjar åk 7. Välj nivå E eller C. Först skattar du hur säker du är på varje mål. Sedan svarar du på en fråga per mål. Till sist ser du om din känsla stämde och vad du ska träna mer på. Inget sparas.</p></header>
 <div class="steg"><span id="s1" class="akt">1 Skatta dig själv</span><span id="s2">2 Kontrollfrågor</span><span id="s3">3 Resultat</span></div>
 
 <section id="val" class="lval"><h2>Välj nivå</h2><p>Alla sex avsnitt finns med, 4.1–4.6. Börja med E om du är osäker. Du kan göra C efteråt.</p><div class="nivaer"><button data-n="E"><b>Nivå E</b><span>Grunderna: en fråga i taget, ett steg i taget.</span></button><button data-n="C"><b>Nivå C</b><span>Lite svårare: flera steg, byte av enheter och att förklara.</span></button></div></section>
@@ -126,7 +126,7 @@ function kommentar(s, r) {
 const UTMANA = "";
 const lnk = (u, t, ny) => u ? `<a href="${u}"${ny === false ? "" : ' target="_blank" rel="noopener"'}>${t}</a>` : `<b>${t}</b>`;
 function rek(a, ratt) {
-  if (ratt === a.mal.length) return NV === "E" ? `<b>Tips:</b> Du klarade allt i ${a.nr}. Prova nivå C när du är klar med alla avsnitt.` : `<b>Tips:</b> Snyggt! ${a.nr} ${a.namn} sitter. Du är redo för den delen av geometrin i åk 7.`;
+  if (ratt === a.mal.length) return NV === "E" ? `<b>Tips:</b> Du klarade allt i ${a.nr}. Prova nivå C när du är klar med alla avsnitt.` : `<b>Tips:</b> Snyggt! ${a.nr} ${a.namn} sitter. Du är redo för den delen av åk 7.`;
   if (ratt === a.mal.length - 1) return `<b>Tips:</b> Läs förklaringen till frågan du missade och gör ${lnk(a.tb, "Tillbakablick " + a.nr)}. Träna sedan med ${lnk(a.ia, "Interaktiva uppgifter " + a.nr, false)}.`;
   return `<b>Tips:</b> Titta på ${lnk(a.lek, "lektionen " + a.nr + " " + a.namn)} och träna med ${lnk(a.ia, "Interaktiva uppgifter " + a.nr, false)}.`;
 }
