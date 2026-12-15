@@ -124,7 +124,7 @@ document.getElementById('dg-ratta').onclick=function(){
   AV.forEach(function(a){var p=per[a.n];if(!p)return;var k=p[0]==p[1]?'ok':(p[0]/p[1]<0.5?'mer':'lite');if(k!='ok')ova++;
     rader+='<div class="dg-rad"><span><b>'+a.nr+'</b>'+a.namn+'</span><i class="dg-tag '+k+'">'+(k=='ok'?'Du kan det här':(k=='lite'?'Öva lite':'Öva mer'))+'</i>'+(k!='ok'?a.l:'')+'</div>';});
   var r=document.getElementById('dg-res');
-  r.innerHTML='<div class="dg-poang"><b>'+ratt+' av '+D.length+'</b> rätt<br>'+(ova?'Repetera de avsnitt som är markerade nedan innan du börjar med geometrin i åk 7.':'Snyggt! Du är redo för geometrin i åk 7.')+'</div>'+felh+rader;
+  r.innerHTML='<div class="dg-poang"><b>'+ratt+' av '+D.length+'</b> rätt<br>'+(ova?'Repetera de avsnitt som är markerade nedan innan du börjar åk 7.':'Snyggt! Du är redo för det här i åk 7.')+'</div>'+felh+rader;
   r.querySelectorAll('.dg-gaa').forEach(function(b){b.onclick=function(){var el=document.querySelector('.dg-del[data-i="'+b.dataset.i+'"]');el.scrollIntoView({behavior:'smooth',block:'center'});var i=el.querySelector('input[type=text]');if(i)setTimeout(function(){i.focus({preventScroll:true});},400);};});
   r.style.display='block';r.scrollIntoView({behavior:'smooth'});
 };

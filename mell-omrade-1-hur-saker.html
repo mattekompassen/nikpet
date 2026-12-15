@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="icon" href="bilder/kompass-liten.png"><link rel="apple-touch-icon" href="bilder/appikon/ikon-180.png"><link rel="manifest" href="manifest.webmanifest"><title>Hur säker är jag? Redo för högstadiet? · Tal och huvudräkning från åk 6</title>
+<style>
+:root{--g:#1F4466;--gm:#3D6E9C;--gl:#D6E3F0;--gvl:#EEF3F9;--rod:#E07A5F;--gul:#E9B949;--txt:#292A28;--gra:#5F6368;--bg:#F4F3EF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Carlito,Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,var(--gm),var(--g));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:16px}
+header small{opacity:.85;font-weight:bold;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+header h1{margin:4px 0 6px;font-size:30px}
+header p{margin:0;opacity:.95}
+.steg{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.steg span{background:#fff;border:1.5px solid var(--gl);border-radius:99px;padding:5px 14px;font-size:14px;color:var(--gra)}
+.steg span.akt{background:var(--g);border-color:var(--g);color:#fff;font-weight:bold}
+.kort{background:#fff;border:1.5px solid var(--gl);border-left:7px solid var(--gm);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.kort h2{margin:0 0 8px;font-size:20px;color:var(--g)}
+.kort h2 b{background:var(--g);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px}
+.mrad{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--gvl);flex-wrap:wrap}
+.mrad:first-of-type{border-top:0}
+.mrad .t{flex:1 1 260px}
+.knappar{display:flex;gap:6px;flex-wrap:wrap}
+.knappar button{border:1.5px solid var(--gl);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:15px;cursor:pointer;color:var(--txt)}
+.knappar button:hover{border-color:var(--gm)}
+.knappar button.val[data-v="2"]{background:var(--g);border-color:var(--g);color:#fff}
+.knappar button.val[data-v="1"]{background:#E9B949;border-color:#C6962A;color:#292A28}
+.knappar button.val[data-v="0"]{background:#E07A5F;border-color:#B95E44;color:#fff}
+.fraga{padding:10px 0;border-top:1px solid var(--gvl)}
+.fraga:first-of-type{border-top:0}
+.fraga .q{font-weight:bold;margin-bottom:6px}
+.fraga .q i{font-weight:normal;color:var(--gra);font-size:14px;display:block}
+.alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}
+.alt label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--gl);border-radius:10px;padding:7px 10px;cursor:pointer;background:#fff}
+.alt label:hover{border-color:var(--gm)}
+.alt input{accent-color:var(--g);width:18px;height:18px}
+.alt label.ratt{border-color:#3B8B3B;background:#EAF5E6}
+.alt label.ratt::after{content:"✔";margin-left:auto;color:#3B8B3B;font-weight:bold}
+.alt label.fel::after{content:"✘";margin-left:auto;color:#C0392B;font-weight:bold}
+.alt label.fel{border-color:#C0392B;background:#FCEDE8}
+.fork{margin-top:6px;background:#FFF6DE;border-left:4px solid var(--gul);border-radius:8px;padding:6px 10px;font-size:15px;display:none}
+.visa .fork{display:block}
+.huvudknapp{display:block;margin:6px auto 22px;background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 26px;font:inherit;font-weight:bold;font-size:18px;cursor:pointer}
+.huvudknapp:disabled{background:#AEB3B0;cursor:not-allowed}
+.info{text-align:center;color:var(--gra);font-size:15px;margin-top:-8px;margin-bottom:18px}
+.dold{display:none}
+.summa{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.summa div{background:#fff;border:1.5px solid var(--gl);border-radius:14px;padding:12px;text-align:center}
+.summa b{display:block;font-size:30px;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:7px 6px;border-top:1px solid var(--gvl);text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;color:var(--gra);letter-spacing:.03em}
+.etk{display:inline-block;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:bold;white-space:nowrap}
+.e2{background:var(--gl);color:var(--g)}.e1{background:#FBEBC0;color:#7A5A10}.e0{background:#FADAD0;color:#8C3A22}
+.rek a{color:var(--g);font-weight:bold}
+.rek{margin-top:8px;background:var(--gvl);border-radius:10px;padding:8px 12px;font-size:15px}
+.rek b{color:var(--g)}
+.tillbaka{display:inline-block;margin:0 0 10px;color:var(--g);font-weight:bold;text-decoration:none;font-size:15px}
+footer a{color:var(--gra)}
+footer{text-align:center;color:var(--gra);font-size:13px;padding:10px 0 24px}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.08;margin:0 .12em}.br>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .18em}
+.bild{margin:6px 0 8px;overflow-x:auto}.bild table{width:auto;border:1.5px solid var(--gl)}.bild td,.bild th{border:1px solid var(--gl);text-align:center;padding:4px 12px}
+@media (max-width:520px){table{font-size:13.5px}td,th{padding:6px 3px}header h1{font-size:24px}.knappar button{padding:6px 8px;font-size:14px}}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px}h1,h2{font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.3px}.lval{background:#fff;border:1.5px solid var(--gl);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.lval h2{margin:0 0 4px;font-size:20px;color:var(--g)}.lval p{margin:0 0 12px;color:var(--gra);font-size:15px}
+.nivaer{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.nivaer button{text-align:left;border:2px solid var(--gl);background:#fff;border-radius:14px;padding:14px 16px;font:inherit;cursor:pointer;color:var(--txt)}
+.nivaer button:hover{border-color:var(--gm)}
+.nivaer button b{display:block;font-size:20px;color:var(--g);margin-bottom:2px}.nivaer button span{font-size:15px;color:var(--gra)}
+.alt:has(svg){grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.alt label svg{max-width:260px!important;flex:1}
+</style></head><body><div class="wrap">
+<header><small>Redo för högstadiet? · Tal och huvudräkning från åk 6</small><h1>Hur säker är jag?<span id="nvrub"></span></h1>
+<p>Repetera tal och huvudräkning från åk 6 innan du börjar åk 7. Välj nivå E eller C. Först skattar du hur säker du är på varje mål. Sedan svarar du på en fråga per mål. Till sist ser du om din känsla stämde och vad du ska träna mer på. Inget sparas.</p></header>
+<div class="steg"><span id="s1" class="akt">1 Skatta dig själv</span><span id="s2">2 Kontrollfrågor</span><span id="s3">3 Resultat</span></div>
+
+<section id="val" class="lval"><h2>Välj nivå</h2><p>Alla sju avsnitt finns med, 1.1–1.7. Börja med E om du är osäker. Du kan göra C efteråt.</p><div class="nivaer"><button data-n="E"><b>Nivå E</b><span>Grunderna: en fråga i taget, ett steg i taget.</span></button><button data-n="C"><b>Nivå C</b><span>Lite svårare: flera steg, byte av enheter och att förklara.</span></button></div></section>
+<section id="del1" class="dold"></section>
+<button class="huvudknapp dold" id="till2" disabled>Gå vidare till frågorna</button>
+<p class="info dold" id="kvar"></p>
+
+<section id="del2" class="dold"></section>
+<button class="huvudknapp dold" id="ratta">Rätta</button>
+
+<section id="del3" class="dold"></section>
+<button class="huvudknapp dold" id="om">Börja om</button>
+<footer>Mattekompassen</footer>
+</div>
+<script>
+const NIVA = {"E": [{"nr": "1.1", "namn": "Olika sorters tal", "mal": [{"mal": "Avgöra om ett tal är naturligt, helt eller negativt", "q": "Vilket tal är ett naturligt tal?", "alt": ["7", "−2", "3,5", "−10"], "fork": "Naturliga tal är 0, 1, 2, 3 och så vidare. De är inte negativa och har inga decimaler.", "bild": ""}, {"mal": "Räkna med negativa tal på en tallinje", "q": "Vilket tal ligger längst till vänster på tallinjen?", "alt": ["−8", "−3", "0", "2"], "fork": "Ju längre till vänster, desto mindre. −8 är mindre än −3, eftersom det ligger längre från 0 åt minushållet.", "bild": ""}, {"mal": "Jämföra och ordna tal med tecknen &lt; och &gt;", "q": "Vilket tecken passar i rutan? &nbsp; −5 ▢ −2", "alt": ["&lt;", "&gt;", "="], "fork": "−5 ligger till vänster om −2 på tallinjen. Därför är −5 mindre: −5 &lt; −2.", "bild": ""}], "lek": "https://drive.google.com/file/d/1bGvIAxYFJvsEmUkb_QsHCfxY_GmCfZ2J/view", "tb": "https://drive.google.com/file/d/1qREEqfxbtEdr8lnJiGa85rAPaMSBEbiv/view", "ia": "mell-uppgifter-1-1.html", "ts": ""}, {"nr": "1.2", "namn": "Platsvärde och decimaltal", "mal": [{"mal": "Säga vilket värde en siffra har i ett decimaltal", "q": "Vilket värde har siffran 7 i talet 3,72?", "alt": ["7 tiondelar", "7 hundradelar", "7 ental", "7 tiotal"], "fork": "Första siffran efter kommat är tiondelar. 7 står där, så den är värd 0,7.", "bild": ""}, {"mal": "Skriva tiondelar och hundradelar som decimaltal", "q": "Skriv 4 hela och 3 tiondelar som decimaltal.", "alt": ["4,3", "4,03", "43", "0,43"], "fork": "Hela före kommat, tiondelar direkt efter: 4,3.", "bild": ""}, {"mal": "Ordna decimaltal efter storlek", "q": "Vilket tal är störst?", "alt": ["0,8", "0,75", "0,09", "0,709"], "fork": "Jämför tiondelarna först: 0,8 har 8 tiondelar, de andra har 7 eller 0. Fler siffror betyder inte större tal.", "bild": ""}], "lek": "https://drive.google.com/file/d/1_n_KPHhOYz6CiOx3qkE7YIowJ2_AO8WZ/view", "tb": "https://drive.google.com/file/d/1PWfq1jW4modEq_Pdurc5DPcJPkjC3zxk/view", "ia": "mell-uppgifter-1-2.html", "ts": ""}, {"nr": "1.3", "namn": "Addition och subtraktion med decimaltal", "mal": [{"mal": "Addera decimaltal", "q": "Räkna ut 2,6 + 4,3.", "alt": ["6,9", "6,8", "7,9", "69"], "fork": "Tiondelar för sig och hela för sig: 0,6 + 0,3 = 0,9 och 2 + 4 = 6. Svar: 6,9.", "bild": ""}, {"mal": "Subtrahera decimaltal", "q": "Räkna ut 8,5 − 3,2.", "alt": ["5,3", "5,7", "11,7", "5,03"], "fork": "8 − 3 = 5 och 0,5 − 0,2 = 0,3. Svar: 5,3.", "bild": ""}, {"mal": "Lösa en vardagsuppgift med pengar i decimalform", "q": "En penna kostar 12,50 kr och ett sudd kostar 6,50 kr. Vad kostar de tillsammans?", "alt": ["19 kr", "18 kr", "18,100 kr", "6 kr"], "fork": "12,50 + 6,50 = 19,00. Femtio öre plus femtio öre blir en krona.", "bild": ""}], "lek": "https://drive.google.com/file/d/1nG44Loh3V-0xZrGs89jRcEUszIB3QDSG/view", "tb": "https://drive.google.com/file/d/1dXc-AFxBh7Uh9jRtX-MvmRtUbLhjVKPJ/view", "ia": "mell-uppgifter-1-3.html", "ts": ""}, {"nr": "1.4", "namn": "Multiplikation och division med 10, 100 och 1 000", "mal": [{"mal": "Multiplicera med 10, 100 och 1 000", "q": "Räkna ut 3,6 · 10.", "alt": ["36", "360", "0,36", "3,60"], "fork": "Gånger 10 gör talet tio gånger större. Siffrorna flyttas ett steg åt vänster: 36.", "bild": ""}, {"mal": "Dividera med 10, 100 och 1 000", "q": "Räkna ut 450 / 100.", "alt": ["4,5", "45", "45 000", "0,45"], "fork": "Delat med 100 gör talet hundra gånger mindre. Siffrorna flyttas två steg åt höger: 4,5.", "bild": ""}, {"mal": "Förklara hur siffrorna flyttas när du multiplicerar eller dividerar med 10, 100 och 1 000", "q": "Hur flyttas siffrorna när du multiplicerar ett tal med 100?", "alt": ["två steg åt vänster", "två steg åt höger", "ett steg åt vänster", "de flyttas inte"], "fork": "Talet blir större, så siffrorna flyttas åt vänster, ett steg för varje nolla i 100. 2,5 · 100 = 250.", "bild": ""}], "lek": "https://drive.google.com/file/d/18lKRi2rkf17FURtiMnbbFjZ8TXY0_mSE/view", "tb": "https://drive.google.com/file/d/1z3zlTLppZNhmHshFBE6Wrre9ldoE_wFL/view", "ia": "mell-uppgifter-1-4.html", "ts": ""}, {"nr": "1.5", "namn": "Multiplikation med decimaltal", "mal": [{"mal": "Multiplicera ett decimaltal med ett heltal", "q": "Räkna ut 4 · 2,3.", "alt": ["9,2", "8,12", "92", "8,3"], "fork": "4 · 2 = 8 och 4 · 0,3 = 1,2. Tillsammans 9,2.", "bild": ""}, {"mal": "Multiplicera två decimaltal", "q": "Räkna ut 0,5 · 6.", "alt": ["3", "30", "0,3", "6,5"], "fork": "0,5 är en halv. Hälften av 6 är 3.", "bild": ""}, {"mal": "Göra ett överslag för att se om svaret är rimligt", "q": "Vilket tal är ett bra överslag för 5 · 9,8?", "alt": ["50", "5", "500", "45"], "fork": "9,8 är nästan 10. 5 · 10 = 50, så svaret är lite mindre än 50.", "bild": ""}], "lek": "https://drive.google.com/file/d/1h1LbFKLY7ER40rLoEQvyI_RiNE1Dy2mv/view", "tb": "https://drive.google.com/file/d/1t4tHe7_Zvq9IZjd7yd9bslcGy4fpgaFd/view", "ia": "mell-uppgifter-1-5.html", "ts": ""}, {"nr": "1.6", "namn": "Division med decimaltal", "mal": [{"mal": "Dividera ett decimaltal med ett heltal", "q": "Räkna ut 8,4 / 2.", "alt": ["4,2", "4,02", "16,8", "42"], "fork": "Halva 8 är 4 och halva 0,4 är 0,2. Svar: 4,2.", "bild": ""}, {"mal": "Dividera så att svaret blir ett decimaltal", "q": "Räkna ut 9 / 2.", "alt": ["4,5", "4,1", "4", "18"], "fork": "9 / 2 = 4 och 1 kvar. Den resten delas också: 1 / 2 = 0,5. Svar: 4,5.", "bild": ""}, {"mal": "Lösa en vardagsuppgift med division", "q": "Fyra kompisar delar 30 kr lika. Hur mycket får var och en?", "alt": ["7,50 kr", "7 kr", "7,20 kr", "8 kr"], "fork": "30 / 4 = 7 och 2 kr kvar. 2 kr / 4 = 0,50 kr. Var och en får 7,50 kr.", "bild": ""}], "lek": "https://drive.google.com/file/d/1skS8eP7FweBbZCDtc1MSAEt4g1ds7IDw/view", "tb": "https://drive.google.com/file/d/10pqXGL4gijdYQns9pY5YGN0aLnNcoVRL/view", "ia": "mell-uppgifter-1-6.html", "ts": ""}, {"nr": "1.7", "namn": "Räkna med stora tal", "mal": [{"mal": "Multiplicera tal som slutar på noll", "q": "Räkna ut 40 · 30.", "alt": ["1 200", "120", "12 000", "70"], "fork": "4 · 3 = 12. Lägg till de två nollorna: 1 200.", "bild": ""}, {"mal": "Dividera tal som slutar på noll", "q": "Räkna ut 6 000 / 3.", "alt": ["2 000", "200", "20 000", "18 000"], "fork": "6 tusen delat med 3 är 2 tusen.", "bild": ""}, {"mal": "Avrunda och göra överslag med stora tal", "q": "Avrunda 4 678 till närmaste hundratal.", "alt": ["4 700", "4 600", "5 000", "4 680"], "fork": "Titta på tiotalssiffran: 7 är 5 eller mer, så hundratalet avrundas uppåt till 4 700.", "bild": ""}], "lek": "https://drive.google.com/file/d/1TFV_0HEzjAKx9tPzLftyYhlIvlBz3uiW/view", "tb": "https://drive.google.com/file/d/1z9pMTDo8GKOuzaA1Zxrt88wYIOXSee2e/view", "ia": "mell-uppgifter-1-7.html", "ts": ""}], "C": [{"nr": "1.1", "namn": "Olika sorters tal", "mal": [{"mal": "Avgöra om ett tal är naturligt, helt eller negativt", "q": "Vilket påstående är sant?", "alt": ["Alla naturliga tal är hela tal.", "Alla hela tal är naturliga tal.", "−4 är ett naturligt tal.", "0 är ett negativt tal."], "fork": "Hela tal är …, −2, −1, 0, 1, 2, … De naturliga talen 0, 1, 2, … finns alla med där. Men de negativa hela talen är inte naturliga.", "bild": ""}, {"mal": "Räkna med negativa tal på en tallinje", "q": "Temperaturen är −6 °C och sjunker 5 grader. Vad blir temperaturen?", "alt": ["−11 °C", "−1 °C", "1 °C", "11 °C"], "fork": "Sjunker betyder att du går åt vänster på tallinjen: 5 steg från −6 hamnar på −11.", "bild": ""}, {"mal": "Jämföra och ordna tal med tecknen &lt; och &gt;", "q": "Vilken ordning är från minst till störst?", "alt": ["−9, −4, 0, 3", "−4, −9, 0, 3", "0, −4, −9, 3", "3, 0, −4, −9"], "fork": "Det negativa talet som ligger längst från 0 är minst. −9 är mindre än −4.", "bild": ""}], "lek": "https://drive.google.com/file/d/1bGvIAxYFJvsEmUkb_QsHCfxY_GmCfZ2J/view", "tb": "https://drive.google.com/file/d/1qREEqfxbtEdr8lnJiGa85rAPaMSBEbiv/view", "ia": "mell-uppgifter-1-1.html", "ts": ""}, {"nr": "1.2", "namn": "Platsvärde och decimaltal", "mal": [{"mal": "Säga vilket värde en siffra har i ett decimaltal", "q": "Vilket värde har siffran 5 i talet 12,045?", "alt": ["5 tusendelar", "5 hundradelar", "5 tiondelar", "5 ental"], "fork": "Efter kommat kommer tiondelar, hundradelar och tusendelar. 5 står på tredje platsen: 0,005.", "bild": ""}, {"mal": "Skriva tiondelar och hundradelar som decimaltal", "q": "Skriv 37 hundradelar som decimaltal.", "alt": ["0,37", "3,7", "0,037", "37,00"], "fork": "En hundradel är 0,01. 37 hundradelar är 0,37.", "bild": ""}, {"mal": "Ordna decimaltal efter storlek", "q": "Vilket tal ligger mitt emellan 0,4 och 0,5?", "alt": ["0,45", "0,9", "0,41", "0,405"], "fork": "Skriv 0,4 = 0,40 och 0,5 = 0,50. Mitt emellan 40 och 50 hundradelar ligger 45 hundradelar, alltså 0,45.", "bild": ""}], "lek": "https://drive.google.com/file/d/1_n_KPHhOYz6CiOx3qkE7YIowJ2_AO8WZ/view", "tb": "https://drive.google.com/file/d/1PWfq1jW4modEq_Pdurc5DPcJPkjC3zxk/view", "ia": "mell-uppgifter-1-2.html", "ts": ""}, {"nr": "1.3", "namn": "Addition och subtraktion med decimaltal", "mal": [{"mal": "Addera decimaltal", "q": "Räkna ut 4,75 + 2,6.", "alt": ["7,35", "4,81", "6,81", "7,135"], "fork": "Skriv 2,6 som 2,60, så att hundradelar står under hundradelar: 4,75 + 2,60 = 7,35.", "bild": ""}, {"mal": "Subtrahera decimaltal", "q": "Räkna ut 7 − 2,45.", "alt": ["4,55", "5,45", "5,65", "4,45"], "fork": "Skriv 7 som 7,00: 7,00 − 2,45 = 4,55. Kontroll: 4,55 + 2,45 = 7.", "bild": ""}, {"mal": "Lösa en vardagsuppgift med pengar i decimalform", "q": "Du har 100 kr och köper två saker för 23,90 kr och 38,75 kr. Hur mycket har du kvar?", "alt": ["37,35 kr", "62,65 kr", "38,35 kr", "37,25 kr"], "fork": "Först 23,90 + 38,75 = 62,65 kr. Sedan 100 − 62,65 = 37,35 kr.", "bild": ""}], "lek": "https://drive.google.com/file/d/1nG44Loh3V-0xZrGs89jRcEUszIB3QDSG/view", "tb": "https://drive.google.com/file/d/1dXc-AFxBh7Uh9jRtX-MvmRtUbLhjVKPJ/view", "ia": "mell-uppgifter-1-3.html", "ts": ""}, {"nr": "1.4", "namn": "Multiplikation och division med 10, 100 och 1 000", "mal": [{"mal": "Multiplicera med 10, 100 och 1 000", "q": "Räkna ut 0,07 · 1 000.", "alt": ["70", "7", "700", "0,07000"], "fork": "Gånger 1 000 flyttar siffrorna tre steg åt vänster: 0,07 → 0,7 → 7 → 70.", "bild": ""}, {"mal": "Dividera med 10, 100 och 1 000", "q": "Räkna ut 5,2 / 1 000.", "alt": ["0,0052", "0,052", "5 200", "0,52"], "fork": "Delat med 1 000 flyttar siffrorna tre steg åt höger: 5,2 → 0,52 → 0,052 → 0,0052.", "bild": ""}, {"mal": "Förklara hur siffrorna flyttas när du multiplicerar eller dividerar med 10, 100 och 1 000", "q": "Vilket tal ska stå i rutan? &nbsp; 2,4 · ▢ = 2 400", "alt": ["1 000", "100", "10", "10 000"], "fork": "Från 2,4 till 2 400 har siffrorna flyttats tre steg åt vänster. Det betyder gånger 1 000.", "bild": ""}], "lek": "https://drive.google.com/file/d/18lKRi2rkf17FURtiMnbbFjZ8TXY0_mSE/view", "tb": "https://drive.google.com/file/d/1z3zlTLppZNhmHshFBE6Wrre9ldoE_wFL/view", "ia": "mell-uppgifter-1-4.html", "ts": ""}, {"nr": "1.5", "namn": "Multiplikation med decimaltal", "mal": [{"mal": "Multiplicera ett decimaltal med ett heltal", "q": "Räkna ut 0,4 · 0,3.", "alt": ["0,12", "1,2", "0,7", "0,012"], "fork": "4 · 3 = 12. Faktorerna har en decimal var, alltså två decimaler tillsammans: 0,12.", "bild": ""}, {"mal": "Multiplicera två decimaltal", "q": "Räkna ut 2,5 · 1,2.", "alt": ["3", "2,7", "30", "0,3"], "fork": "25 · 12 = 300. Två decimaler: 3,00 = 3. Kontroll: 2,5 · 1 = 2,5 och 2,5 · 0,2 = 0,5, tillsammans 3.", "bild": ""}, {"mal": "Göra ett överslag för att se om svaret är rimligt", "q": "Vilket svar på 19,8 · 4,1 är rimligt?", "alt": ["81,18", "8,118", "811,8", "23,9"], "fork": "Överslag: 20 · 4 = 80. Bara 81,18 ligger nära 80. 23,9 är summan, inte produkten.", "bild": ""}], "lek": "https://drive.google.com/file/d/1h1LbFKLY7ER40rLoEQvyI_RiNE1Dy2mv/view", "tb": "https://drive.google.com/file/d/1t4tHe7_Zvq9IZjd7yd9bslcGy4fpgaFd/view", "ia": "mell-uppgifter-1-5.html", "ts": ""}, {"nr": "1.6", "namn": "Division med decimaltal", "mal": [{"mal": "Dividera ett decimaltal med ett heltal", "q": "Räkna ut 7,5 / 3.", "alt": ["2,5", "25", "2,05", "22,5"], "fork": "7,5 / 3: 6 / 3 = 2 och 1,5 / 3 = 0,5. Svar: 2,5.", "bild": ""}, {"mal": "Dividera så att svaret blir ett decimaltal", "q": "Hur många halvlitersflaskor kan du fylla med 6 liter saft?", "alt": ["12", "3", "6,5", "30"], "fork": "Det går två halvlitrar på varje liter: 6 / 0,5 = 12.", "bild": ""}, {"mal": "Lösa en vardagsuppgift med division", "q": "En bräda som är 2,4 m lång sågas i 4 lika långa delar. Hur lång blir varje del?", "alt": ["0,6 m", "6 m", "0,06 m", "9,6 m"], "fork": "2,4 / 4 = 0,6 m. Kontroll: 4 · 0,6 = 2,4.", "bild": ""}], "lek": "https://drive.google.com/file/d/1skS8eP7FweBbZCDtc1MSAEt4g1ds7IDw/view", "tb": "https://drive.google.com/file/d/10pqXGL4gijdYQns9pY5YGN0aLnNcoVRL/view", "ia": "mell-uppgifter-1-6.html", "ts": ""}, {"nr": "1.7", "namn": "Räkna med stora tal", "mal": [{"mal": "Multiplicera tal som slutar på noll", "q": "Räkna ut 300 · 4 000.", "alt": ["1 200 000", "120 000", "12 000 000", "7 000"], "fork": "3 · 4 = 12. Lägg till alla fem nollor: 1 200 000.", "bild": ""}, {"mal": "Dividera tal som slutar på noll", "q": "Räkna ut 48 000 / 60.", "alt": ["800", "80", "8 000", "2 880 000"], "fork": "Stryk en nolla i båda talen: 4 800 / 6 = 800.", "bild": ""}, {"mal": "Avrunda och göra överslag med stora tal", "q": "Vilket är det bästa överslaget för 298 · 41?", "alt": ["ungefär 12 000", "ungefär 1 200", "ungefär 120 000", "ungefär 340"], "fork": "298 är nästan 300 och 41 är nästan 40. 300 · 40 = 12 000.", "bild": ""}], "lek": "https://drive.google.com/file/d/1TFV_0HEzjAKx9tPzLftyYhlIvlBz3uiW/view", "tb": "https://drive.google.com/file/d/1z9pMTDo8GKOuzaA1Zxrt88wYIOXSee2e/view", "ia": "mell-uppgifter-1-7.html", "ts": ""}]}; let DATA = [], NV = '';
+const SK = ["Osäker", "Ganska säker", "Säker"];
+const skatt = {}, svar = {}, ordning = {};
+const id = (a, m) => a + "-" + m;
+let tot = DATA.reduce((s, a) => s + a.mal.length, 0);
+function blanda(n) { const r = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+
+function del1() {
+  document.getElementById("del1").innerHTML = DATA.map(a => `<div class="kort"><h2><b>${a.nr}</b>${a.namn}</h2>` +
+    a.mal.map((m, i) => `<div class="mrad"><div class="t">Jag kan ${m.mal.charAt(0).toLowerCase() + m.mal.slice(1)}.</div>
+      <div class="knappar" data-k="${id(a.nr, i)}">${[2, 1, 0].map(v => `<button data-v="${v}">${SK[v]}</button>`).join("")}</div></div>`).join("") + `</div>`).join("");
+  document.querySelectorAll(".knappar").forEach(k => k.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    k.querySelectorAll("button").forEach(x => x.classList.remove("val")); b.classList.add("val");
+    skatt[k.dataset.k] = +b.dataset.v; kollaDel1();
+  }));
+  kollaDel1();
+}
+function kollaDel1() {
+  const n = Object.keys(skatt).length;
+  document.getElementById("till2").disabled = n < tot;
+  document.getElementById("kvar").textContent = n < tot ? `Du har skattat ${n} av ${tot} mål.` : "Bra! Nu kan du gå vidare.";
+}
+function del2() {
+  document.getElementById("del2").innerHTML = DATA.map(a => `<div class="kort"><h2><b>${a.nr}</b>${a.namn}</h2>` +
+    a.mal.map((m, i) => { const k = id(a.nr, i); ordning[k] = blanda(m.alt.length);
+      return `<div class="fraga" id="f-${k}"><div class="q">${m.q}<i>Mål: ${m.mal}</i></div>${m.bild ? `<div class="bild">${m.bild}</div>` : ""}
+      <div class="alt">${ordning[k].map(j => `<label data-j="${j}"><input type="radio" name="${k}" value="${j}"><span>${m.alt[j]}</span></label>`).join("")}</div>
+      <div class="fork">${m.fork}</div></div>`; }).join("") + `</div>`).join("");
+  document.querySelectorAll("#del2 input").forEach(inp => inp.addEventListener("change", () => { svar[inp.name] = +inp.value; }));
+}
+function kommentar(s, r) {
+  if (r && s === 2) return "Du kan det, och du visste det. Bra koll!";
+  if (r) return "Rätt! Du kan mer än du trodde.";
+  if (s === 2) return "Här trodde du att du kunde. Läs förklaringen och repetera avsnittet.";
+  if (s === 1) return "Du var lite osäker, och det här behöver du repetera.";
+  return "Du kände rätt: det här behöver du repetera.";
+}
+const UTMANA = "";
+const lnk = (u, t, ny) => u ? `<a href="${u}"${ny === false ? "" : ' target="_blank" rel="noopener"'}>${t}</a>` : `<b>${t}</b>`;
+function rek(a, ratt) {
+  if (ratt === a.mal.length) return NV === "E" ? `<b>Tips:</b> Du klarade allt i ${a.nr}. Prova nivå C när du är klar med alla avsnitt.` : `<b>Tips:</b> Snyggt! ${a.nr} ${a.namn} sitter. Du är redo för den delen av åk 7.`;
+  if (ratt === a.mal.length - 1) return `<b>Tips:</b> Läs förklaringen till frågan du missade och gör ${lnk(a.tb, "Tillbakablick " + a.nr)}. Träna sedan med ${lnk(a.ia, "Interaktiva uppgifter " + a.nr, false)}.`;
+  return `<b>Tips:</b> Titta på ${lnk(a.lek, "lektionen " + a.nr + " " + a.namn)} och träna med ${lnk(a.ia, "Interaktiva uppgifter " + a.nr, false)}.`;
+}
+function ratta() {
+  const obes = DATA.flatMap(a => a.mal.map((m, i) => id(a.nr, i))).filter(k => !(k in svar));
+  if (obes.length && !confirmFri(obes.length)) return;
+  let rattTot = 0, stamde = 0, merAn = 0, trodde = 0;
+  let html = "";
+  DATA.forEach(a => {
+    let ratt = 0, rader = "";
+    a.mal.forEach((m, i) => {
+      const k = id(a.nr, i), r = svar[k] === 0, s = skatt[k];
+      if (r) { ratt++; rattTot++; }
+      if ((r && s === 2) || (!r && s === 0)) stamde++;
+      if (r && s < 2) merAn++;
+      if (!r && s === 2) trodde++;
+      rader += `<tr><td>${m.mal}</td><td><span class="etk e${s}">${SK[s]}</span></td><td>${r ? "✔ Rätt" : "✘ Fel"}</td><td>${kommentar(s, r)}</td></tr>`;
+      const f = document.getElementById("f-" + k); f.classList.add("visa");
+      f.querySelectorAll("label").forEach(l => { const j = +l.dataset.j; if (j === 0) l.classList.add("ratt"); else if (svar[k] === j) l.classList.add("fel"); });
+      f.querySelectorAll("input").forEach(x => x.disabled = true);
+    });
+    html += `<div class="kort"><h2><b>${a.nr}</b>${a.namn} · ${ratt} av ${a.mal.length} rätt</h2>
+      <table><tr><th>Mål</th><th>Din känsla</th><th>Svar</th><th>Kommentar</th></tr>${rader}</table><div class="rek">${rek(a, ratt)}</div></div>`;
+  });
+  document.getElementById("del3").innerHTML = `<div class="summa">
+    <div><b>${rattTot} / ${tot}</b>rätt svar</div><div><b>${stamde}</b>gånger stämde din känsla</div>
+    <div><b>${merAn}</b>gånger kunde du mer än du trodde</div><div><b>${trodde}</b>gånger trodde du att du kunde</div></div>
+    <p class="info" style="margin-top:0">Rätt och fel syns också vid frågorna längre ned, med en förklaring.</p>` + html;
+  visa(3);
+}
+function confirmFri(n) {
+  const el = document.getElementById("kvarFr");
+  if (el) { el.remove(); return true; }
+  const p = document.createElement("p"); p.id = "kvarFr"; p.className = "info";
+  p.textContent = `Du har ${n} fråga(or) kvar. Tryck på Rätta en gång till om du vill rätta ändå.`;
+  document.getElementById("ratta").after(p); return false;
+}
+function visa(n) {
+  ["s1", "s2", "s3"].forEach((s, i) => document.getElementById(s).classList.toggle("akt", i === n - 1));
+  document.getElementById("del1").classList.toggle("dold", n !== 1);
+  document.getElementById("till2").classList.toggle("dold", n !== 1);
+  document.getElementById("kvar").classList.toggle("dold", n !== 1);
+  document.getElementById("del2").classList.toggle("dold", n === 1);
+  document.getElementById("ratta").classList.toggle("dold", n !== 2);
+  document.getElementById("del3").classList.toggle("dold", n !== 3);
+  document.getElementById("om").classList.toggle("dold", n !== 3);
+  const fr = document.getElementById("kvarFr"); if (fr && n !== 2) fr.remove();
+  if (n === 3) document.getElementById("del2").before(document.getElementById("del3"));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.getElementById("till2").onclick = () => { del2(); visa(2); };
+document.getElementById("ratta").onclick = ratta;
+document.getElementById("om").onclick = () => { location.reload(); };
+document.querySelector(".nivaer").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  NV = b.dataset.n; DATA = NIVA[NV]; tot = DATA.reduce((s, a) => s + a.mal.length, 0);
+  document.getElementById("nvrub").textContent = " · Nivå " + NV; document.title = "Hur säker är jag? Nivå " + NV + " · Tal och huvudräkning åk 6";
+  document.getElementById("val").classList.add("dold");
+  ["del1", "till2", "kvar"].forEach(i => document.getElementById(i).classList.remove("dold"));
+  del1(); window.scrollTo({ top: 0 }); });
+</script></body></html>
