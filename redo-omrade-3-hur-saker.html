@@ -186,4 +186,5 @@ document.querySelector(".nivaer").addEventListener("click", e => { const b = e.t
   document.getElementById("val").classList.add("dold");
   ["del1", "till2", "kvar"].forEach(i => document.getElementById(i).classList.remove("dold"));
   del1(); window.scrollTo({ top: 0 }); });
+{ const h = location.hash.match(/^#niva([12])$/); if (h) document.querySelector('.nivaer button[data-n="' + (h[1] === "1" ? "E" : "C") + '"]').click(); }
 </script></body></html>
