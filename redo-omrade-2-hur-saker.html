@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="icon" href="bilder/kompass-liten.png"><link rel="apple-touch-icon" href="bilder/appikon/ikon-180.png"><link rel="manifest" href="manifest.webmanifest"><title>Hur säker är jag? Högstadiets grunder · Område 2 Enheter</title>
+<style>
+:root{--g:#1F4466;--gm:#3D6E9C;--gl:#D6E3F0;--gvl:#EEF3F9;--rod:#E07A5F;--gul:#E9B949;--txt:#292A28;--gra:#5F6368;--bg:#F4F3EF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Carlito,Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,var(--gm),var(--g));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:16px}
+header small{opacity:.85;font-weight:bold;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+header h1{margin:4px 0 6px;font-size:30px}
+header p{margin:0;opacity:.95}
+.steg{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.steg span{background:#fff;border:1.5px solid var(--gl);border-radius:99px;padding:5px 14px;font-size:14px;color:var(--gra)}
+.steg span.akt{background:var(--g);border-color:var(--g);color:#fff;font-weight:bold}
+.kort{background:#fff;border:1.5px solid var(--gl);border-left:7px solid var(--gm);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.kort h2{margin:0 0 8px;font-size:20px;color:var(--g)}
+.kort h2 b{background:var(--g);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px}
+.mrad{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--gvl);flex-wrap:wrap}
+.mrad:first-of-type{border-top:0}
+.mrad .t{flex:1 1 260px}
+.knappar{display:flex;gap:6px;flex-wrap:wrap}
+.knappar button{border:1.5px solid var(--gl);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:15px;cursor:pointer;color:var(--txt)}
+.knappar button:hover{border-color:var(--gm)}
+.knappar button.val[data-v="2"]{background:var(--g);border-color:var(--g);color:#fff}
+.knappar button.val[data-v="1"]{background:#E9B949;border-color:#C6962A;color:#292A28}
+.knappar button.val[data-v="0"]{background:#E07A5F;border-color:#B95E44;color:#fff}
+.fraga{padding:10px 0;border-top:1px solid var(--gvl)}
+.fraga:first-of-type{border-top:0}
+.fraga .q{font-weight:bold;margin-bottom:6px}
+.fraga .q i{font-weight:normal;color:var(--gra);font-size:14px;display:block}
+.alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}
+.alt label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--gl);border-radius:10px;padding:7px 10px;cursor:pointer;background:#fff}
+.alt label:hover{border-color:var(--gm)}
+.alt input{accent-color:var(--g);width:18px;height:18px}
+.alt label.ratt{border-color:#3B8B3B;background:#EAF5E6}
+.alt label.ratt::after{content:"✔";margin-left:auto;color:#3B8B3B;font-weight:bold}
+.alt label.fel::after{content:"✘";margin-left:auto;color:#C0392B;font-weight:bold}
+.alt label.fel{border-color:#C0392B;background:#FCEDE8}
+.fork{margin-top:6px;background:#FFF6DE;border-left:4px solid var(--gul);border-radius:8px;padding:6px 10px;font-size:15px;display:none}
+.visa .fork{display:block}
+.huvudknapp{display:block;margin:6px auto 22px;background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 26px;font:inherit;font-weight:bold;font-size:18px;cursor:pointer}
+.huvudknapp:disabled{background:#AEB3B0;cursor:not-allowed}
+.info{text-align:center;color:var(--gra);font-size:15px;margin-top:-8px;margin-bottom:18px}
+.dold{display:none}
+.summa{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.summa div{background:#fff;border:1.5px solid var(--gl);border-radius:14px;padding:12px;text-align:center}
+.summa b{display:block;font-size:30px;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:7px 6px;border-top:1px solid var(--gvl);text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;color:var(--gra);letter-spacing:.03em}
+.etk{display:inline-block;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:bold;white-space:nowrap}
+.e2{background:var(--gl);color:var(--g)}.e1{background:#FBEBC0;color:#7A5A10}.e0{background:#FADAD0;color:#8C3A22}
+.rek a{color:var(--g);font-weight:bold}
+.rek{margin-top:8px;background:var(--gvl);border-radius:10px;padding:8px 12px;font-size:15px}
+.rek b{color:var(--g)}
+.tillbaka{display:inline-block;margin:0 0 10px;color:var(--g);font-weight:bold;text-decoration:none;font-size:15px}
+footer a{color:var(--gra)}
+footer{text-align:center;color:var(--gra);font-size:13px;padding:10px 0 24px}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.08;margin:0 .12em}.br>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .18em}
+.bild{margin:6px 0 8px;overflow-x:auto}.bild table{width:auto;border:1.5px solid var(--gl)}.bild td,.bild th{border:1px solid var(--gl);text-align:center;padding:4px 12px}
+@media (max-width:520px){table{font-size:13.5px}td,th{padding:6px 3px}header h1{font-size:24px}.knappar button{padding:6px 8px;font-size:14px}}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px}h1,h2{font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.3px}.lval{background:#fff;border:1.5px solid var(--gl);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.lval h2{margin:0 0 4px;font-size:20px;color:var(--g)}.lval p{margin:0 0 12px;color:var(--gra);font-size:15px}
+.nivaer{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.nivaer button{text-align:left;border:2px solid var(--gl);background:#fff;border-radius:14px;padding:14px 16px;font:inherit;cursor:pointer;color:var(--txt)}
+.nivaer button:hover{border-color:var(--gm)}
+.nivaer button b{display:block;font-size:20px;color:var(--g);margin-bottom:2px}.nivaer button span{font-size:15px;color:var(--gra)}
+.alt:has(svg){grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.alt label svg{max-width:260px!important;flex:1}
+</style></head><body><div class="wrap">
+<header><small>Högstadiets grunder · Område 2 Enheter</small><h1>Hur säker är jag?<span id="nvrub"></span></h1>
+<p>Kolla hur säker du är på grunderna i enheter. Välj nivå 1 eller 2. Först skattar du hur säker du är på varje mål. Sedan svarar du på en fråga per mål. Till sist ser du om din känsla stämde och vad du ska träna mer på. Inget sparas.</p></header>
+<div class="steg"><span id="s1" class="akt">1 Skatta dig själv</span><span id="s2">2 Kontrollfrågor</span><span id="s3">3 Resultat</span></div>
+
+<section id="val" class="lval"><h2>Välj nivå</h2><p>Alla nio avsnitt finns med, 2.1–2.9. Börja med nivå 1 om du är osäker. Du kan göra nivå 2 efteråt.</p><div class="nivaer"><button data-n="E"><b>Nivå 1</b><span>Grunderna: en fråga i taget, ett steg i taget.</span></button><button data-n="C"><b>Nivå 2</b><span>Godkänt-nivå: flera steg och lite svårare tal.</span></button></div></section>
+<section id="del1" class="dold"></section>
+<button class="huvudknapp dold" id="till2" disabled>Gå vidare till frågorna</button>
+<p class="info dold" id="kvar"></p>
+
+<section id="del2" class="dold"></section>
+<button class="huvudknapp dold" id="ratta">Rätta</button>
+
+<section id="del3" class="dold"></section>
+<button class="huvudknapp dold" id="om">Börja om</button>
+<footer>Mattekompassen</footer>
+</div>
+<script>
+const NIVA = {"E": [{"nr": "2.1", "namn": "Prefix för stora tal", "mal": [{"mal": "Förklara vad prefixen hekto, kilo, mega, giga och tera betyder", "q": "Vad betyder prefixet kilo?", "alt": ["tusen", "hundra", "miljon", "miljard"], "fork": "Kilo betyder tusen: 1 kg = 1 000 g och 1 km = 1 000 m.", "bild": ""}, {"mal": "Skriva stora tal med och utan prefix", "q": "Skriv 3 kg i gram.", "alt": ["3 000 g", "300 g", "30 g", "30 000 g"], "fork": "1 kg = 1 000 g. Då är 3 kg = 3 · 1 000 = 3 000 g.", "bild": ""}, {"mal": "Räkna med stora tal i miljoner och miljarder", "q": "Skriv 4 miljoner med siffror.", "alt": ["4 000 000", "400 000", "4 000 000 000", "40 000"], "fork": "En miljon har sex nollor: 1 000 000. Fyra miljoner är 4 000 000.", "bild": ""}], "lek": "https://drive.google.com/file/d/1FqoVb1oKYse6XPmA2JePmcmXu0NYBbJe/view", "tb": "https://drive.google.com/file/d/1FVAU4dfIQahbBb7ZeUCzitPfZsgwgLGo/view", "ia": "hg-uppgifter-2-1.html", "ts": ""}, {"nr": "2.2", "namn": "Prefix för små tal", "mal": [{"mal": "Förklara vad prefixen deci, centi, milli, mikro och nano betyder", "q": "Vad betyder prefixet centi?", "alt": ["hundradel", "tiondel", "tusendel", "hundra"], "fork": "Centi betyder hundradel: 1 cm = 0,01 m. Det går 100 cm på en meter.", "bild": ""}, {"mal": "Skriva om små mått till meter, liter och gram", "q": "Skriv 5 dl i liter.", "alt": ["0,5 l", "5 l", "0,05 l", "50 l"], "fork": "Deci betyder tiondel. 1 dl = 0,1 l, så 5 dl = 0,5 l.", "bild": ""}, {"mal": "Skriva mått med prefix", "q": "Skriv 0,007 m med ett prefix.", "alt": ["7 mm", "7 cm", "7 dm", "70 mm"], "fork": "0,007 m är 7 tusendelar av en meter. Milli betyder tusendel: 7 mm.", "bild": ""}], "lek": "https://drive.google.com/file/d/1sxP8PlhM5acDfkozhyXpdaeir-YPx47S/view", "tb": "https://drive.google.com/file/d/1d1GbjUj9x2JnMNT3F6yr1CKNswNczQwA/view", "ia": "hg-uppgifter-2-2.html", "ts": ""}, {"nr": "2.3", "namn": "Längd", "mal": [{"mal": "Välja en lämplig enhet för en längd", "q": "Vilken enhet passar bäst när du mäter hur lång en penna är?", "alt": ["cm", "km", "mil", "m"], "fork": "En penna är ungefär 15 cm. Meter blir ett för stort steg, och km och mil är för långa sträckor.", "bild": ""}, {"mal": "Byta mellan mm, cm, dm, m, km och mil", "q": "Skriv 3 m i centimeter.", "alt": ["300 cm", "30 cm", "3 000 cm", "0,03 cm"], "fork": "1 m = 100 cm. Då är 3 m = 300 cm.", "bild": ""}, {"mal": "Jämföra och ordna längder", "q": "Vilken längd är längst?", "alt": ["2 m", "150 cm", "19 dm", "1 900 mm"], "fork": "Skriv allt i cm: 2 m = 200 cm, 19 dm = 190 cm och 1 900 mm = 190 cm. 2 m är längst.", "bild": ""}], "lek": "https://drive.google.com/file/d/1zr3F5ZcWd42-Ti6c1aVCajDIX4x_FonF/view", "tb": "https://drive.google.com/file/d/1N_BFPfx2cfd0fg_ywq0PSR5E5ddQd2xM/view", "ia": "hg-uppgifter-2-3.html", "ts": ""}, {"nr": "2.4", "namn": "Vikt och volym", "mal": [{"mal": "Välja en lämplig enhet för vikt och volym", "q": "Vilken enhet passar bäst när du ska säga hur mycket en lastbil väger?", "alt": ["ton", "g", "mg", "hg"], "fork": "En lastbil väger flera tusen kilogram. Då passar ton bäst: 1 ton = 1 000 kg.", "bild": ""}, {"mal": "Byta mellan mg, g, hg, kg och ton", "q": "Skriv 2 kg i gram.", "alt": ["2 000 g", "200 g", "20 g", "20 000 g"], "fork": "1 kg = 1 000 g. 2 kg = 2 000 g.", "bild": ""}, {"mal": "Byta mellan ml, cl, dl och liter", "q": "Hur många deciliter är 1 liter?", "alt": ["10 dl", "100 dl", "1 000 dl", "1 dl"], "fork": "Deci betyder tiondel. Det går 10 dl på en liter.", "bild": ""}], "lek": "https://drive.google.com/file/d/1NST0tRM2Zl--R8iozbYPhotHGr_z-Khh/view", "tb": "https://drive.google.com/file/d/1J1ABLVhZWDyrUBMZIYW35_mHc1iDSvJe/view", "ia": "hg-uppgifter-2-4.html", "ts": ""}, {"nr": "2.5", "namn": "Tid", "mal": [{"mal": "Räkna ut hur lång tid det har gått mellan två klockslag", "q": "Hur lång tid är det från 9.20 till 11.50?", "alt": ["2 h 30 min", "2 h 70 min", "1 h 30 min", "3 h 30 min"], "fork": "Från 9.20 till 11.20 är 2 h. Sedan 30 min till 11.50. Tillsammans 2 h 30 min.", "bild": ""}, {"mal": "Räkna med tid över midnatt", "q": "En film börjar 22.30 och slutar 00.45. Hur lång är filmen?", "alt": ["2 h 15 min", "1 h 45 min", "22 h 15 min", "2 h 45 min"], "fork": "Från 22.30 till midnatt är 1 h 30 min. Från 00.00 till 00.45 är 45 min. Tillsammans 2 h 15 min.", "bild": ""}, {"mal": "Räkna bakåt för att hitta en starttid", "q": "Du ska vara framme 15.00. Resan tar 2 timmar. När måste du åka?", "alt": ["13.00", "17.00", "12.00", "14.00"], "fork": "Räkna bakåt: 15.00 minus 2 timmar är 13.00.", "bild": ""}], "lek": "https://drive.google.com/file/d/1OMTUS0cxdbeoapHSwU0TLyd4p-stsKFP/view", "tb": "https://drive.google.com/file/d/1rGIGZ8JW2X-rZo1xRIbcrxdtbA9SxT2W/view", "ia": "hg-uppgifter-2-5.html", "ts": ""}, {"nr": "2.6", "namn": "Tidszoner", "mal": [{"mal": "Förklara varför klockan är olika i olika länder", "q": "Varför är klockan olika i olika länder?", "alt": ["Jorden snurrar, så solen står högst vid olika tider på olika platser.", "Länderna har valt olika tider av en slump.", "Det beror på hur stora länderna är.", "Länderna ligger på olika höjd över havet."], "fork": "Jorden snurrar ett varv på ett dygn. När det är mitt på dagen hos oss är det natt på andra sidan jorden.", "bild": ""}, {"mal": "Räkna ut hur många timmar före eller efter Sverige en stad är", "q": "När klockan är 12.00 i Sverige är den 06.00 i New York. Hur många timmar efter Sverige är New York?", "alt": ["6 timmar", "12 timmar", "18 timmar", "3 timmar"], "fork": "Från 06.00 till 12.00 är 6 timmar. New York ligger 6 timmar efter Sverige.", "bild": ""}, {"mal": "Räkna ut vad klockan är i en annan tidszon", "q": "Tokyo ligger 8 timmar före Sverige. Klockan är 10.00 i Sverige. Vad är klockan i Tokyo?", "alt": ["18.00", "02.00", "08.00", "16.00"], "fork": "Före betyder att klockan är mer där. 10.00 + 8 timmar = 18.00.", "bild": ""}], "lek": "https://drive.google.com/file/d/1DWnGisZLS40U-gCwRNGCpFPjFjdU9Kqw/view", "tb": "https://drive.google.com/file/d/1-_xe40Hfn1ZxpoZZrm5hsRWLEEXrcS9L/view", "ia": "hg-uppgifter-2-6.html", "ts": ""}, {"nr": "2.7", "namn": "Hastighet", "mal": [{"mal": "Räkna ut medelhastighet", "q": "En bil kör 150 km på 2 timmar. Vilken medelhastighet har bilen?", "alt": ["75 km/h", "300 km/h", "152 km/h", "148 km/h"], "fork": "Medelhastighet = sträcka / tid = 150 km / 2 h = 75 km/h.", "bild": ""}, {"mal": "Räkna ut sträcka och tid när hastigheten är känd", "q": "En cyklist håller 20 km/h i 3 timmar. Hur långt hinner cyklisten?", "alt": ["60 km", "23 km", "17 km", "6,7 km"], "fork": "Sträcka = hastighet · tid = 20 · 3 = 60 km.", "bild": ""}, {"mal": "Byta mellan m/s och km/h", "q": "Hur många km/h är 1 m/s?", "alt": ["3,6 km/h", "1 km/h", "60 km/h", "3 600 km/h"], "fork": "1 m/s i en timme blir 3 600 m = 3,6 km. Alltså 1 m/s = 3,6 km/h.", "bild": ""}], "lek": "https://drive.google.com/file/d/1YsOXO4HjJG7E_SMxEFDJKS3_E9g9YnSp/view", "tb": "https://drive.google.com/file/d/1YsqB-NynGSK2WReIbRWIwEtKOLGmTNXy/view", "ia": "hg-uppgifter-2-7.html", "ts": ""}, {"nr": "2.8", "namn": "Skala", "mal": [{"mal": "Förklara vad en skala betyder", "q": "Vad betyder skalan 1:10?", "alt": ["Bilden är 10 gånger mindre än verkligheten.", "Bilden är 10 gånger större än verkligheten.", "1 cm på bilden är 1 cm i verkligheten.", "Bilden är 10 cm lång."], "fork": "1:10 betyder att 1 cm på bilden är 10 cm i verkligheten. Det är en förminskning.", "bild": ""}, {"mal": "Räkna ut verklig längd från en bild eller ritning", "q": "En ritning har skalan 1:10. En stol är 5 cm hög på ritningen. Hur hög är den i verkligheten?", "alt": ["50 cm", "15 cm", "0,5 cm", "500 cm"], "fork": "Verkligheten är 10 gånger större: 5 · 10 = 50 cm.", "bild": ""}, {"mal": "Räkna ut hur lång en sak blir på en bild i en viss skala", "q": "Ett bord är 80 cm långt. Hur långt blir det på en ritning i skala 1:10?", "alt": ["8 cm", "800 cm", "70 cm", "90 cm"], "fork": "På ritningen är allt 10 gånger mindre: 80 / 10 = 8 cm.", "bild": ""}], "lek": "https://drive.google.com/file/d/1t8-m5qnBJv98ro6jLhvhT6UqU_kbJmj3/view", "tb": "https://drive.google.com/file/d/1PuFfdyFUwN76Bx_8_UCLwrhkpPOLOlnW/view", "ia": "hg-uppgifter-2-8.html", "ts": ""}, {"nr": "2.9", "namn": "Kartor", "mal": [{"mal": "Förklara vad skalan på en karta betyder", "q": "En karta har skalan 1:10 000. Vad betyder det?", "alt": ["1 cm på kartan är 10 000 cm i verkligheten.", "1 cm på kartan är 10 000 m i verkligheten.", "Kartan är 10 000 cm lång.", "10 000 cm på kartan är 1 cm i verkligheten."], "fork": "Samma enhet på båda sidor: 1 cm på kartan är 10 000 cm = 100 m i verkligheten.", "bild": ""}, {"mal": "Räkna ut verkliga avstånd i m och km från en karta", "q": "På en karta i skala 1:100 000 är 1 cm lika med 1 km. Två byar ligger 5 cm från varandra på kartan. Hur långt är det mellan byarna?", "alt": ["5 km", "50 km", "500 m", "5 m"], "fork": "Varje centimeter på kartan är 1 km. 5 cm är 5 km.", "bild": ""}, {"mal": "Använda avståndet för att räkna ut tid eller medelhastighet", "q": "Det är 10 km till badet. Du cyklar med 20 km/h. Hur lång tid tar det?", "alt": ["30 minuter", "2 timmar", "10 minuter", "20 minuter"], "fork": "På en timme hinner du 20 km. 10 km är hälften, alltså en halvtimme.", "bild": ""}], "lek": "https://drive.google.com/file/d/1TgylmftpwzQOwaofL7WrGzfoF9euMKxz/view", "tb": "https://drive.google.com/file/d/1n1VCIgRvNltxFUxFjamXhQGtsPXmZzrz/view", "ia": "hg-uppgifter-2-9.html", "ts": ""}], "C": [{"nr": "2.1", "namn": "Prefix för stora tal", "mal": [{"mal": "Förklara vad prefixen hekto, kilo, mega, giga och tera betyder", "q": "Vad betyder prefixet giga?", "alt": ["miljard", "miljon", "tusen", "biljon"], "fork": "Giga (G) betyder miljard. 1 GW = 1 000 000 000 W. Mega är miljon och tera är biljon.", "bild": ""}, {"mal": "Skriva stora tal med och utan prefix", "q": "Skriv 2 500 000 W med ett prefix.", "alt": ["2,5 MW", "2,5 kW", "25 MW", "2,5 GW"], "fork": "En miljon watt är 1 MW. 2 500 000 W = 2,5 miljoner watt = 2,5 MW.", "bild": ""}, {"mal": "Räkna med stora tal i miljoner och miljarder", "q": "Ett land har 1,3 miljarder invånare. Skriv antalet med siffror.", "alt": ["1 300 000 000", "130 000 000", "1 300 000", "13 000 000 000"], "fork": "En miljard = 1 000 000 000. 1,3 miljarder = 1,3 · 1 000 000 000 = 1 300 000 000.", "bild": ""}], "lek": "https://drive.google.com/file/d/1FqoVb1oKYse6XPmA2JePmcmXu0NYBbJe/view", "tb": "https://drive.google.com/file/d/1FVAU4dfIQahbBb7ZeUCzitPfZsgwgLGo/view", "ia": "hg-uppgifter-2-1.html", "ts": ""}, {"nr": "2.2", "namn": "Prefix för små tal", "mal": [{"mal": "Förklara vad prefixen deci, centi, milli, mikro och nano betyder", "q": "Vilket prefix betyder miljondel?", "alt": ["mikro", "milli", "nano", "centi"], "fork": "Mikro (µ) betyder miljondel. Milli är tusendel och nano är miljarddel.", "bild": ""}, {"mal": "Skriva om små mått till meter, liter och gram", "q": "Skriv 35 cl i liter.", "alt": ["0,35 l", "3,5 l", "0,035 l", "35 l"], "fork": "Centi betyder hundradel. 35 cl = 35 hundradelar av en liter = 0,35 l.", "bild": ""}, {"mal": "Skriva mått med prefix", "q": "Skriv 0,004 g med ett prefix.", "alt": ["4 mg", "4 cg", "40 mg", "4 µg"], "fork": "0,004 g är 4 tusendelar av ett gram. Milli betyder tusendel: 4 mg.", "bild": ""}], "lek": "https://drive.google.com/file/d/1sxP8PlhM5acDfkozhyXpdaeir-YPx47S/view", "tb": "https://drive.google.com/file/d/1d1GbjUj9x2JnMNT3F6yr1CKNswNczQwA/view", "ia": "hg-uppgifter-2-2.html", "ts": ""}, {"nr": "2.3", "namn": "Längd", "mal": [{"mal": "Välja en lämplig enhet för en längd", "q": "Vilken enhet passar bäst för avståndet mellan Malmö och Stockholm?", "alt": ["mil", "m", "dm", "cm"], "fork": "Det är ungefär 60 mil. Långa avstånd mellan städer mäts i mil eller km.", "bild": ""}, {"mal": "Byta mellan mm, cm, dm, m, km och mil", "q": "Skriv 2,5 mil i kilometer.", "alt": ["25 km", "250 km", "2,5 km", "2 500 km"], "fork": "1 mil = 10 km. 2,5 mil = 2,5 · 10 = 25 km.", "bild": ""}, {"mal": "Jämföra och ordna längder", "q": "Vilken ordning är från kortast till längst?", "alt": ["750 mm &nbsp; 0,8 m &nbsp; 85 cm &nbsp; 9 dm", "0,8 m &nbsp; 750 mm &nbsp; 9 dm &nbsp; 85 cm", "9 dm &nbsp; 85 cm &nbsp; 0,8 m &nbsp; 750 mm", "85 cm &nbsp; 9 dm &nbsp; 750 mm &nbsp; 0,8 m"], "fork": "Skriv allt i cm: 75, 80, 85 och 90 cm.", "bild": ""}], "lek": "https://drive.google.com/file/d/1zr3F5ZcWd42-Ti6c1aVCajDIX4x_FonF/view", "tb": "https://drive.google.com/file/d/1N_BFPfx2cfd0fg_ywq0PSR5E5ddQd2xM/view", "ia": "hg-uppgifter-2-3.html", "ts": ""}, {"nr": "2.4", "namn": "Vikt och volym", "mal": [{"mal": "Välja en lämplig enhet för vikt och volym", "q": "Vilken enhet passar bäst för hur mycket vatten ett badkar rymmer?", "alt": ["liter", "ml", "cl", "dl"], "fork": "Ett badkar rymmer ungefär 150 liter. ml, cl och dl används för små mängder.", "bild": ""}, {"mal": "Byta mellan mg, g, hg, kg och ton", "q": "Skriv 450 g i hekto.", "alt": ["4,5 hg", "45 hg", "0,45 hg", "450 hg"], "fork": "1 hg = 100 g. 450 g = 4,5 · 100 g = 4,5 hg.", "bild": ""}, {"mal": "Byta mellan ml, cl, dl och liter", "q": "Skriv 75 cl i deciliter.", "alt": ["7,5 dl", "75 dl", "0,75 dl", "750 dl"], "fork": "1 dl = 10 cl. 75 cl / 10 = 7,5 dl.", "bild": ""}], "lek": "https://drive.google.com/file/d/1NST0tRM2Zl--R8iozbYPhotHGr_z-Khh/view", "tb": "https://drive.google.com/file/d/1J1ABLVhZWDyrUBMZIYW35_mHc1iDSvJe/view", "ia": "hg-uppgifter-2-4.html", "ts": ""}, {"nr": "2.5", "namn": "Tid", "mal": [{"mal": "Räkna ut hur lång tid det har gått mellan två klockslag", "q": "Hur lång tid är det från 8.47 till 11.15?", "alt": ["2 h 28 min", "3 h 32 min", "2 h 68 min", "3 h 28 min"], "fork": "Från 8.47 till 10.47 är 2 h. Från 10.47 till 11.15 är 13 + 15 = 28 min. Tillsammans 2 h 28 min.", "bild": ""}, {"mal": "Räkna med tid över midnatt", "q": "Ett tåg går 21.50 och kommer fram 06.25 nästa morgon. Hur lång är resan?", "alt": ["8 h 35 min", "15 h 25 min", "9 h 25 min", "8 h 25 min"], "fork": "Från 21.50 till midnatt är 2 h 10 min. Från midnatt till 06.25 är 6 h 25 min. Tillsammans 8 h 35 min.", "bild": ""}, {"mal": "Räkna bakåt för att hitta en starttid", "q": "Matchen börjar 19.15. Det tar 1 h 40 min att ta sig dit. När måste du gå senast?", "alt": ["17.35", "18.35", "17.55", "20.55"], "fork": "Räkna bakåt: 19.15 minus 1 h är 18.15. Minus 40 min till är 17.35.", "bild": ""}], "lek": "https://drive.google.com/file/d/1OMTUS0cxdbeoapHSwU0TLyd4p-stsKFP/view", "tb": "https://drive.google.com/file/d/1rGIGZ8JW2X-rZo1xRIbcrxdtbA9SxT2W/view", "ia": "hg-uppgifter-2-5.html", "ts": ""}, {"nr": "2.6", "namn": "Tidszoner", "mal": [{"mal": "Förklara varför klockan är olika i olika länder", "q": "Varför ligger länder öster om Sverige före oss i tid?", "alt": ["Jorden snurrar österut, så solen går upp tidigare där.", "Solen går upp senare där.", "De har sommartid hela året.", "De ligger närmare ekvatorn."], "fork": "Jorden snurrar från väster mot öster. Länder i öster får morgon före oss, så deras klocka visar mer.", "bild": ""}, {"mal": "Räkna ut hur många timmar före eller efter Sverige en stad är", "q": "När klockan är 20.00 i Stockholm är den 13.00 i Chicago. Hur många timmar efter Stockholm är Chicago?", "alt": ["7 timmar", "13 timmar", "8 timmar", "6 timmar"], "fork": "Från 13.00 till 20.00 är 7 timmar. Chicago ligger 7 timmar efter.", "bild": ""}, {"mal": "Räkna ut vad klockan är i en annan tidszon", "q": "Ett flyg lämnar Stockholm 11.00 svensk tid och flyger i 9 timmar till New York. New York ligger 6 timmar efter Sverige. Vad är klockan i New York när planet landar?", "alt": ["14.00", "20.00", "02.00", "05.00"], "fork": "Planet landar 11.00 + 9 h = 20.00 svensk tid. I New York är klockan 6 timmar mindre: 14.00.", "bild": ""}], "lek": "https://drive.google.com/file/d/1DWnGisZLS40U-gCwRNGCpFPjFjdU9Kqw/view", "tb": "https://drive.google.com/file/d/1-_xe40Hfn1ZxpoZZrm5hsRWLEEXrcS9L/view", "ia": "hg-uppgifter-2-6.html", "ts": ""}, {"nr": "2.7", "namn": "Hastighet", "mal": [{"mal": "Räkna ut medelhastighet", "q": "Ett tåg åker 45 km på 30 minuter. Vilken medelhastighet har tåget i km/h?", "alt": ["90 km/h", "45 km/h", "15 km/h", "1,5 km/h"], "fork": "30 minuter är en halvtimme. På en hel timme hinner tåget 2 · 45 = 90 km.", "bild": ""}, {"mal": "Räkna ut sträcka och tid när hastigheten är känd", "q": "Det är 210 km till mormor. Ni kör med 70 km/h. Hur lång tid tar resan?", "alt": ["3 h", "2 h 30 min", "140 h", "4 h"], "fork": "Tid = sträcka / hastighet = 210 / 70 = 3 h.", "bild": ""}, {"mal": "Byta mellan m/s och km/h", "q": "Skriv 20 m/s i km/h.", "alt": ["72 km/h", "20 km/h", "200 km/h", "5,6 km/h"], "fork": "1 m/s = 3,6 km/h. 20 · 3,6 = 72 km/h.", "bild": ""}], "lek": "https://drive.google.com/file/d/1YsOXO4HjJG7E_SMxEFDJKS3_E9g9YnSp/view", "tb": "https://drive.google.com/file/d/1YsqB-NynGSK2WReIbRWIwEtKOLGmTNXy/view", "ia": "hg-uppgifter-2-7.html", "ts": ""}, {"nr": "2.8", "namn": "Skala", "mal": [{"mal": "Förklara vad en skala betyder", "q": "Vilken skala är en förstoring?", "alt": ["5:1", "1:5", "1:100", "1:1"], "fork": "I 5:1 är 5 cm på bilden 1 cm i verkligheten. Bilden är större än verkligheten.", "bild": ""}, {"mal": "Räkna ut verklig längd från en bild eller ritning", "q": "Ett rum är 6 cm långt på en ritning i skala 1:50. Hur långt är rummet i verkligheten?", "alt": ["3 m", "300 m", "30 cm", "56 cm"], "fork": "6 · 50 = 300 cm = 3 m.", "bild": ""}, {"mal": "Räkna ut hur lång en sak blir på en bild i en viss skala", "q": "En myra är 4 mm lång. Hur lång blir den på en bild i skala 20:1?", "alt": ["80 mm", "0,2 mm", "24 mm", "16 mm"], "fork": "20:1 är en förstoring 20 gånger: 4 · 20 = 80 mm.", "bild": ""}], "lek": "https://drive.google.com/file/d/1t8-m5qnBJv98ro6jLhvhT6UqU_kbJmj3/view", "tb": "https://drive.google.com/file/d/1PuFfdyFUwN76Bx_8_UCLwrhkpPOLOlnW/view", "ia": "hg-uppgifter-2-8.html", "ts": ""}, {"nr": "2.9", "namn": "Kartor", "mal": [{"mal": "Förklara vad skalan på en karta betyder", "q": "Vilken skala ger den mest detaljerade kartan av en stad, där staden blir störst?", "alt": ["1:10 000", "1:100 000", "1:1 000 000", "1:50 000"], "fork": "Ju mindre tal efter kolon, desto mindre förminskning. 1:10 000 förminskar minst.", "bild": ""}, {"mal": "Räkna ut verkliga avstånd i m och km från en karta", "q": "Två orter ligger 7 cm från varandra på en karta i skala 1:200 000. Hur långt är det i verkligheten?", "alt": ["14 km", "1,4 km", "140 km", "2,8 km"], "fork": "7 · 200 000 = 1 400 000 cm = 14 000 m = 14 km.", "bild": ""}, {"mal": "Använda avståndet för att räkna ut tid eller medelhastighet", "q": "En väg är 4 cm på en karta i skala 1:500 000. Ni kör med 80 km/h. Hur lång tid tar resan?", "alt": ["15 minuter", "20 minuter", "4 minuter", "1 timme"], "fork": "1 cm är 5 km, så vägen är 20 km. 20 km är en fjärdedel av 80 km, alltså en kvarts timme.", "bild": ""}], "lek": "https://drive.google.com/file/d/1TgylmftpwzQOwaofL7WrGzfoF9euMKxz/view", "tb": "https://drive.google.com/file/d/1n1VCIgRvNltxFUxFjamXhQGtsPXmZzrz/view", "ia": "hg-uppgifter-2-9.html", "ts": ""}]}; let DATA = [], NV = '';
+const SK = ["Osäker", "Ganska säker", "Säker"];
+const skatt = {}, svar = {}, ordning = {};
+const id = (a, m) => a + "-" + m;
+let tot = DATA.reduce((s, a) => s + a.mal.length, 0);
+function blanda(n) { const r = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+
+function del1() {
+  document.getElementById("del1").innerHTML = DATA.map(a => `<div class="kort"><h2><b>${a.nr}</b>${a.namn}</h2>` +
+    a.mal.map((m, i) => `<div class="mrad"><div class="t">Jag kan ${m.mal.charAt(0).toLowerCase() + m.mal.slice(1)}.</div>
+      <div class="knappar" data-k="${id(a.nr, i)}">${[2, 1, 0].map(v => `<button data-v="${v}">${SK[v]}</button>`).join("")}</div></div>`).join("") + `</div>`).join("");
+  document.querySelectorAll(".knappar").forEach(k => k.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    k.querySelectorAll("button").forEach(x => x.classList.remove("val")); b.classList.add("val");
+    skatt[k.dataset.k] = +b.dataset.v; kollaDel1();
+  }));
+  kollaDel1();
+}
+function kollaDel1() {
+  const n = Object.keys(skatt).length;
+  document.getElementById("till2").disabled = n < tot;
+  document.getElementById("kvar").textContent = n < tot ? `Du har skattat ${n} av ${tot} mål.` : "Bra! Nu kan du gå vidare.";
+}
+function del2() {
+  document.getElementById("del2").innerHTML = DATA.map(a => `<div class="kort"><h2><b>${a.nr}</b>${a.namn}</h2>` +
+    a.mal.map((m, i) => { const k = id(a.nr, i); ordning[k] = blanda(m.alt.length);
+      return `<div class="fraga" id="f-${k}"><div class="q">${m.q}<i>Mål: ${m.mal}</i></div>${m.bild ? `<div class="bild">${m.bild}</div>` : ""}
+      <div class="alt">${ordning[k].map(j => `<label data-j="${j}"><input type="radio" name="${k}" value="${j}"><span>${m.alt[j]}</span></label>`).join("")}</div>
+      <div class="fork">${m.fork}</div></div>`; }).join("") + `</div>`).join("");
+  document.querySelectorAll("#del2 input").forEach(inp => inp.addEventListener("change", () => { svar[inp.name] = +inp.value; }));
+}
+function kommentar(s, r) {
+  if (r && s === 2) return "Du kan det, och du visste det. Bra koll!";
+  if (r) return "Rätt! Du kan mer än du trodde.";
+  if (s === 2) return "Här trodde du att du kunde. Läs förklaringen och repetera avsnittet.";
+  if (s === 1) return "Du var lite osäker, och det här behöver du repetera.";
+  return "Du kände rätt: det här behöver du repetera.";
+}
+const UTMANA = "";
+const lnk = (u, t, ny) => u ? `<a href="${u}"${ny === false ? "" : ' target="_blank" rel="noopener"'}>${t}</a>` : `<b>${t}</b>`;
+function rek(a, ratt) {
+  if (ratt === a.mal.length) return NV === "E" ? `<b>Tips:</b> Du klarade allt i ${a.nr}. Prova nivå 2 när du är klar med alla avsnitt.` : `<b>Tips:</b> Snyggt! ${a.nr} ${a.namn} sitter. Du har grunderna på godkänt-nivå.`;
+  if (ratt === a.mal.length - 1) return `<b>Tips:</b> Läs förklaringen till frågan du missade och gör ${lnk(a.tb, "Tillbakablick " + a.nr)}. Träna sedan med ${lnk(a.ia, "Interaktiva uppgifter " + a.nr, false)}.`;
+  return `<b>Tips:</b> Titta på ${lnk(a.lek, "lektionen " + a.nr + " " + a.namn)} och träna med ${lnk(a.ia, "Interaktiva uppgifter " + a.nr, false)}.`;
+}
+function ratta() {
+  const obes = DATA.flatMap(a => a.mal.map((m, i) => id(a.nr, i))).filter(k => !(k in svar));
+  if (obes.length && !confirmFri(obes.length)) return;
+  let rattTot = 0, stamde = 0, merAn = 0, trodde = 0;
+  let html = "";
+  DATA.forEach(a => {
+    let ratt = 0, rader = "";
+    a.mal.forEach((m, i) => {
+      const k = id(a.nr, i), r = svar[k] === 0, s = skatt[k];
+      if (r) { ratt++; rattTot++; }
+      if ((r && s === 2) || (!r && s === 0)) stamde++;
+      if (r && s < 2) merAn++;
+      if (!r && s === 2) trodde++;
+      rader += `<tr><td>${m.mal}</td><td><span class="etk e${s}">${SK[s]}</span></td><td>${r ? "✔ Rätt" : "✘ Fel"}</td><td>${kommentar(s, r)}</td></tr>`;
+      const f = document.getElementById("f-" + k); f.classList.add("visa");
+      f.querySelectorAll("label").forEach(l => { const j = +l.dataset.j; if (j === 0) l.classList.add("ratt"); else if (svar[k] === j) l.classList.add("fel"); });
+      f.querySelectorAll("input").forEach(x => x.disabled = true);
+    });
+    html += `<div class="kort"><h2><b>${a.nr}</b>${a.namn} · ${ratt} av ${a.mal.length} rätt</h2>
+      <table><tr><th>Mål</th><th>Din känsla</th><th>Svar</th><th>Kommentar</th></tr>${rader}</table><div class="rek">${rek(a, ratt)}</div></div>`;
+  });
+  document.getElementById("del3").innerHTML = `<div class="summa">
+    <div><b>${rattTot} / ${tot}</b>rätt svar</div><div><b>${stamde}</b>gånger stämde din känsla</div>
+    <div><b>${merAn}</b>gånger kunde du mer än du trodde</div><div><b>${trodde}</b>gånger trodde du att du kunde</div></div>
+    <p class="info" style="margin-top:0">Rätt och fel syns också vid frågorna längre ned, med en förklaring.</p>` + html;
+  visa(3);
+}
+function confirmFri(n) {
+  const el = document.getElementById("kvarFr");
+  if (el) { el.remove(); return true; }
+  const p = document.createElement("p"); p.id = "kvarFr"; p.className = "info";
+  p.textContent = `Du har ${n} fråga(or) kvar. Tryck på Rätta en gång till om du vill rätta ändå.`;
+  document.getElementById("ratta").after(p); return false;
+}
+function visa(n) {
+  ["s1", "s2", "s3"].forEach((s, i) => document.getElementById(s).classList.toggle("akt", i === n - 1));
+  document.getElementById("del1").classList.toggle("dold", n !== 1);
+  document.getElementById("till2").classList.toggle("dold", n !== 1);
+  document.getElementById("kvar").classList.toggle("dold", n !== 1);
+  document.getElementById("del2").classList.toggle("dold", n === 1);
+  document.getElementById("ratta").classList.toggle("dold", n !== 2);
+  document.getElementById("del3").classList.toggle("dold", n !== 3);
+  document.getElementById("om").classList.toggle("dold", n !== 3);
+  const fr = document.getElementById("kvarFr"); if (fr && n !== 2) fr.remove();
+  if (n === 3) document.getElementById("del2").before(document.getElementById("del3"));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.getElementById("till2").onclick = () => { del2(); visa(2); };
+document.getElementById("ratta").onclick = ratta;
+document.getElementById("om").onclick = () => { location.reload(); };
+document.querySelector(".nivaer").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  NV = b.dataset.n; DATA = NIVA[NV]; tot = DATA.reduce((s, a) => s + a.mal.length, 0);
+  document.getElementById("nvrub").textContent = " · Nivå " + (NV === "E" ? 1 : 2); document.title = "Hur säker är jag? Nivå " + (NV === "E" ? 1 : 2) + " · Enheter · Högstadiets grunder";
+  document.getElementById("val").classList.add("dold");
+  ["del1", "till2", "kvar"].forEach(i => document.getElementById(i).classList.remove("dold"));
+  del1(); window.scrollTo({ top: 0 }); });
+</script></body></html>
