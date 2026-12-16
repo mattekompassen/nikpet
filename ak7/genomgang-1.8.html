@@ -28,7 +28,8 @@
 </div>
 <div class="gg-rad"><span id="ggNr">Steg 1 av 44</span>
 <label><input type="checkbox" id="ggLjud" checked> Läs upp</label>
-<label><input type="checkbox" id="ggLugn"> Lugnare tempo</label></div>
+<label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
+<label>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
 <p class="gg-info" id="ggInfo" hidden></p>
 </div>
 <style>
@@ -49,6 +50,7 @@
 .gg-knappar button.stor{background:var(--ink);color:#fff;min-width:150px}
 .gg-knappar button:disabled{opacity:.35;cursor:default}
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
+.gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
@@ -61,8 +63,16 @@ var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
 var i=0,spelar=false,tok=0,timer=null,vis=A,ss=window.speechSynthesis,rost=null;
 S.forEach(function(s){var im=new Image();im.src=s.b});
-function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)});
-  rost=v.filter(function(x){return /alva|google|natural|online/i.test(x.name)})[0]||v[0]||null;}
+var valRost=$('ggRost'),NYK='mk-gg-rost';
+function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
+  try{spar=localStorage.getItem(NYK)||''}catch(e){}
+  valRost.innerHTML=v.length?'':'<option value="">Ingen svensk röst hittades</option>';
+  v.forEach(function(x){var o=document.createElement('option');o.value=x.name;o.textContent=x.name;valRost.appendChild(o)});
+  rost=v.filter(function(x){return x.name===spar})[0]||v.filter(function(x){return /alva|natural|google|online/i.test(x.name)})[0]||v[0]||null;
+  if(rost)valRost.value=rost.name;}
+valRost.onchange=function(){var v=ss?ss.getVoices().filter(function(x){return x.name===valRost.value})[0]:null;if(!v)return;rost=v;
+  try{localStorage.setItem(NYK,v.name)}catch(e){}
+  if(spelar)kor();else{stopp();var u=new SpeechSynthesisUtterance('Hej! Så här låter den här rösten.');u.lang='sv-SE';u.voice=v;u.rate=0.95;ss.speak(u);}};
 if(ss){valjRost();if(ss.addEventListener)ss.addEventListener('voiceschanged',valjRost);else ss.onvoiceschanged=valjRost;}
 function visa(){
   var s=S[i],ny=vis===A?B:A;
