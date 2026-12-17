@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genomgång 5.1 Sannolikhet och träddiagram – åk 9 – Mattekompassen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="../bilder/kompass-liten.png">
+<link rel="apple-touch-icon" href="../bilder/appikon/ikon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#F4F3EF">
+<link rel="stylesheet" href="../stil.css?v=71f8f87d">
+<style>:root{--ink:#92405F;--mid:#92405F;--l:#D795AC;--vl:#F8E8EE;--w:#FCF4F6;--hi:#F8E8EE;--bg:#F8E8EE;--ram:#EFCAD7;--t:#F8E8EE;--tram:#EFCAD7;--knapp:#92405F}body{background:#F3EAEA}</style></head><body>
+<div class="rand" aria-hidden="true"><i style="background:#5A8D7A"></i><i style="background:#537FB1"></i><i style="background:#B0607E"></i></div><header><div class="wrap"><a class="logo" href="../index.html"><img src="../bilder/kompass-liten.png" alt=""><span>Mattekompassen<small>Örtagårdsskolan 7–9</small></span></a>
+<div class="hoger"><nav aria-label="Huvudmeny"><a href="../index.html" class="">Startsida</a><a href="../ak7.html" class="">Åk 7</a><a href="../ak8.html" class="">Åk 8</a><a href="../ak9.html" class="on" style="border-color:#92405F" aria-current="page">Åk 9</a></nav><details class="am"><summary aria-label="Alla sidor"><span class="ham" aria-hidden="true"><i></i><i></i><i></i></span>Alla sidor</summary><div class="am-panel"><div><h3><i style="background:#5A8D7A"></i>Åk 7</h3><a class="ar" href="../ak7.html">Årskurs 7</a><a href="../ak7/lektioner.html">Lektioner</a><a href="../ak7/tillbakablick.html">Tillbakablick</a><a href="../ak7/trygg-start.html">Trygg start</a><a href="../ak7/repetition.html">Repetition</a><a href="../ak7/laxor.html">Träna vidare hemma</a><a href="../ak7/problemlosning.html">Problemlösning</a><a href="../ak7/utmana-dig.html">Utmana dig</a><a href="../ak7/hur-saker.html">Hur säker är jag?</a><a href="../ak7/diagnos.html">Diagnos</a><a href="../ak7/test.html">Test</a><a href="../ak7/ovningsprov.html">Övningsprov</a><a href="../ak7/na-toppen.html">Nå toppen</a><a href="../ak7/trana.html">Interaktiva övningar</a></div><div><h3><i style="background:#537FB1"></i>Åk 8</h3><a class="ar" href="../ak8.html">Årskurs 8</a><a href="../ak8/lektioner.html">Lektioner</a><a href="../ak8/tillbakablick.html">Tillbakablick</a><a href="../ak8/trygg-start.html">Trygg start</a><a href="../ak8/repetition.html">Repetition</a><a href="../ak8/laxor.html">Träna vidare hemma</a><a href="../ak8/problemlosning.html">Problemlösning</a><a href="../ak8/utmana-dig.html">Utmana dig</a><a href="../ak8/hur-saker.html">Hur säker är jag?</a><a href="../ak8/diagnos.html">Diagnos</a><a href="../ak8/test.html">Test</a><a href="../ak8/ovningsprov.html">Övningsprov</a><a href="../ak8/na-toppen.html">Nå toppen</a><a href="../ak8/trana.html">Interaktiva övningar</a></div><div><h3><i style="background:#B0607E"></i>Åk 9</h3><a class="ar" href="../ak9.html">Årskurs 9</a><a href="../ak9/lektioner.html">Lektioner</a><a href="../ak9/tillbakablick.html">Tillbakablick</a><a href="../ak9/trygg-start.html">Trygg start</a><a href="../ak9/repetition.html">Repetition</a><a href="../ak9/laxor.html">Träna vidare hemma</a><a href="../ak9/problemlosning.html">Problemlösning</a><a href="../ak9/utmana-dig.html">Utmana dig</a><a href="../ak9/hur-saker.html">Hur säker är jag?</a><a href="../ak9/diagnos.html">Diagnos</a><a href="../ak9/test.html">Test</a><a href="../ak9/ovningsprov.html">Övningsprov</a><a href="../ak9/na-toppen.html">Nå toppen</a><a href="../ak9/trana.html">Interaktiva övningar</a></div><div><h3><i style="background:#1E2B3A"></i>För alla</h3><a href="../index.html">Startsida</a><a href="../hogstadiets-grunder.html">Högstadiets grunder</a><a href="../redo-hogstadiet-mellanstadiet.html">Redo för högstadiet?</a><a href="../gymnasiets-matematik.html">Nyfiken på gymnasiets matematik?</a><a href="../nationella-prov.html">Nationella prov åk 9</a><a href="../np-traning.html">NP-träning åk 9</a><a href="../pisa-traning.html">PISA-träning</a><a href="../begrepp.html">Matematiska begrepp</a><a href="../begrepp-test.html">Testa dina begrepp</a><a href="../begrepp-quiz.html">Mattequiz</a><a href="../bedomning.html">Bedömning</a><a href="../hjalp.html">Så får du hjälp</a><a href="../amnesord.html">Ämnesord på olika språk</a><a href="../prov.html">Prov</a></div></div></details><script>document.addEventListener("click",function(e){document.querySelectorAll("details.am[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.am[open]").forEach(function(d){d.removeAttribute("open")})})</script></div></div></header>
+<div class="wrap"><section class="panel farg" style="background:linear-gradient(115deg,var(--ha) 0%,var(--ha) 35%,var(--hb) 100%);--ha:#92405F;--hb:#B0607E"><svg class="vag" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C 200 150, 380 260, 620 190 S 1000 120, 1200 170 V300 H0Z" fill="#ffffff1f"/><path d="M0 250 C 260 200, 450 290, 700 235 S 1050 190, 1200 230 V300 H0Z" fill="#ffffff1a"/><path d="M0 60 C 220 20, 420 120, 680 70 S 1050 0, 1200 40 V0 H0Z" fill="#00000010"/><path d="M0 120 C 300 60, 520 200, 820 120 S 1100 60, 1200 90" fill="none" stroke="#EFCAD780" stroke-width="2"/><path d="M0 150 C 300 90, 540 230, 840 150 S 1100 95, 1200 120" fill="none" stroke="#ffffff1c" stroke-width="2"/></svg><svg class="prick pr1" width="60" height="48" aria-hidden="true"><circle cx="4" cy="4" r="2.2"/><circle cx="4" cy="16" r="2.2"/><circle cx="4" cy="28" r="2.2"/><circle cx="4" cy="40" r="2.2"/><circle cx="16" cy="4" r="2.2"/><circle cx="16" cy="16" r="2.2"/><circle cx="16" cy="28" r="2.2"/><circle cx="16" cy="40" r="2.2"/><circle cx="28" cy="4" r="2.2"/><circle cx="28" cy="16" r="2.2"/><circle cx="28" cy="28" r="2.2"/><circle cx="28" cy="40" r="2.2"/><circle cx="40" cy="4" r="2.2"/><circle cx="40" cy="16" r="2.2"/><circle cx="40" cy="28" r="2.2"/><circle cx="40" cy="40" r="2.2"/><circle cx="52" cy="4" r="2.2"/><circle cx="52" cy="16" r="2.2"/><circle cx="52" cy="28" r="2.2"/><circle cx="52" cy="40" r="2.2"/></svg><svg class="prick pr2" width="72" height="48" aria-hidden="true"><circle cx="4" cy="4" r="2.2"/><circle cx="4" cy="16" r="2.2"/><circle cx="4" cy="28" r="2.2"/><circle cx="4" cy="40" r="2.2"/><circle cx="16" cy="4" r="2.2"/><circle cx="16" cy="16" r="2.2"/><circle cx="16" cy="28" r="2.2"/><circle cx="16" cy="40" r="2.2"/><circle cx="28" cy="4" r="2.2"/><circle cx="28" cy="16" r="2.2"/><circle cx="28" cy="28" r="2.2"/><circle cx="28" cy="40" r="2.2"/><circle cx="40" cy="4" r="2.2"/><circle cx="40" cy="16" r="2.2"/><circle cx="40" cy="28" r="2.2"/><circle cx="40" cy="40" r="2.2"/><circle cx="52" cy="4" r="2.2"/><circle cx="52" cy="16" r="2.2"/><circle cx="52" cy="28" r="2.2"/><circle cx="52" cy="40" r="2.2"/><circle cx="64" cy="4" r="2.2"/><circle cx="64" cy="16" r="2.2"/><circle cx="64" cy="28" r="2.2"/><circle cx="64" cy="40" r="2.2"/></svg><svg class="motiv" viewBox="-200 0 610 260" aria-hidden="true" fill="none" stroke="#EFCAD7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" font-family="Inter,sans-serif" font-weight="600"><text x="-190" y="50" font-size="26" fill="#fff" stroke="none" fill-opacity=".6" font-style="italic">f(x) = x²</text><text x="-190" y="128" font-size="22" fill="#fff" stroke="none" fill-opacity=".6" font-style="italic">x² = 25</text><circle cx="90" cy="130" r="62"/><path d="M90 130V68M90 130l50 32" /><path d="M90 100a30 30 0 0 1 26 46" stroke-dasharray="4 5"/>
+ <ellipse cx="225" cy="55" rx="55" ry="16"/><path d="M170 55v140M280 55v140"/><path d="M170 195a55 16 0 0 0 110 0"/><path d="M170 195a55 16 0 0 1 110 0" stroke-dasharray="6 6"/><path d="M225 55v140" stroke-dasharray="6 6"/>
+ <path d="M300 230h90"/><rect x="306" y="190" width="16" height="40" fill="#ffffff33"/><rect x="330" y="160" width="16" height="70" fill="#ffffff33"/><rect x="354" y="120" width="16" height="110" fill="#ffffff33"/><rect x="378" y="70" width="16" height="160" fill="#ffffff33"/></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak9.html">Åk 9</a> / <a href="../ak9/lektioner.html">Lektioner</a> / 5.1</div><h1>5.1 Sannolikhet och träddiagram</h1><div class="etikett">Åk 9 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
+<div class="gg-scen" id="ggScen">
+<img id="ggA" alt="" src="genomgang/5.1/s01.webp"><img id="ggB" alt="" class="dold">
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+</div>
+<div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
+<p class="gg-text" id="ggText" aria-live="polite">Sannolikhet för en händelse. Du tar en kula ur påsen.</p>
+<div class="gg-knappar">
+<button type="button" id="ggBak" aria-label="Föregående steg">&#9664;&#xFE0E; Bakåt</button>
+<button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
+<button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
+</div>
+<div class="gg-rad"><span id="ggNr">Steg 1 av 37</span>
+<label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
+<label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
+<label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
+<p class="gg-info" id="ggInfo" hidden></p>
+</div>
+<style>
+.gg{max-width:min(980px,calc((100vh - 250px)*2.01));margin:0 auto}
+.gg-scen{position:relative;aspect-ratio:1600/797;background:#fff;border:2px solid var(--ram,#d9d4c7);border-radius:18px;overflow:hidden}
+.gg-scen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s ease}
+.gg-scen img.dold{opacity:0}
+.gg-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;background:rgba(255,255,255,.82);cursor:pointer;font:inherit;color:var(--ink)}
+.gg-start[hidden],.gg-rad label[hidden]{display:none}
+.gg-start b{font-size:24px} .gg-start small{font-size:15px;color:#4a4a4a}
+.gg-trekant{width:84px;height:84px;border-radius:50%;background:var(--ink);position:relative}
+.gg-trekant:after{content:"";position:absolute;left:33px;top:24px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
+.gg-prog{height:6px;background:#e6e2d8;border-radius:99px;margin:12px 0 0;overflow:hidden}
+.gg-prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+.gg-text{min-height:3.2em;font-size:20px;line-height:1.45;margin:14px 0 6px;padding:14px 18px;background:#fff;border-radius:14px;border:1px solid var(--ram,#d9d4c7)}
+.gg-knappar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.gg-knappar button{font:inherit;font-weight:700;font-size:17px;padding:12px 20px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;min-width:112px}
+.gg-knappar button.stor{background:var(--ink);color:#fff;min-width:150px}
+.gg-knappar button:disabled{opacity:.35;cursor:default}
+.gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
+.gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
+.gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
+@media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
+.gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
+</style>
+<script>
+(function(){
+var S=[{"b": "genomgang/5.1/s01.webp", "v": "Sannolikhet för en händelse. Du tar en kula ur påsen.", "t": "Nu ska vi repetera sannolikhet för en händelse. Du tar en kula ur en påse."}, {"b": "genomgang/5.1/s02.webp", "v": "I påsen finns 3 röda, 5 blå och 2 gula kulor.", "t": "I påsen finns tre röda, fem blå och två gula kulor. Det är tio kulor."}, {"b": "genomgang/5.1/s03.webp", "v": "P(blå) = 5/10 = 0,5 = 50 %.", "t": "Sannolikheten för blå är fem tiondelar, alltså noll komma fem eller femtio procent."}, {"b": "genomgang/5.1/s04.webp", "v": "P(inte gul) = 8/10 = 80 %.", "t": "Sannolikheten för inte gul är åtta tiondelar, alltså åttio procent."}, {"b": "genomgang/5.1/s05.webp", "v": "P(röd) + P(blå) + P(gul) = 3/10 + 5/10 + 2/10 = 1.", "t": "Sannolikheterna för röd, blå och gul är tre tiondelar, fem tiondelar och två tiondelar. Tillsammans blir det ett."}, {"b": "genomgang/5.1/s06.webp", "v": "P = antalet gynnsamma utfall / antalet möjliga utfall.", "t": "Sannolikheten är antalet gynnsamma utfall delat med antalet möjliga utfall."}, {"b": "genomgang/5.1/s07.webp", "v": "Tre former: Samma sannolikhet kan skrivas i bråkform, decimalform eller procentform.", "t": "Samma sannolikhet kan skrivas i bråkform, decimalform eller procentform."}, {"b": "genomgang/5.1/s08.webp", "v": "Summan är 1: Lägger vi ihop sannolikheterna för alla möjliga utfall blir summan 1, det vill säga 100 %.", "t": "Lägger vi ihop sannolikheterna för alla möjliga utfall blir summan ett, alltså hundra procent."}, {"b": "genomgang/5.1/s09.webp", "v": "Två dragningar med återläggning. 3 röda och 2 blå kulor. Kulan läggs tillbaka.", "t": "Nu ska vi göra två dragningar med återläggning. I påsen finns tre röda och två blå kulor. Kulan läggs tillbaka."}, {"b": "genomgang/5.1/s10.webp", "v": "1:a kulan: röd 3/5, blå 2/5.", "t": "Första kulan är röd med sannolikheten tre femtedelar och blå med sannolikheten två femtedelar."}, {"b": "genomgang/5.1/s11.webp", "v": "2:a kulan: samma sannolikheter, 3/5 och 2/5.", "t": "Kulan läggs tillbaka, så andra kulan har samma sannolikheter, tre femtedelar och två femtedelar."}, {"b": "genomgang/5.1/s12.webp", "v": "RR: 3/5 · 3/5 = 9/25.", "t": "Röd och röd: tre femtedelar gånger tre femtedelar är nio tjugofemtedelar."}, {"b": "genomgang/5.1/s13.webp", "v": "RB: 3/5 · 2/5 = 6/25, BR: 2/5 · 3/5 = 6/25, BB: 2/5 · 2/5 = 4/25.", "t": "Röd och blå är sex tjugofemtedelar. Blå och röd är sex tjugofemtedelar. Blå och blå är fyra tjugofemtedelar."}, {"b": "genomgang/5.1/s14.webp", "v": "Oberoende händelser: Kulan läggs tillbaka. Påsen är likadan vid andra dragningen.", "t": "Händelserna är oberoende. Kulan läggs tillbaka, så påsen är likadan vid andra dragningen."}, {"b": "genomgang/5.1/s15.webp", "v": "Multiplicera längs grenarna: P(röd, röd) = 3/5 · 3/5 = 9/25.", "t": "Vi multiplicerar längs grenarna. Sannolikheten för röd och röd är tre femtedelar gånger tre femtedelar, alltså nio tjugofemtedelar."}, {"b": "genomgang/5.1/s16.webp", "v": "Kontroll: Alla vägar tillsammans ger summan 1.", "t": "Kontrollera att alla vägar tillsammans ger summan ett."}, {"b": "genomgang/5.1/s17.webp", "v": "Flera vägar – addera. Med återläggning: en röd och en blå kula?", "t": "Nu ska vi räkna ut sannolikheten för en röd och en blå kula, med återläggning."}, {"b": "genomgang/5.1/s18.webp", "v": "Träddiagrammet med 3/5 och 2/5 på varje gren.", "t": "Här är träddiagrammet med tre femtedelar och två femtedelar på varje gren."}, {"b": "genomgang/5.1/s19.webp", "v": "RB: 3/5 · 2/5 = 6/25.", "t": "Vägen röd sedan blå ger tre femtedelar gånger två femtedelar, alltså sex tjugofemtedelar."}, {"b": "genomgang/5.1/s20.webp", "v": "BR: 2/5 · 3/5 = 6/25.", "t": "Vägen blå sedan röd ger två femtedelar gånger tre femtedelar, också sex tjugofemtedelar."}, {"b": "genomgang/5.1/s21.webp", "v": "6/25 + 6/25 = 12/25 = 48 %.", "t": "Vi adderar vägarna. Sex tjugofemtedelar plus sex tjugofemtedelar är tolv tjugofemtedelar, alltså fyrtioåtta procent."}, {"b": "genomgang/5.1/s22.webp", "v": "Multiplicera längs en väg i trädet.", "t": "Multiplicera längs en väg i trädet."}, {"b": "genomgang/5.1/s23.webp", "v": "Addera när händelsen kan hända på flera olika vägar.", "t": "Addera när händelsen kan hända på flera olika vägar."}, {"b": "genomgang/5.1/s24.webp", "v": "Tänk på: Ordningen spelar roll i trädet. Röd sedan blå och blå sedan röd är två olika vägar.", "t": "Tänk på att ordningen spelar roll i trädet. Röd sedan blå, och blå sedan röd, är två olika vägar."}, {"b": "genomgang/5.1/s25.webp", "v": "Två dragningar utan återläggning. 3 röda och 2 blå kulor. Kulan läggs inte tillbaka.", "t": "Nu ska vi göra två dragningar utan återläggning. Kulan läggs inte tillbaka."}, {"b": "genomgang/5.1/s26.webp", "v": "1:a kulan: röd 3/5, blå 2/5.", "t": "Första kulan är röd med sannolikheten tre femtedelar och blå med sannolikheten två femtedelar."}, {"b": "genomgang/5.1/s27.webp", "v": "Efter en röd kula: 2 röda och 2 blå kvar, alltså 2/4 och 2/4. Efter en blå: 3/4 och 1/4.", "t": "Efter en röd kula finns två röda och två blå kvar. Då är det två fjärdedelar för varje färg. Efter en blå kula är det tre fjärdedelar röd och en fjärdedel blå."}, {"b": "genomgang/5.1/s28.webp", "v": "P(röd, röd) = 3/5 · 2/4 = 3/10.", "t": "Sannolikheten för röd och röd är tre femtedelar gånger två fjärdedelar, alltså tre tiondelar."}, {"b": "genomgang/5.1/s29.webp", "v": "Beroende händelser: Kulan läggs inte tillbaka. Påsen ändras till andra dragningen.", "t": "Händelserna är beroende. Kulan läggs inte tillbaka, så påsen ändras till andra dragningen."}, {"b": "genomgang/5.1/s30.webp", "v": "Nämnaren blir 1 mindre: Det finns en kula mindre i påsen.", "t": "Nämnaren blir ett mindre, eftersom det finns en kula mindre i påsen."}, {"b": "genomgang/5.1/s31.webp", "v": "Jämför: med återläggning 9/25 = 36 %, utan 3/10 = 30 %.", "t": "Jämför. Med återläggning är sannolikheten för två röda trettiosex procent. Utan återläggning är den trettio procent."}, {"b": "genomgang/5.1/s32.webp", "v": "Exempel – lotta två elever. I en klass finns 12 tjejer och 13 killar. Två elever lottas för att representera klassen. a) Hur stor är sannolikheten att båda är tjejer? b) Hur stor är sannolikheten att det blir en tjej och en kille?", "t": "Nu ett exempel. I en klass finns tolv tjejer och tretton killar. Två elever lottas för att representera klassen. a: Hur stor är sannolikheten att båda är tjejer? b: Hur stor är sannolikheten att det blir en tjej och en kille?"}, {"b": "genomgang/5.1/s33.webp", "v": "P(tjej först) = 12/25. Två elever lottas, en i taget. 12 av 25 är tjejer.", "t": "Eleverna lottas en i taget. Tolv av tjugofem är tjejer. Sannolikheten för tjej först är tolv tjugofemtedelar."}, {"b": "genomgang/5.1/s34.webp", "v": "P(tjej sedan) = 11/24. Utan återläggning: 11 tjejer av 24 elever kvar.", "t": "Det är utan återläggning. Nu finns elva tjejer av tjugofyra elever kvar. Sannolikheten är elva tjugofjärdedelar."}, {"b": "genomgang/5.1/s35.webp", "v": "P(två tjejer) = 12/25 · 11/24 = 132/600 = 22 %. Multiplicera längs vägen.", "t": "Vi multiplicerar längs vägen. Tolv tjugofemtedelar gånger elva tjugofjärdedelar är hundratrettiotvå sexhundradelar, alltså tjugotvå procent."}, {"b": "genomgang/5.1/s36.webp", "v": "P(en av varje) = 156/600 + 156/600 = 52 %. Två vägar: tjej-kille och kille-tjej.", "t": "En av varje kan hända på två vägar, tjej sedan kille eller kille sedan tjej. Varje väg ger hundrafemtiosex sexhundradelar. Tillsammans blir det femtiotvå procent."}, {"b": "genomgang/5.1/s37.webp", "v": "Svar: a) Sannolikheten är 22 %. b) Sannolikheten är 52 %.", "t": "Svar: a: Sannolikheten är tjugotvå procent. b: Sannolikheten är femtiotvå procent."}];
+var $=function(i){return document.getElementById(i)};
+var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
+S.forEach(function(s){var im=new Image();im.src=s.b});
+var valRost=$('ggRost'),NYK='mk-gg-rost';
+function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
+  try{spar=localStorage.getItem(NYK)||''}catch(e){}
+  valRost.innerHTML=v.length?'':'<option value="">Ingen svensk röst hittades</option>';
+  v.forEach(function(x){var o=document.createElement('option');o.value=x.name;o.textContent=x.name;valRost.appendChild(o)});
+  rost=v.filter(function(x){return x.name===spar})[0]||v.filter(function(x){return /alva|natural|google|online/i.test(x.name)})[0]||v[0]||null;
+  if(rost)valRost.value=rost.name;}
+valRost.onchange=function(){var v=ss?ss.getVoices().filter(function(x){return x.name===valRost.value})[0]:null;if(!v)return;rost=v;
+  try{localStorage.setItem(NYK,v.name)}catch(e){}
+  if(spelar)kor();else{stopp();var u=new SpeechSynthesisUtterance('Hej! Så här låter den här rösten.');u.lang='sv-SE';u.voice=v;u.rate=0.95;ss.speak(u);}};
+if(ss){valjRost();if(ss.addEventListener)ss.addEventListener('voiceschanged',valjRost);else ss.onvoiceschanged=valjRost;}
+function visa(){
+  var s=S[i],ny=vis===A?B:A;
+  if(vis.getAttribute('src')!==s.b){ny.src=s.b;ny.classList.remove('dold');vis.classList.add('dold');vis=ny;}
+  txt.textContent=s.v;nrt.textContent='Steg '+(i+1)+' av '+S.length;
+  prog.style.width=((i+1)/S.length*100)+'%';
+  bak.disabled=i===0;fram.disabled=i===S.length-1;
+}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
+function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
+var klar=false;
+function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
+function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
+function kor(){
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
+  var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
+  if(!auto&&(!ljud.checked||!ss))return;
+  var t=S[i].t,paus=lugn.checked?1600:900;
+  var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};
+  if(!ljud.checked||!ss){timer=setTimeout(function(){if(mitt===tok)nasta()},lasTid(S[i].v));return;}
+  var delar=t.match(/[^.!?:]+[.!?:]?/g)||[t],kvar=delar.length;
+  delar.forEach(function(d){
+    var u=new SpeechSynthesisUtterance(d.trim());u.lang='sv-SE';if(rost)u.voice=rost;u.rate=lugn.checked?0.82:0.95;
+    u.onend=function(){if(--kvar===0)vidare()};u.onerror=function(e){if(e.error!=='interrupted'&&e.error!=='canceled'&&--kvar===0)vidare()};
+    ss.speak(u);
+  });
+  // reserv om webbläsaren aldrig säger att uppläsningen är klar
+  timer=setTimeout(function(){if(mitt===tok)vidare()},t.length*110+6000);
+}
+function spelaPaus(){
+  start.hidden=true;
+  if(spelar){spelar=false;stopp();}
+  else{if(klar&&i===S.length-1){i=0;visa();}klar=false;spelar=true;kor();}
+  knapp();
+}
+start.onclick=function(){
+  var g=$('gg'),r=g.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)g.scrollIntoView({behavior:'smooth',block:'start'});
+  if(ljud.checked&&ss&&!rost)info.hidden=false,info.textContent='Din enhet hittade ingen svensk röst. Texten läses ändå upp om det går, och den står alltid under bilden.';
+  spelaPaus();
+};
+spela.onclick=spelaPaus;
+bak.onclick=function(){if(i>0){start.hidden=true;i--;klar=false;visa();kor();knapp();}};
+fram.onclick=function(){if(i<S.length-1){start.hidden=true;i++;visa();kor();knapp();}};
+ljud.onchange=lugn.onchange=function(){if(spelar)kor();};
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||(e.key===' '&&e.target.tagName==='BUTTON'))return;
+  if(e.key==='ArrowRight')fram.onclick();else if(e.key==='ArrowLeft')bak.onclick();else if(e.key===' '){e.preventDefault();spelaPaus();}});
+window.addEventListener('pagehide',stopp);
+document.addEventListener('visibilitychange',function(){if(document.hidden&&spelar){spelar=false;stopp();knapp();}});
+visa();
+})();
+</script><p style="margin-top:26px;text-align:center"><a class="knapp" href="lektioner.html">← Tillbaka till Lektioner</a></p></div></section></main>
+<footer><div class="rand" aria-hidden="true"><i style="background:#5A8D7A"></i><i style="background:#537FB1"></i><i style="background:#B0607E"></i></div><div class="wrap"><b>Mattekompassen</b><span>Matematik för åk 7–9 på Örtagårdsskolan. Frågor? Fråga eller mejla din <a class="mejl" data-u="nikola.petranovic" data-d="skola.malmo.se" href="#">lärare</a>.</span></div></footer>
+<script>document.querySelectorAll('a.mejl').forEach(function(a){a.href='mailto:'+a.dataset.u+'@'+a.dataset.d})</script>
+</body></html>
