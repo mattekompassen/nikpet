@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 5.3</div><h1>5.3 Relativ frekvens</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/5.3/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Varför relativ frekvens? Betyg på boken Cirkeln.</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 22</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 22</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/5.3/s01.webp", "v": "Varför relativ frekvens? Betyg på boken Cirkeln.", "t": "Varför behöver vi relativ frekvens? Två klasser har gett betyg på boken Cirkeln."}, {"b": "genomgang/5.3/s02.webp", "v": "Två frekvenstabeller: i 7D är n = 20 och i 7E är n = 25.", "t": "Här är två frekvenstabeller. I klass sju D svarade tjugo elever och i sju E svarade tjugofem elever."}, {"b": "genomgang/5.3/s03.webp", "v": "Betyget 4: 7D 8/20 = 40 % och 7E 10/25 = 40 %.", "t": "I sju D gav åtta av tjugo betyget fyra. Det är fyrtio procent. I sju E gav tio av tjugofem betyget fyra. Det är också fyrtio procent."}, {"b": "genomgang/5.3/s04.webp", "v": "Olika stora grupper: 8 elever i 7D och 10 elever i 7E gav betyget 4. Men klasserna är olika stora.", "t": "Åtta elever i sju D och tio elever i sju E gav betyget fyra. Men klasserna är olika stora."}, {"b": "genomgang/5.3/s05.webp", "v": "Jämför andelen: lika stor andel gav betyget 4 i båda klasserna, 40 %.", "t": "Därför jämför vi andelen. Lika stor andel gav betyget fyra i båda klasserna, fyrtio procent."}, {"b": "genomgang/5.3/s06.webp", "v": "Relativ frekvens = f / n, delen delat med det hela.", "t": "Relativ frekvens är f delat med n, alltså delen delat med det hela."}, {"b": "genomgang/5.3/s07.webp", "v": "Frekvenstabell med relativ frekvens, klass 7D: n = 20.", "t": "Nu gör vi en frekvenstabell med relativ frekvens för klass sju D, där n är tjugo."}, {"b": "genomgang/5.3/s08.webp", "v": "Betyg 1: 1/20 = 5 %, 2: 3/20 = 15 %, 3: 5/20 = 25 %, 4: 8/20 = 40 %, 5: 3/20 = 15 %. Summa 100 %.", "t": "Betyget ett: en tjugondel, fem procent. Betyget två: tre tjugondelar, femton procent. Betyget tre: fem tjugondelar, tjugofem procent. Betyget fyra: åtta tjugondelar, fyrtio procent. Betyget fem: tre tjugondelar, femton procent. Summan är hundra procent."}, {"b": "genomgang/5.3/s09.webp", "v": "Tredje kolumnen: dividera frekvensen med n. Skriv gärna i procent.", "t": "I tredje kolumnen dividerar vi frekvensen med n. Skriv gärna svaret i procent."}, {"b": "genomgang/5.3/s10.webp", "v": "Summan av de relativa frekvenserna är 100 %. S:a betyder summa.", "t": "Summan av de relativa frekvenserna är hundra procent. S kolon a betyder summa."}, {"b": "genomgang/5.3/s11.webp", "v": "Ibland blir summan 99 % eller 101 %. Det beror på att värdena är avrundade.", "t": "Ibland blir summan nittionio eller hundraen procent. Det beror på att värdena är avrundade."}, {"b": "genomgang/5.3/s12.webp", "v": "Exempel: hur många barn finns det i varje familj i 7B?", "t": "Nu ett exempel. Hur många barn finns det i varje familj i klass sju B? Här är alla tjugofem svar."}, {"b": "genomgang/5.3/s13.webp", "v": "1 barn: 6/25 = 24 %, 2: 9/25 = 36 %, 3: 5/25 = 20 %, 4: 4/25 = 16 %, 5: 1/25 = 4 %. n = 25.", "t": "Ett barn: sex av tjugofem, tjugofyra procent. Två barn: nio av tjugofem, trettiosex procent. Tre barn: fem av tjugofem, tjugo procent. Fyra barn: fyra av tjugofem, sexton procent. Fem barn: en av tjugofem, fyra procent."}, {"b": "genomgang/5.3/s14.webp", "v": "Ett stolpdiagram visar den relativa frekvensen i procent.", "t": "Vi ritar ett stolpdiagram med den relativa frekvensen i procent."}, {"b": "genomgang/5.3/s15.webp", "v": "Frekvens: räkna hur många gånger varje värde förekommer. n = 25 elever.", "t": "Räkna först hur många gånger varje värde förekommer. Det är tjugofem elever."}, {"b": "genomgang/5.3/s16.webp", "v": "6/25 = 24/100 = 24 %. Förläng med 4.", "t": "Sex tjugofemtedelar förlänger vi med fyra och får tjugofyra hundradelar, alltså tjugofyra procent."}, {"b": "genomgang/5.3/s17.webp", "v": "Stolpdiagram: relativa frekvensen längs y-axeln. Gradera i procent.", "t": "I stolpdiagrammet står den relativa frekvensen längs y-axeln. Gradera axeln i procent."}, {"b": "genomgang/5.3/s18.webp", "v": "Vilken andel är störst?", "t": "Vilken andel är störst? Vi jämför."}, {"b": "genomgang/5.3/s19.webp", "v": "Lag A: 12 vinster av 20 matcher, 12/20 = 60 %.", "t": "Lag A vann tolv av tjugo matcher. Det är sextio procent."}, {"b": "genomgang/5.3/s20.webp", "v": "Lag B: 15 vinster av 30 matcher, 15/30 = 50 %.", "t": "Lag B vann femton av trettio matcher. Det är femtio procent. Lag B vann fler matcher, men lag A har störst andel vinster."}, {"b": "genomgang/5.3/s21.webp", "v": "Klass 7C: 9 av 25 cyklar, 9/25 = 36 %.", "t": "I klass sju C cyklar nio av tjugofem. Det är trettiosex procent."}, {"b": "genomgang/5.3/s22.webp", "v": "Klass 7D: 8 av 20 cyklar, 8/20 = 40 %.", "t": "I klass sju D cyklar åtta av tjugo. Det är fyrtio procent. Färre elever cyklar, men andelen är större."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};

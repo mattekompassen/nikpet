@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 5.1</div><h1>5.1 Sannolikhet</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/5.1/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Likformig och olikformig sannolikhet.</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 28</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 28</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/5.1/s01.webp", "v": "Likformig och olikformig sannolikhet.", "t": "Nu ska vi titta på likformig och olikformig sannolikhet."}, {"b": "genomgang/5.1/s02.webp", "v": "En tärning har 6 möjliga utfall, och de är lika sannolika.", "t": "En tärning har sex möjliga utfall. Alla är lika sannolika."}, {"b": "genomgang/5.1/s03.webp", "v": "Två tärningar: 36 möjliga utfall. Summan 6 kan fås på 5 sätt, summan 3 bara på 2 sätt.", "t": "Med två tärningar finns det trettiosex möjliga utfall. Summan sex kan man få på fem sätt, men summan tre bara på två sätt."}, {"b": "genomgang/5.1/s04.webp", "v": "Utfall: ett möjligt resultat. En tärning har 6 möjliga utfall.", "t": "Ett utfall är ett möjligt resultat. En tärning har sex möjliga utfall."}, {"b": "genomgang/5.1/s05.webp", "v": "Likformig: alla utfall är lika sannolika, till exempel en tärning eller ett mynt.", "t": "Likformig sannolikhet betyder att alla utfall är lika sannolika, till exempel när man kastar en tärning eller singlar ett mynt."}, {"b": "genomgang/5.1/s06.webp", "v": "Olikformig: utfallen är inte lika sannolika. Summan 6 är vanligare än summan 3.", "t": "Olikformig sannolikhet betyder att utfallen inte är lika sannolika. Med två tärningar är summan sex vanligare än summan tre."}, {"b": "genomgang/5.1/s07.webp", "v": "Beräkna sannolikheten.", "t": "Nu ska vi beräkna en sannolikhet."}, {"b": "genomgang/5.1/s08.webp", "v": "Hur stor är sannolikheten att få ett jämnt tal med en tärning?", "t": "Hur stor är sannolikheten att få ett jämnt tal när man kastar en tärning?"}, {"b": "genomgang/5.1/s09.webp", "v": "De gynnsamma utfallen är 2, 4 och 6.", "t": "De gynnsamma utfallen är två, fyra och sex."}, {"b": "genomgang/5.1/s10.webp", "v": "Sannolikheten = antalet gynnsamma utfall / antalet möjliga utfall.", "t": "Sannolikheten är antalet gynnsamma utfall delat med antalet möjliga utfall."}, {"b": "genomgang/5.1/s11.webp", "v": "Gynnsamma utfall: 2, 4 och 6, alltså 3 stycken.", "t": "Det finns tre gynnsamma utfall: två, fyra och sex."}, {"b": "genomgang/5.1/s12.webp", "v": "P(jämnt tal) = 3/6 = 1/2 = 0,5 = 50 %. Svara i bråk, decimal eller procent.", "t": "Sannolikheten för ett jämnt tal är tre sjättedelar. Det är en halv, noll komma fem eller femtio procent."}, {"b": "genomgang/5.1/s13.webp", "v": "Svar: sannolikheten är 50 %.", "t": "Svaret är: sannolikheten är femtio procent."}, {"b": "genomgang/5.1/s14.webp", "v": "Exempel: Linus tar en kula.", "t": "Nu ett exempel där Linus tar en kula."}, {"b": "genomgang/5.1/s15.webp", "v": "a) Hur stor är sannolikheten att Linus tar en röd kula? Svara i procent. b) Han lägger tillbaka kulan varje gång. Hur många blå bör han få på 300 försök?", "t": "a. Hur stor är sannolikheten att Linus tar en röd kula? Svara i procent. b. Han lägger tillbaka kulan varje gång. Hur många blå kulor bör han få på trehundra försök?"}, {"b": "genomgang/5.1/s16.webp", "v": "Det finns 3 röda, 12 blå och 5 gröna kulor, alltså 20 kulor.", "t": "Det finns tre röda, tolv blå och fem gröna kulor. Det är tjugo kulor."}, {"b": "genomgang/5.1/s17.webp", "v": "a) P(röd) = 3/20 = (3 · 5)/(20 · 5) = 15/100 = 15 %. Förläng med 5.", "t": "a. Sannolikheten för röd är tre tjugondelar. Vi förlänger med fem och får femton hundradelar, alltså femton procent."}, {"b": "genomgang/5.1/s18.webp", "v": "b) P(blå) = 12/20 = 3/5. Förkorta med 4.", "t": "b. Sannolikheten för blå är tolv tjugondelar. Vi förkortar med fyra och får tre femtedelar."}, {"b": "genomgang/5.1/s19.webp", "v": "Antal blå: 3/5 av 300 = 300/5 · 3 = 180. Tre femtedelar av försöken.", "t": "Tre femtedelar av trehundra försök. Trehundra delat med fem är sextio, och sextio gånger tre är hundraåttio."}, {"b": "genomgang/5.1/s20.webp", "v": "Svar: a) 15 %, b) ungefär 180 gånger.", "t": "Svaret är: a, femton procent, och b, ungefär hundraåttio gånger."}, {"b": "genomgang/5.1/s21.webp", "v": "Från 0 till 1: en vanlig tärning.", "t": "Sannolikheten går från noll till ett. Vi tittar på en vanlig tärning."}, {"b": "genomgang/5.1/s22.webp", "v": "0 = omöjligt, 1/2 = lika troligt, 1 = säkert.", "t": "Noll betyder omöjligt. En halv betyder att det är lika troligt att det händer som att det inte händer. Ett betyder säkert."}, {"b": "genomgang/5.1/s23.webp", "v": "P(7) = 0 och P(sexa) = 1/6.", "t": "Att slå en sjua har sannolikheten noll. Att slå en sexa har sannolikheten en sjättedel."}, {"b": "genomgang/5.1/s24.webp", "v": "P(jämnt) = 1/2, P(inte sexa) = 5/6 och P(1–6) = 1.", "t": "Att slå ett jämnt tal har sannolikheten en halv. Att inte slå en sexa har sannolikheten fem sjättedelar. Att slå ett till sex har sannolikheten ett."}, {"b": "genomgang/5.1/s25.webp", "v": "P(6) + P(inte 6) = 1/6 + 5/6 = 6/6 = 1.", "t": "Sannolikheten för sexa plus sannolikheten för inte sexa är en sjättedel plus fem sjättedelar. Det är sex sjättedelar, alltså ett."}, {"b": "genomgang/5.1/s26.webp", "v": "Omöjligt: sannolikheten är 0. Att slå en 7:a: P(7) = 0.", "t": "Något som är omöjligt har sannolikheten noll, till exempel att slå en sjua."}, {"b": "genomgang/5.1/s27.webp", "v": "Säkert: sannolikheten är 1 = 100 %. Att slå 1–6.", "t": "Något som är säkert har sannolikheten ett, alltså hundra procent, till exempel att slå ett tal mellan ett och sex."}, {"b": "genomgang/5.1/s28.webp", "v": "P(A) + P(inte A) = 1. Händelsen A händer eller händer inte.", "t": "Sannolikheten för A plus sannolikheten för inte A är alltid ett. Händelsen A händer, eller så händer den inte."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};

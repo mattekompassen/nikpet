@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 5.2</div><h1>5.2 Tabeller och diagram</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/5.2/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Frekvenstabell: hur många personer bor i varje lägenhet i ett höghus?</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 24</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 24</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/5.2/s01.webp", "v": "Frekvenstabell: hur många personer bor i varje lägenhet i ett höghus?", "t": "Nu ska vi titta på en frekvenstabell. Hur många personer bor i varje lägenhet i ett höghus?"}, {"b": "genomgang/5.2/s02.webp", "v": "Tabellen: 1 person i 3 lägenheter, 2 i 6, 3 i 5, 4 i 5, 5 i 4 och 6 i 2.", "t": "I tabellen ser vi att en person bor i tre lägenheter, två personer i sex lägenheter, tre personer i fem, fyra personer i fem, fem personer i fyra och sex personer i två lägenheter."}, {"b": "genomgang/5.2/s03.webp", "v": "n = 25. Till exempel bor 5 personer i 4 lägenheter.", "t": "Totalt är det tjugofem lägenheter. Till exempel bor fem personer i fyra av lägenheterna."}, {"b": "genomgang/5.2/s04.webp", "v": "Variabel x: det som varierar och som vi undersöker, antal personer.", "t": "Variabeln x är det som varierar och som vi undersöker. Här är det antalet personer."}, {"b": "genomgang/5.2/s05.webp", "v": "Frekvens f: hur många gånger ett värde förekommer. Frekvensen för 5 personer är 4.", "t": "Frekvensen f är hur många gånger ett värde förekommer. Frekvensen för fem personer är fyra."}, {"b": "genomgang/5.2/s06.webp", "v": "n är summan av frekvenserna. Här är det 25 lägenheter totalt.", "t": "n är summan av frekvenserna. Här är det tjugofem lägenheter totalt."}, {"b": "genomgang/5.2/s07.webp", "v": "Stolpdiagram och stapeldiagram.", "t": "Nu ska vi titta på stolpdiagram och stapeldiagram."}, {"b": "genomgang/5.2/s08.webp", "v": "Stolpdiagram: x har talvärden, till exempel antal personer.", "t": "I ett stolpdiagram har x talvärden, här antal personer."}, {"b": "genomgang/5.2/s09.webp", "v": "Stapeldiagram: x är namn eller sorter. Sågtandslinjen visar att axeln är kapad.", "t": "I ett stapeldiagram är x namn eller sorter, här namn på kompisar. Sågtandslinjen visar att axeln är kapad."}, {"b": "genomgang/5.2/s10.webp", "v": "Stolpdiagram använder vi när det vi undersöker har talvärden, till exempel antal personer.", "t": "Ett stolpdiagram använder vi när det vi undersöker har talvärden, till exempel antal personer."}, {"b": "genomgang/5.2/s11.webp", "v": "Stapeldiagram använder vi när det vi undersöker är namn eller sorter, till exempel länder eller kompisar.", "t": "Ett stapeldiagram använder vi när det vi undersöker är namn eller sorter, till exempel länder eller kompisar."}, {"b": "genomgang/5.2/s12.webp", "v": "Sågtandslinje: y-axeln börjar inte på 0. Titta noga på skalan!", "t": "En sågtandslinje betyder att y-axeln inte börjar på noll. Titta noga på skalan!"}, {"b": "genomgang/5.2/s13.webp", "v": "Linjediagram: folkmängden i Sverige.", "t": "Nu ska vi titta på ett linjediagram som visar folkmängden i Sverige."}, {"b": "genomgang/5.2/s14.webp", "v": "Diagrammet visar miljoner invånare från år 1750 till år 2000.", "t": "Diagrammet visar antalet invånare i miljoner, från år sjuttonhundrafemtio till år tvåtusen."}, {"b": "genomgang/5.2/s15.webp", "v": "År 1875 var folkmängden ungefär 4,3 miljoner.", "t": "År artonhundrasjuttiofem var folkmängden ungefär fyra komma tre miljoner."}, {"b": "genomgang/5.2/s16.webp", "v": "6 miljoner invånare var det omkring år 1925.", "t": "Sex miljoner invånare var det omkring år nittonhundratjugofem."}, {"b": "genomgang/5.2/s17.webp", "v": "Ett linjediagram visar hur något förändras med tiden.", "t": "Ett linjediagram visar hur något förändras med tiden."}, {"b": "genomgang/5.2/s18.webp", "v": "Läs av y för 1875: dra en hjälplinje upp från x-axeln till grafen. Ungefär 4,3 miljoner.", "t": "För att läsa av folkmängden år artonhundrasjuttiofem drar vi en hjälplinje upp från x-axeln till grafen, och sedan ut till y-axeln. Det blir ungefär fyra komma tre miljoner."}, {"b": "genomgang/5.2/s19.webp", "v": "Läs av x för 6 miljoner: dra en hjälplinje ut från y-axeln. Omkring år 1925.", "t": "För att se när folkmängden var sex miljoner drar vi en hjälplinje ut från y-axeln till grafen, och sedan ner till x-axeln. Det blir omkring år nittonhundratjugofem."}, {"b": "genomgang/5.2/s20.webp", "v": "Vilket diagram passar?", "t": "Vilket diagram passar? Vi tittar på några exempel."}, {"b": "genomgang/5.2/s21.webp", "v": "Antal syskon: stolpdiagram, eftersom det är talvärden.", "t": "Antal syskon passar i ett stolpdiagram, eftersom det är talvärden."}, {"b": "genomgang/5.2/s22.webp", "v": "Favoritfrukt: stapeldiagram, eftersom det är sorter.", "t": "Favoritfrukt passar i ett stapeldiagram, eftersom det är sorter."}, {"b": "genomgang/5.2/s23.webp", "v": "Temperatur under en dag: linjediagram, eftersom det handlar om tid.", "t": "Temperaturen under en dag passar i ett linjediagram, eftersom det handlar om tid."}, {"b": "genomgang/5.2/s24.webp", "v": "Din längd under fem år: linjediagram, eftersom det visar förändring.", "t": "Din längd under fem år passar också i ett linjediagram, eftersom det visar en förändring."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};
