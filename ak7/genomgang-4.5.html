@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 4.5</div><h1>4.5 Andel i procentform (I)</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/4.5/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Vad är procent?</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 30</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 30</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/4.5/s01.webp", "v": "Vad är procent?", "t": "Vad är procent? Det ska vi titta på nu."}, {"b": "genomgang/4.5/s02.webp", "v": "1 % = 1/100 = 0,01.", "t": "En procent är en hundradel, alltså noll komma noll ett."}, {"b": "genomgang/4.5/s03.webp", "v": "1/1 = 1,00 = 100 %.", "t": "En hel är ett komma noll noll, alltså hundra procent."}, {"b": "genomgang/4.5/s04.webp", "v": "1/2 = 0,50 = 50 %.", "t": "En halv är noll komma femtio, alltså femtio procent."}, {"b": "genomgang/4.5/s05.webp", "v": "1/4 = 0,25 = 25 %.", "t": "En fjärdedel är noll komma tjugofem, alltså tjugofem procent."}, {"b": "genomgang/4.5/s06.webp", "v": "1/5 = 0,20 = 20 %.", "t": "En femtedel är noll komma tjugo, alltså tjugo procent."}, {"b": "genomgang/4.5/s07.webp", "v": "1/10 = 0,10 = 10 %.", "t": "En tiondel är noll komma tio, alltså tio procent."}, {"b": "genomgang/4.5/s08.webp", "v": "Procent kommer från ”per centum”, per hundra. 1 % är en hundradel.", "t": "Ordet procent kommer från latinets per centum, som betyder per hundra. En procent är en hundradel."}, {"b": "genomgang/4.5/s09.webp", "v": "1 % = 1/100 = 0,01: procentform = bråkform = decimalform.", "t": "En procent är lika med en hundradel och lika med noll komma noll ett. Det är procentform, bråkform och decimalform."}, {"b": "genomgang/4.5/s10.webp", "v": "Samma andel: det är tre sätt att skriva samma andel.", "t": "Det är tre sätt att skriva samma andel."}, {"b": "genomgang/4.5/s11.webp", "v": "Exempel: 25 hundradelar = 0,25 = 25 %.", "t": "Till exempel är tjugofem hundradelar lika med noll komma tjugofem, som är lika med tjugofem procent."}, {"b": "genomgang/4.5/s12.webp", "v": "Omvandling till procentform.", "t": "Nu ska vi omvandla andelar till procentform."}, {"b": "genomgang/4.5/s13.webp", "v": "Andelen = delen / det hela.", "t": "Andelen är delen delat med det hela."}, {"b": "genomgang/4.5/s14.webp", "v": "Förläng med 4: 11/25 = (11 · 4)/(25 · 4) = 44/100 = 44 %.", "t": "Elva tjugofemtedelar förlänger vi med fyra. Elva gånger fyra är fyrtiofyra, och tjugofem gånger fyra är hundra. Det blir fyrtiofyra hundradelar, alltså fyrtiofyra procent."}, {"b": "genomgang/4.5/s15.webp", "v": "Förkorta med 2: 64/200 = (64 : 2)/(200 : 2) = 32/100 = 32 %.", "t": "Sextiofyra tvåhundradelar förkortar vi med två. Det blir trettiotvå hundradelar, alltså trettiotvå procent."}, {"b": "genomgang/4.5/s16.webp", "v": "Steg 1: skriv andelen i bråkform.", "t": "Steg ett. Skriv andelen i bråkform."}, {"b": "genomgang/4.5/s17.webp", "v": "Steg 2: gör om till hundradelar, nämnaren ska bli 100.", "t": "Steg två. Gör om till hundradelar. Nämnaren ska bli hundra."}, {"b": "genomgang/4.5/s18.webp", "v": "Förlänga: multiplicera täljare och nämnare med samma tal.", "t": "När vi förlänger multiplicerar vi täljaren och nämnaren med samma tal."}, {"b": "genomgang/4.5/s19.webp", "v": "Förkorta: dividera täljare och nämnare med samma tal.", "t": "När vi förkortar dividerar vi täljaren och nämnaren med samma tal."}, {"b": "genomgang/4.5/s20.webp", "v": "Exempel: hur många procent?", "t": "Nu ett exempel. Hur många procent är det?"}, {"b": "genomgang/4.5/s21.webp", "v": "a) 13 av 50 elever har valt tyska. b) I en flock med 300 fåglar finns 96 hanar. Hur många procent?", "t": "a. Tretton av femtio elever har valt tyska. b. I en flock med trehundra fåglar finns nittiosex hanar. Hur många procent är det?"}, {"b": "genomgang/4.5/s22.webp", "v": "a) 13/50 = (13 · 2)/(50 · 2) = 26/100 = 26 %. Förläng med 2 så att nämnaren blir 100.", "t": "a. Tretton femtiondelar förlänger vi med två, så att nämnaren blir hundra. Det blir tjugosex hundradelar, alltså tjugosex procent."}, {"b": "genomgang/4.5/s23.webp", "v": "b) 96/300 = (96 : 3)/(300 : 3) = 32/100 = 32 %. Förkorta med 3 så att nämnaren blir 100.", "t": "b. Nittiosex trehundradelar förkortar vi med tre, så att nämnaren blir hundra. Det blir trettiotvå hundradelar, alltså trettiotvå procent."}, {"b": "genomgang/4.5/s24.webp", "v": "Svar: a) 26 % av eleverna läser tyska. b) Det är 32 % hanar i fågelflocken.", "t": "Svaret är: a, tjugosex procent av eleverna läser tyska. b, det är trettiotvå procent hanar i fågelflocken."}, {"b": "genomgang/4.5/s25.webp", "v": "Redovisa: presentera och teckna din beräkning, skriv ut mellanledet och svara med hel mening.", "t": "Tänk på hur du redovisar. Presentera och teckna din beräkning, skriv ut mellanledet och svara med hel mening."}, {"b": "genomgang/4.5/s26.webp", "v": "Samma andel i tre former.", "t": "Nu ser vi samma andel skriven i tre former."}, {"b": "genomgang/4.5/s27.webp", "v": "2 av 5: 2/5 = 40/100 = 0,4 = 40 %.", "t": "Två av fem är två femtedelar. Det är fyrtio hundradelar, noll komma fyra eller fyrtio procent."}, {"b": "genomgang/4.5/s28.webp", "v": "3 av 4: 3/4 = 75/100 = 0,75 = 75 %.", "t": "Tre av fyra är tre fjärdedelar. Det är sjuttiofem hundradelar, noll komma sjuttiofem eller sjuttiofem procent."}, {"b": "genomgang/4.5/s29.webp", "v": "7 av 20: 7/20 = 35/100 = 0,35 = 35 %.", "t": "Sju av tjugo är sju tjugondelar. Det är trettiofem hundradelar, noll komma trettiofem eller trettiofem procent."}, {"b": "genomgang/4.5/s30.webp", "v": "9 av 10: 9/10 = 90/100 = 0,9 = 90 %.", "t": "Nio av tio är nio tiondelar. Det är nittio hundradelar, noll komma nio eller nittio procent."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};
