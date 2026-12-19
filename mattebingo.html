@@ -131,7 +131,7 @@ button{font-family:inherit;cursor:pointer}
 
 <!-- Lärarens val -->
 <div id="val" class="dold">
-  <a class="lank" href="larare-mattebingo.html">← Lärarsidan</a>
+  <a class="lank" id="tillLarsida" href="larare-mattebingo.html">← Lärarsidan</a>
   <div class="kort dold" id="loggain" style="text-align:left">
     <h2>Lärare: skriv lösenordet</h2>
     <div class="small">Samma lösenord som till lärarsidan.</div>
@@ -467,22 +467,27 @@ function oppnaLarare(){
 }
 // Kollegalänk (Nikola 2026-12-19): mattebingo.html#lank=NYCKEL&kap=7-2 öppnar lärarläget utan lösenordet.
 // Nyckeln öppnar bara bingot (egen kontrolltext data-token2), inte proven.
-var KOLLEGA = 'mb-kollega';
+var KOLLEGA = 'mb-kollega', KOLKAP = 'mb-kollega-kap';
 function b64url(t){ t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; return b64(t); }
 function larare(kapId){
   visa('val'); $('valkort').classList.add('dold'); $('lfort').innerHTML = '';
   var sparad = null, kol = null; try { sparad = sessionStorage.getItem(NYCKEL); kol = sessionStorage.getItem(KOLLEGA); } catch (e){}
   var tok = document.body.dataset.token, tok2 = document.body.dataset.token2;
-  var oppna = function(){ oppnaLarare(); var i = KAPITEL.map(function(K){ return K.id; }).indexOf(kapId || ''); if (i >= 0){ valtKap = i; ritaLek(); } };
+  // Kollegor (Nikola 2026-12-19) ser bara sitt kapitel: ingen Byt kapitel, ingen länk till lärarsidan.
+  var arKol = false;
+  var oppna = function(){
+    if (arKol){ try { kapId = kapId || sessionStorage.getItem(KOLKAP); if (kapId) sessionStorage.setItem(KOLKAP, kapId); } catch (e){} }
+    var dolj = arKol && !!kapId; $('bytKap').classList.toggle('dold', dolj); $('tillLarsida').classList.toggle('dold', arKol);
+    oppnaLarare(); var i = KAPITEL.map(function(K){ return K.id; }).indexOf(kapId || ''); if (i >= 0){ valtKap = i; ritaLek(); } };
   if (!tok){ oppna(); return; }
   var visaLogin = function(){ $('loggain').classList.remove('dold'); $('lpass').focus(); };
-  var provaKollega = function(){ if (kol && tok2) return provaNyckel(b64url(kol), tok2); return Promise.reject(0); };
+  var provaKollega = function(){ if (kol && tok2) return provaNyckel(b64url(kol), tok2).then(function(){ arKol = true; }); return Promise.reject(0); };
   (sparad ? provaNyckel(b64(sparad)) : Promise.reject(0)).catch(provaKollega).then(oppna, visaLogin);
 }
 function lasLank(){
   var m = location.hash.match(/^#lank=([A-Za-z0-9_-]+)(?:&kap=([\w-]+))?/);
   if (!m) return false;
-  try { sessionStorage.setItem(KOLLEGA, m[1]); } catch (e){}
+  try { sessionStorage.setItem(KOLLEGA, m[1]); sessionStorage.removeItem(KOLKAP); } catch (e){}
   try { history.replaceState(null, '', location.pathname + '#larare'); } catch (e){}
   larare(m[2]); return true;
 }
@@ -491,7 +496,7 @@ $('lform').addEventListener('submit', function(e){
   var ord = $('lpass').value.trim().toLowerCase().split(/\s+/).join(''), d = document.body.dataset;
   crypto.subtle.importKey('raw', new TextEncoder().encode(ord), 'PBKDF2', false, ['deriveBits'])
     .then(function(k){ return crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: b64(d.salt), iterations: +d.varv}, k, 256); })
-    .then(function(bits){ var raa = new Uint8Array(bits); return provaNyckel(raa).then(function(){ try { sessionStorage.setItem(NYCKEL, u8b64(raa)); } catch (x){} $('lfel').textContent = ''; oppnaLarare(); }); })
+    .then(function(bits){ var raa = new Uint8Array(bits); return provaNyckel(raa).then(function(){ try { sessionStorage.setItem(NYCKEL, u8b64(raa)); } catch (x){} $('lfel').textContent = ''; $('bytKap').classList.remove('dold'); $('tillLarsida').classList.remove('dold'); oppnaLarare(); }); })
     .catch(function(){ $('lfel').textContent = 'Fel lösenord. Försök igen.'; $('lpass').select(); });
 });
 if (!lasLank() && location.hash === '#larare') larare();
