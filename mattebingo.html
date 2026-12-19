@@ -98,7 +98,7 @@ button{font-family:inherit;cursor:pointer}
 }
 </style>
 </head>
-<body data-token="g/YAw80c3DeIyuxnhw+qneB+DcGcrIFShL4QAjNjt8aLIrkqrnpIOkVdHgOg" data-salt="bWF0dGVrb21wYXNzZW4tcHJvdg==" data-varv="250000">
+<body data-token="kmkIDfSdfFDviRwz+cZ7gz6YiJYGlUZSOPrgEa6Gj+WIRRPgGTJrXvY+a0hE" data-salt="bWF0dGVrb21wYXNzZW4tcHJvdg==" data-varv="250000">
 
 <!-- Startvy: elev skriver koden, läraren startar ett spel -->
 <div id="start">
@@ -152,7 +152,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="grid" id="grid"></div>
     <div class="eside">
       <div class="ebox" id="euppg">
-        <div class="small">Läraren visar nu</div>
+        <div class="small" id="eetikett">Läraren visar nu</div>
         <div class="enr" id="enr"></div>
         <div class="small" id="einstr">Räkna. Tryck på ditt svar och sedan <b>Lås svaret</b>.</div>
       </div>
@@ -161,7 +161,9 @@ button{font-family:inherit;cursor:pointer}
       <div class="esvar" id="esvar"></div>
       <div class="bingoruta dold" id="bingoruta"></div>
       <div class="ebox small" id="estat"></div>
+      <button class="knapp gul dold" id="nasta"></button>
       <button class="lank" id="hoppa" style="align-self:flex-start">Läraren har redan gått vidare? Hoppa över uppgiften</button>
+      <button class="lank dold" id="bakat" style="align-self:flex-start"></button>
     </div>
   </div>
 </div>
@@ -232,7 +234,7 @@ function startaElev(info){
   ES = spel(info);
   var nyckel = 'mb-elev-' + info.kod;
   E = las(nyckel);
-  if (!E || !E.rutor || E.rutor.length !== 16){ E = {kod: info.kod, rutor: nyBricka(ES), i: 0, ratt: 0, fel: 0, ff: 0, hopp: 0, linjer: [], logg: []}; }
+  if (!E || !E.rutor || E.rutor.length !== 16){ E = {kod: info.kod, rutor: nyBricka(ES), i: 0, ratt: 0, fel: 0, ff: 0, hopp: 0, linjer: [], logg: [], vantar: true}; }
   E.nyckel = nyckel;
   spara('mb-senast', info.kod);
   $('enamn').textContent = 'Åk ' + ES.K.ak + ' · ' + ES.K.namn;
@@ -248,17 +250,22 @@ function ritaElev(){
     var b = document.createElement('button');
     b.className = 'c' + (r.s ? ' ' + r.s : '') + (i === valdRuta ? ' val' : '') + (bingoCeller[i] ? ' bingo' : '') + (String(r.t).replace(/\{.*\}/, 'xx').length > 4 ? ' lang' : '');
     b.innerHTML = fmt(r.t);
-    b.disabled = !!r.s || slut;
+    b.disabled = !!r.s || slut || !!E.vantar;
     b.onclick = function(){ valdRuta = (valdRuta === i ? -1 : i); ritaElev(); };
     g.appendChild(b);
   });
-  $('enr').textContent = slut ? 'Spelet är slut' : 'Uppgift ' + (E.i + 1);
-  $('einstr').innerHTML = slut ? 'Bra jobbat! Visa gärna din bricka för läraren.' : 'Räkna. Tryck på ditt svar och sedan <b>Lås svaret</b>.';
+  var vant = !!E.vantar && !slut;
+  $('eetikett').textContent = vant ? (E.i ? 'Du har svarat' : 'Spelet börjar snart') : 'Läraren visar nu';
+  $('enr').textContent = slut ? 'Spelet är slut' : vant ? (E.i ? 'Uppgift ' + E.i + ' klar' : 'Redo!') : 'Uppgift ' + (E.i + 1);
+  $('einstr').innerHTML = slut ? 'Bra jobbat! Visa gärna din bricka för läraren.' : vant ? 'Vänta tills läraren visar <b>uppgift ' + (E.i + 1) + '</b> på tavlan.' : 'Räkna. Tryck på ditt svar och sedan <b>Lås svaret</b>.';
   var lasK = $('las');
   lasK.disabled = slut || valdRuta < 0;
+  lasK.classList.toggle('dold', vant); $('finnsInte').classList.toggle('dold', vant);
+  var nk = $('nasta'); nk.classList.toggle('dold', !vant); nk.innerHTML = 'Nu visar läraren uppgift ' + (E.i + 1) + ' ▸';
+  var bk = $('bakat'); bk.classList.toggle('dold', !(E.fram && !vant && !slut)); bk.textContent = '◂ Läraren visar fortfarande uppgift ' + E.i;
   lasK.innerHTML = valdRuta < 0 ? 'Välj en ruta' : 'Lås svaret: ' + fmt(E.rutor[valdRuta].t);
   $('finnsInte').disabled = slut;
-  $('hoppa').classList.toggle('dold', slut);
+  $('hoppa').classList.toggle('dold', slut || vant);
   var gjorda = E.i;
   $('estat').innerHTML = 'Hittills: <b>' + (E.ratt + E.ff) + ' rätt</b> av ' + gjorda + (E.linjer.length ? ' · <b>' + E.linjer.length + ' bingo</b>' : '') +
     '<br>Fyra rätt i rad (vågrätt, lodrätt eller diagonalt) = BINGO';
@@ -287,13 +294,15 @@ function svara(ruta){   // ruta = index eller -1 för "finns inte", null för ho
       if (ratt >= 0 && !E.rutor[ratt].s){ E.rutor[ratt].s = 'miss'; E.rutor[ratt].u = nr; } }
   }
   E.logg.push(ruta === null ? 'h' : ruta);
-  E.i++;
+  E.i++; E.vantar = true; E.fram = false;
   LINJER.forEach(function(L, li){ if (E.linjer.indexOf(li) < 0 && L.every(function(c){ return E.rutor[c].s === 'ok'; })) E.linjer.push(li); });
   valdRuta = -1; spara(E.nyckel, E); ritaElev();
 }
 $('las').onclick = function(){ if (valdRuta >= 0) svara(valdRuta); };
 $('finnsInte').onclick = function(){ svara(-1); };
 $('hoppa').onclick = function(){ svara(null); };
+$('nasta').onclick = function(){ E.vantar = false; E.fram = true; $('esvar').textContent = ''; spara(E.nyckel, E); ritaElev(); };
+$('bakat').onclick = function(){ E.vantar = true; E.fram = false; spara(E.nyckel, E); ritaElev(); };
 
 // ---------- Startvy ----------
 function forsokKod(){
