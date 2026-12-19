@@ -3,7 +3,7 @@
 // Svaren inom ett kapitel måste ha olika värden (0,25 och {1/4} räknas som samma).
 // Ändra aldrig ordningen i KAPITEL (spelkoden innehåller kapitlets nummer i listan).
 var KAPITEL = [
-  {id: '7-1', ak: 7, kap: 1, namn: 'Tal',
+  {id: '7-1', ak: 7, kap: 1, namn: 'Taluppfattning',
    lektioner: [['1.1', 'Naturliga tal'], ['1.2', 'Numeriska uttryck'], ['1.3', 'Hela tal'], ['1.4', 'Rationella tal'],
                ['1.5', 'Räkna med bråk'], ['1.6', 'Multiplikation och division'], ['1.7', 'Division med stora och små tal'],
                ['1.8', 'Avrundning och överslagsräkning']],
