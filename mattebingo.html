@@ -294,7 +294,7 @@ function ritaElev(){
   lasK.disabled = slut || valdRuta < 0;
   lasK.classList.toggle('dold', vant); $('finnsInte').classList.toggle('dold', vant);
   var nk = $('nasta'); nk.classList.toggle('dold', !vant); nk.innerHTML = 'Uppgift ' + (E.i + 1) + ' syns på tavlan – tryck här ▸';
-  var bk = $('bakat'); bk.classList.toggle('dold', !(E.fram && !vant && !slut)); bk.textContent = '◂ Läraren visar fortfarande uppgift ' + E.i;
+  var bk = $('bakat'); bk.classList.toggle('dold', !(E.fram && !vant && !slut)); bk.textContent = E.i ? '◂ Läraren visar fortfarande uppgift ' + E.i : '◂ Uppgift 1 syns inte på tavlan än';
   lasK.innerHTML = valdRuta < 0 ? 'Välj en ruta' : 'Lås svaret: ' + fmt(E.rutor[valdRuta].t);
   $('finnsInte').disabled = slut;
   $('hoppa').classList.toggle('dold', slut || vant);
