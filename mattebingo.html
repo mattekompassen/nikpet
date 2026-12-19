@@ -388,7 +388,7 @@ $('skapa').onclick = function(){
   if (n < 3){ $('valfel').textContent = 'Välj minst 3 ' + (KAPITEL[valtKap].utanNr ? 'områden' : 'lektioner') + ', annars blir det för få uppgifter.'; return; }
   $('valfel').textContent = '';
   var seed = Math.floor(Math.random() * 100);
-  L = {kod: goraKod(valtKap, mask, seed), i: -1, visaSvar: false, tid: valdTid};
+  L = {kod: goraKod(valtKap, mask, seed), i: -1, visaSvar: false, tid: valdTid, t: Date.now()};
   spara('mb-larare', L); startaLarare();
 };
 
@@ -422,7 +422,7 @@ function ritaProj(nyUppg){
       '<button class="knapp" id="pKolla">Kolla en bingo</button></div>';
   }
   var b;
-  if ((b = $('pNasta'))) b.onclick = function(){ L.i++; L.visaSvar = false; spara('mb-larare', L); ritaProj(true); };
+  if ((b = $('pNasta'))) b.onclick = function(){ L.i++; L.visaSvar = false; L.t = Date.now(); spara('mb-larare', L); ritaProj(true); };
   if ((b = $('pSvar'))) b.onclick = function(){ L.visaSvar = true; spara('mb-larare', L); ritaProj(false); };
   if ((b = $('pKolla'))) b.onclick = function(){
     var md = $('modal'); md.innerHTML = '<div class="pnr" style="color:#fff">Svar hittills – jämför med elevens bingorad</div><div class="lista">' + facit(L.i + 1) + '</div><button class="knapp gul" id="mStang">Stäng</button>';
@@ -457,9 +457,12 @@ function provaNyckel(raa, tok){
 function oppnaLarare(){
   $('loggain').classList.add('dold'); $('valkort').classList.remove('dold'); ritaVal();
   var l = las('mb-larare'), f = $('lfort'); f.innerHTML = '';
+  // Ett påbörjat spel visas bara samma dag (högst 6 timmar), och kan tas bort.
+  if (l && (!l.t || Date.now() - l.t > 6 * 3600 * 1000)){ localStorage.removeItem('mb-larare'); l = null; }
   if (l && lasKod(String(l.kod))){
-    f.innerHTML = '<div class="kort" style="text-align:left;margin:6px 0">Du har ett spel igång (kod ' + kodText(l.kod) + ', uppgift ' + Math.max(1, l.i + 1) + '). <button class="knapp" id="lFort">Fortsätt spelet</button></div>';
+    f.innerHTML = '<div class="kort" style="text-align:left;margin:6px 0">Du har ett spel igång (kod ' + kodText(l.kod) + ', uppgift ' + Math.max(1, l.i + 1) + '). <button class="knapp" id="lFort">Fortsätt spelet</button> <button class="lank" id="lTaBort">Ta bort</button></div>';
     $('lFort').onclick = function(){ L = l; startaLarare(); };
+    $('lTaBort').onclick = function(){ localStorage.removeItem('mb-larare'); f.innerHTML = ''; };
   }
 }
 // Kollegalänk (Nikola 2026-12-19): mattebingo.html#lank=NYCKEL&kap=7-2 öppnar lärarläget utan lösenordet.
