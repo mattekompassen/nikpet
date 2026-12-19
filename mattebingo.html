@@ -114,7 +114,7 @@ button{font-family:inherit;cursor:pointer}
 }
 </style>
 </head>
-<body data-token="kmkIDfSdfFDviRwz+cZ7gz6YiJYGlUZSOPrgEa6Gj+WIRRPgGTJrXvY+a0hE" data-salt="bWF0dGVrb21wYXNzZW4tcHJvdg==" data-varv="250000">
+<body data-token="kmkIDfSdfFDviRwz+cZ7gz6YiJYGlUZSOPrgEa6Gj+WIRRPgGTJrXvY+a0hE" data-token2="Bv+LZE8wCCtyvBdiTmmstq5h/BISA3h7wApUoyPoCII1/85ALOKZ62WvQdEF" data-salt="bWF0dGVrb21wYXNzZW4tcHJvdg==" data-varv="250000">
 
 <!-- Startvy: elev skriver koden, läraren startar ett spel -->
 <div id="start">
@@ -446,8 +446,8 @@ $('avsluta').onclick = function(){ clearInterval(klocka); localStorage.removeIte
 var NYCKEL = 'mk-prov-nyckel';
 function b64(t){ return Uint8Array.from(atob(t), function(c){ return c.charCodeAt(0); }); }
 function u8b64(a){ var t = ''; a.forEach(function(x){ t += String.fromCharCode(x); }); return btoa(t); }
-function provaNyckel(raa){
-  var tok = document.body.dataset.token;
+function provaNyckel(raa, tok){
+  if (tok === undefined) tok = document.body.dataset.token;
   if (!tok) return Promise.resolve(true);   // testversion utan lösenord
   var allt = b64(tok);
   return crypto.subtle.importKey('raw', raa, 'AES-GCM', false, ['decrypt'])
@@ -462,13 +462,26 @@ function oppnaLarare(){
     $('lFort').onclick = function(){ L = l; startaLarare(); };
   }
 }
-function larare(){
+// Kollegalänk (Nikola 2026-12-19): mattebingo.html#lank=NYCKEL&kap=7-2 öppnar lärarläget utan lösenordet.
+// Nyckeln öppnar bara bingot (egen kontrolltext data-token2), inte proven.
+var KOLLEGA = 'mb-kollega';
+function b64url(t){ t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; return b64(t); }
+function larare(kapId){
   visa('val'); $('valkort').classList.add('dold'); $('lfort').innerHTML = '';
-  var sparad = null; try { sparad = sessionStorage.getItem(NYCKEL); } catch (e){}
-  var tok = document.body.dataset.token;
-  if (!tok){ oppnaLarare(); return; }
+  var sparad = null, kol = null; try { sparad = sessionStorage.getItem(NYCKEL); kol = sessionStorage.getItem(KOLLEGA); } catch (e){}
+  var tok = document.body.dataset.token, tok2 = document.body.dataset.token2;
+  var oppna = function(){ oppnaLarare(); var i = KAPITEL.map(function(K){ return K.id; }).indexOf(kapId || ''); if (i >= 0){ valtKap = i; ritaLek(); } };
+  if (!tok){ oppna(); return; }
   var visaLogin = function(){ $('loggain').classList.remove('dold'); $('lpass').focus(); };
-  if (sparad) provaNyckel(b64(sparad)).then(oppnaLarare, visaLogin); else visaLogin();
+  var provaKollega = function(){ if (kol && tok2) return provaNyckel(b64url(kol), tok2); return Promise.reject(0); };
+  (sparad ? provaNyckel(b64(sparad)) : Promise.reject(0)).catch(provaKollega).then(oppna, visaLogin);
+}
+function lasLank(){
+  var m = location.hash.match(/^#lank=([A-Za-z0-9_-]+)(?:&kap=([\w-]+))?/);
+  if (!m) return false;
+  try { sessionStorage.setItem(KOLLEGA, m[1]); } catch (e){}
+  try { history.replaceState(null, '', location.pathname + '#larare'); } catch (e){}
+  larare(m[2]); return true;
 }
 $('lform').addEventListener('submit', function(e){
   e.preventDefault(); $('lfel').textContent = 'Öppnar …';
@@ -478,8 +491,8 @@ $('lform').addEventListener('submit', function(e){
     .then(function(bits){ var raa = new Uint8Array(bits); return provaNyckel(raa).then(function(){ try { sessionStorage.setItem(NYCKEL, u8b64(raa)); } catch (x){} $('lfel').textContent = ''; oppnaLarare(); }); })
     .catch(function(){ $('lfel').textContent = 'Fel lösenord. Försök igen.'; $('lpass').select(); });
 });
-if (location.hash === '#larare') larare();
-window.addEventListener('hashchange', function(){ if (location.hash === '#larare') larare(); });
+if (!lasLank() && location.hash === '#larare') larare();
+window.addEventListener('hashchange', function(){ if (!lasLank() && location.hash === '#larare') larare(); });
 })();
 </script>
 </body>
