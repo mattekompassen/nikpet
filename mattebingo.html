@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mattebingo</title>
+<meta name="claude:search" content="Mattebingo for a math class: the teacher shows one task at a time on the projector and each student gets a random 4x4 board of answers on their own Chromebook. Students lock an answer or say it is not on their board; four correct in a row is bingo.">
+<style>
+:root{--bg:#E2F4EA;--l:#BFE6D2;--acc:#86C7AA;--djup:#5A8D7A;--ink:#3A6D5A;--mork:#1E3A31;--gul:#D9962E;--rosa:#F6DCD8;--rosaram:#D9897D;--rod:#9A3B2E;--txt:#1E3A31}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt)}
+button{font-family:inherit;cursor:pointer}
+.dold{display:none!important}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .08em}
+.fr>span:first-child{border-bottom:.08em solid currentColor;padding:0 .12em}
+.fr>span:last-child{padding:0 .12em}
+.top{background:var(--ink);color:#fff;padding:10px 24px;display:flex;justify-content:space-between;align-items:center;font-size:18px;gap:12px}
+.top b{font-size:22px}
+.knapp{border:0;border-radius:12px;padding:14px 22px;font-size:19px;font-weight:bold;background:var(--ink);color:#fff}
+.knapp.gul{background:var(--gul)}
+.knapp.ljus{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.knapp:disabled{opacity:.45;cursor:default}
+.lank{background:none;border:0;color:var(--ink);text-decoration:underline;font-size:16px;padding:6px}
+
+/* Startvy */
+#start{max-width:620px;margin:0 auto;padding:40px 20px;text-align:center}
+#start h1{font-size:40px;margin:10px 0 6px;color:var(--ink)}
+.kort{background:#fff;border:2px solid var(--l);border-radius:18px;padding:24px;margin:22px 0}
+#kod{font-size:40px;letter-spacing:.15em;text-align:center;width:100%;max-width:330px;padding:10px;border:3px solid var(--acc);border-radius:12px;font-weight:bold;color:var(--ink)}
+.fel{color:var(--rod);font-weight:bold;min-height:24px;margin-top:8px}
+
+/* Lärarens val */
+#val{max-width:760px;margin:0 auto;padding:8px 20px}
+#val .kort{margin:6px 0;padding:16px 24px}
+#val h2{color:var(--ink);margin:6px 0 14px}
+.lek{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;text-align:left}
+.lek label{display:flex;gap:10px;align-items:center;font-size:16px;padding:6px 10px;background:var(--bg);border-radius:10px;cursor:pointer}
+.lek input{width:20px;height:20px;accent-color:var(--ink)}
+.rad{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.chip{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:16px;font-weight:bold}
+.chip.pa{background:var(--ink);color:#fff}
+.kapkort{display:flex;justify-content:flex-start;align-items:center;gap:10px;flex-wrap:wrap}
+.snart{color:#6b8a80;font-size:15px}
+
+/* Projektorvy */
+.proj{position:fixed;inset:0;background:var(--mork);color:#fff;display:flex;flex-direction:column}
+.proj .phuv{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;font-size:22px;color:#BFE6D2}
+.proj .phuv b{color:#fff;font-size:32px;letter-spacing:.06em}
+.pmitt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30px}
+.pnr{font-size:clamp(22px,2.6vw,36px);color:#9FCBB8}
+.ptask{font-size:clamp(44px,7.5vw,120px);font-weight:bold;margin:2vh 0;line-height:1.2;max-width:92vw}
+.ptask.lang{font-size:clamp(34px,4.6vw,72px)}
+.psvar{background:#fff;color:var(--mork);border-radius:18px;padding:16px 30px;font-size:clamp(20px,2.2vw,32px);max-width:80vw}
+.psvar b{font-size:1.5em;color:var(--ink)}
+.pknappar{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:3vh 0 2vh}
+.pknappar .knapp{background:#2F6B5A;font-size:20px}
+.pknappar .knapp.gul{background:var(--gul)}
+.ptid{position:absolute;right:34px;top:74px;font-size:48px;color:var(--gul);font-weight:bold}
+.ptid.slut{color:#F0A983}
+.pfot{padding:10px 32px 16px;font-size:16px;color:#9FCBB8;display:flex;justify-content:space-between;gap:20px}
+.storkod{font-size:clamp(70px,12vw,170px);font-weight:bold;letter-spacing:.12em;color:#fff;margin:2vh 0}
+.adr{font-size:clamp(20px,2.4vw,34px);color:#BFE6D2}
+.adr b{color:#fff}
+.lista{background:#fff;color:var(--txt);border-radius:16px;padding:18px 26px;max-height:70vh;overflow:auto;text-align:left;columns:2;column-gap:40px;font-size:19px;width:min(1100px,92vw)}
+.lista div{break-inside:avoid;padding:5px 0;border-bottom:1px solid #e3ece8}
+.lista b{color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(10,25,20,.75);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;z-index:5}
+
+/* Elevens bricka */
+#elev{min-height:100%;display:flex;flex-direction:column}
+.ewrap{flex:1;display:flex;gap:30px;padding:18px 28px;justify-content:center;align-items:flex-start}
+.grid{--c:min(112px,calc((100vh - 140px)/4.3));display:grid;grid-template-columns:repeat(4,var(--c));grid-template-rows:repeat(4,var(--c));gap:9px;background:#fff;padding:12px;border-radius:18px;border:2px solid var(--acc)}
+.c{border-radius:12px;background:#F4FAF6;border:2px solid var(--l);display:flex;align-items:center;justify-content:center;font-size:calc(var(--c)*.25);font-weight:bold;color:var(--txt);position:relative;padding:0;user-select:none}
+.c.lang{font-size:calc(var(--c)*.2)}
+.c.ok{background:var(--ink);color:#fff;border-color:var(--ink)}
+.c.ok:after{content:"✓";position:absolute;top:3px;right:8px;font-size:16px}
+.c.fel{background:var(--rosa);color:var(--rod);border-color:var(--rosaram);text-decoration:line-through;cursor:default}
+.c.miss{background:#EDEDED;color:#8a8a8a;border-color:#cfcfcf;border-style:dashed;cursor:default}
+.c.val{outline:4px solid var(--gul);outline-offset:-1px}
+.c.bingo{box-shadow:0 0 0 4px var(--gul) inset}
+.c:disabled{cursor:default}
+.eside{width:400px;display:flex;flex-direction:column;gap:12px}
+.ebox{background:#fff;border-radius:16px;padding:14px 20px;border:2px solid var(--l)}
+.enr{font-size:40px;font-weight:bold;color:var(--ink);line-height:1.1}
+.small{font-size:16px;color:#3f5f55;line-height:1.4}
+.esvar{font-size:18px;font-weight:bold;min-height:26px}
+.esvar.r{color:var(--ink)}.esvar.f{color:var(--rod)}
+.eside .knapp{width:100%}
+.bingoruta{background:var(--gul);color:#fff;border-radius:16px;padding:14px 20px;font-size:17px}
+.bingoruta b{font-size:30px;display:block}
+@media (max-width:820px){
+ .ewrap{flex-direction:column;align-items:center;padding:12px}
+ .grid{--c:min(21vw,100px)}
+ .eside{width:100%;max-width:470px}
+ .lek{grid-template-columns:1fr}
+ .lista{columns:1}
+}
+</style>
+</head>
+<body data-token="g/YAw80c3DeIyuxnhw+qneB+DcGcrIFShL4QAjNjt8aLIrkqrnpIOkVdHgOg" data-salt="bWF0dGVrb21wYXNzZW4tcHJvdg==" data-varv="250000">
+
+<!-- Startvy: elev skriver koden, läraren startar ett spel -->
+<div id="start">
+  <h1>Mattebingo</h1>
+  <div class="small">Läraren visar uppgifterna. Du har en egen bricka med svar.</div>
+  <div class="kort">
+    <div style="font-size:20px;font-weight:bold;margin-bottom:12px">Skriv spelkoden som syns på tavlan</div>
+    <input id="kod" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="000 000">
+    <div class="fel" id="kodfel"></div>
+    <button class="knapp" id="gaMed" style="margin-top:6px;width:100%;max-width:330px">Hämta min bricka</button>
+    <div id="fortsatt" class="dold" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<!-- Lärarens val -->
+<div id="val" class="dold">
+  <a class="lank" href="larare-mattebingo.html">← Lärarsidan</a>
+  <div class="kort dold" id="loggain" style="text-align:left">
+    <h2>Lärare: skriv lösenordet</h2>
+    <div class="small">Samma lösenord som till lärarsidan.</div>
+    <form id="lform" class="rad" autocomplete="off"><input id="lpass" type="password" style="font-size:18px;padding:10px;border:2px solid var(--acc);border-radius:10px;flex:1" placeholder="Lösenord"><button class="knapp" type="submit">Öppna</button></form>
+    <div class="fel" id="lfel"></div>
+  </div>
+  <div id="lfort"></div>
+  <div class="kort dold" id="valkort" style="text-align:left">
+    <h2>Starta ett bingospel</h2>
+    <div id="kapval"></div>
+    <div id="lekval" class="dold">
+      <div class="small" style="margin:10px 0 6px">Vilka lektioner har klassen gått igenom? (minst 3)</div>
+      <div class="lek" id="lekar"></div>
+      <div class="small" style="margin-top:10px">Tid per uppgift (visas bara som en klocka):</div>
+      <div class="rad" style="margin-top:6px"><div class="rad" id="tider" style="margin:0"></div><button class="knapp gul" id="skapa" style="margin-left:auto">Skapa spelet</button></div>
+      <div class="fel" id="valfel"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Projektorn -->
+<div id="proj" class="proj dold">
+  <div class="phuv"><span id="pnamn"></span><span>Spelkod <b id="pkod"></b></span></div>
+  <div class="ptid dold" id="ptid"></div>
+  <div class="pmitt" id="pmitt"></div>
+  <div class="pfot"><span id="pfot"></span><button class="lank" style="color:#9FCBB8" id="avsluta">Avsluta spelet</button></div>
+</div>
+<div class="modal dold" id="modal"></div>
+
+<!-- Elevens bricka -->
+<div id="elev" class="dold">
+  <div class="top"><span><b>Mattebingo</b> · <span id="enamn"></span></span><span>Spelkod <span id="ekod"></span></span></div>
+  <div class="ewrap">
+    <div class="grid" id="grid"></div>
+    <div class="eside">
+      <div class="ebox" id="euppg">
+        <div class="small">Läraren visar nu</div>
+        <div class="enr" id="enr"></div>
+        <div class="small" id="einstr">Räkna. Tryck på ditt svar och sedan <b>Lås svaret</b>.</div>
+      </div>
+      <button class="knapp gul" id="las" disabled>Välj en ruta</button>
+      <button class="knapp ljus" id="finnsInte">Svaret finns inte på min bricka</button>
+      <div class="esvar" id="esvar"></div>
+      <div class="bingoruta dold" id="bingoruta"></div>
+      <div class="ebox small" id="estat"></div>
+      <button class="lank" id="hoppa" style="align-self:flex-start">Läraren har redan gått vidare? Hoppa över uppgiften</button>
+    </div>
+  </div>
+</div>
+
+<script src="mattebingo-data.js"></script>
+<script>
+(function(){
+'use strict';
+var MAXU = 24;           // uppgifter per spel
+var $ = function(id){ return document.getElementById(id); };
+
+// ---------- Hjälpfunktioner ----------
+function rng(seed){ var a = seed >>> 0; return function(){ a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function blanda(arr, r){ var a = arr.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function fmt(s){ return String(s).replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>'); }
+function varde(s){
+  var t = String(s).replace(/\s|&nbsp;/g, '').replace(/−/g, '-');
+  var m = t.match(/^(-?\d+)?\{(-?[\d,]+)\/([\d,]+)\}$/);
+  var v;
+  if (m){ var hel = m[1] ? parseInt(m[1], 10) : 0; var b = parseFloat(m[2].replace(',', '.')) / parseFloat(m[3].replace(',', '.')); v = hel < 0 ? hel - b : hel + b; }
+  else v = parseFloat(t.replace(',', '.'));
+  return v.toFixed(6);
+}
+function las(k){ try { return JSON.parse(localStorage.getItem(k)); } catch (e){ return null; } }
+function spara(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e){} }
+function visa(id){ ['start', 'val', 'proj', 'elev'].forEach(function(x){ $(x).classList.toggle('dold', x !== id); }); }
+function kodText(k){ var s = String(k); while (s.length < 6) s = '0' + s; return s.replace(/(\d{3})(?=\d)/g, '$1 '); }
+
+// ---------- Spelkod: kapitel, lektioner och slump i en kod med kontrollsiffra ----------
+function kontroll(n){ var s = String(n), w = [3, 7, 1], sum = 0; for (var i = 0; i < s.length; i++) sum += parseInt(s[s.length - 1 - i], 10) * w[i % 3]; return (10 - sum % 10) % 10; }
+function goraKod(kap, mask, seed){ var bas = (kap * 256 + mask) * 100 + seed; return bas * 10 + kontroll(bas); }
+function lasKod(text){
+  var t = String(text).replace(/\D/g, ''); if (t.length < 6) return null;
+  var n = parseInt(t, 10), bas = Math.floor(n / 10);
+  if (kontroll(bas) !== n % 10) return null;
+  var seed = bas % 100, x = Math.floor(bas / 100), mask = x % 256, kap = Math.floor(x / 256);
+  if (!KAPITEL[kap] || !mask) return null;
+  return {kod: n, kap: kap, mask: mask, seed: seed};
+}
+
+// Samma kod ger samma uppgifter i samma ordning hos läraren och alla elever.
+function spel(info){
+  var K = KAPITEL[info.kap];
+  var lek = K.lektioner.filter(function(l, i){ return info.mask & (1 << i); }).map(function(l){ return l[0]; });
+  var r = rng(info.seed * 7919 + info.kap * 104729 + info.mask * 31 + 17);
+  var pool = blanda(K.uppg.filter(function(u){ return lek.indexOf(u.l) >= 0; }), r);
+  var sett = {}, upp = [];
+  pool.forEach(function(u){ var v = varde(u.a); if (!sett[v] && upp.length < MAXU){ sett[v] = 1; upp.push(u); } });
+  return {K: K, lek: lek, upp: upp, svar: sett};
+}
+
+// ---------- Elevens bricka ----------
+function nyBricka(S){
+  var r = Math.random, n = S.upp.length;
+  var nSvar = Math.min(12, Math.ceil(n * 0.6));
+  var svar = blanda(S.upp.map(function(u){ return u.a; }), r).slice(0, nSvar);
+  var anv = {}; svar.forEach(function(a){ anv[varde(a)] = 1; });
+  var fel = [];
+  blanda(S.upp, r).forEach(function(u){ (u.d || []).forEach(function(d){ var v = varde(d); if (!S.svar[v] && !anv[v]){ anv[v] = 1; fel.push(d); } }); });
+  fel = blanda(fel, r).slice(0, 16 - svar.length);
+  var rutor = blanda(svar.concat(fel), r);
+  return rutor.map(function(t){ return {t: t, s: ''}; });   // s: '' | ok | fel | miss
+}
+var LINJER = (function(){ var L = [], i; for (i = 0; i < 4; i++){ L.push([i*4, i*4+1, i*4+2, i*4+3]); L.push([i, i+4, i+8, i+12]); } L.push([0, 5, 10, 15]); L.push([3, 6, 9, 12]); return L; })();
+
+var E = null, ES = null, valdRuta = -1;
+function startaElev(info){
+  ES = spel(info);
+  var nyckel = 'mb-elev-' + info.kod;
+  E = las(nyckel);
+  if (!E || !E.rutor || E.rutor.length !== 16){ E = {kod: info.kod, rutor: nyBricka(ES), i: 0, ratt: 0, fel: 0, ff: 0, hopp: 0, linjer: [], logg: []}; }
+  E.nyckel = nyckel;
+  spara('mb-senast', info.kod);
+  $('enamn').textContent = 'Åk ' + ES.K.ak + ' · ' + ES.K.namn;
+  $('ekod').textContent = kodText(info.kod);
+  valdRuta = -1; $('esvar').textContent = ''; $('esvar').className = 'esvar';
+  visa('elev'); ritaElev();
+}
+function ritaElev(){
+  var g = $('grid'), slut = E.i >= ES.upp.length;
+  g.innerHTML = '';
+  var bingoCeller = {}; E.linjer.forEach(function(li){ LINJER[li].forEach(function(c){ bingoCeller[c] = 1; }); });
+  E.rutor.forEach(function(r, i){
+    var b = document.createElement('button');
+    b.className = 'c' + (r.s ? ' ' + r.s : '') + (i === valdRuta ? ' val' : '') + (bingoCeller[i] ? ' bingo' : '') + (String(r.t).replace(/\{.*\}/, 'xx').length > 4 ? ' lang' : '');
+    b.innerHTML = fmt(r.t);
+    b.disabled = !!r.s || slut;
+    b.onclick = function(){ valdRuta = (valdRuta === i ? -1 : i); ritaElev(); };
+    g.appendChild(b);
+  });
+  $('enr').textContent = slut ? 'Spelet är slut' : 'Uppgift ' + (E.i + 1);
+  $('einstr').innerHTML = slut ? 'Bra jobbat! Visa gärna din bricka för läraren.' : 'Räkna. Tryck på ditt svar och sedan <b>Lås svaret</b>.';
+  var lasK = $('las');
+  lasK.disabled = slut || valdRuta < 0;
+  lasK.innerHTML = valdRuta < 0 ? 'Välj en ruta' : 'Lås svaret: ' + fmt(E.rutor[valdRuta].t);
+  $('finnsInte').disabled = slut;
+  $('hoppa').classList.toggle('dold', slut);
+  var gjorda = E.i;
+  $('estat').innerHTML = 'Hittills: <b>' + (E.ratt + E.ff) + ' rätt</b> av ' + gjorda + (E.linjer.length ? ' · <b>' + E.linjer.length + ' bingo</b>' : '') +
+    '<br>Fyra rätt i rad (vågrätt, lodrätt eller diagonalt) = BINGO';
+  var br = $('bingoruta');
+  if (E.linjer.length){
+    var senaste = LINJER[E.linjer[E.linjer.length - 1]];
+    br.innerHTML = '<b>BINGO!</b>Räck upp handen och visa skärmen.<br>' + senaste.map(function(c){ var r = E.rutor[c]; return fmt(r.t) + ' (uppg. ' + r.u + ')'; }).join(' · ');
+    br.classList.remove('dold');
+  } else br.classList.add('dold');
+}
+function svara(ruta){   // ruta = index eller -1 för "finns inte", null för hoppa över
+  if (!E || E.i >= ES.upp.length) return;
+  var u = ES.upp[E.i], v = varde(u.a), nr = E.i + 1;
+  var ratt = -1; E.rutor.forEach(function(r, i){ if (varde(r.t) === v) ratt = i; });
+  var m = $('esvar');
+  if (ruta === null){
+    E.hopp++; if (ratt >= 0 && !E.rutor[ratt].s){ E.rutor[ratt].s = 'miss'; E.rutor[ratt].u = nr; }
+    m.textContent = 'Uppgift ' + nr + ' hoppades över.'; m.className = 'esvar';
+  } else if (ruta === -1){
+    if (ratt < 0){ E.ff++; m.textContent = 'Rätt! Svaret fanns inte på din bricka.'; m.className = 'esvar r'; }
+    else { E.fel++; if (!E.rutor[ratt].s){ E.rutor[ratt].s = 'miss'; E.rutor[ratt].u = nr; } m.textContent = 'Fel. Svaret fanns på din bricka (grå ruta).'; m.className = 'esvar f'; }
+  } else {
+    var R = E.rutor[ruta];
+    if (ruta === ratt){ R.s = 'ok'; R.u = nr; E.ratt++; m.textContent = 'Rätt!'; m.className = 'esvar r'; }
+    else { R.s = 'fel'; R.u = nr; E.fel++; m.textContent = 'Fel svar. Rutan går inte att använda mer.'; m.className = 'esvar f';
+      if (ratt >= 0 && !E.rutor[ratt].s){ E.rutor[ratt].s = 'miss'; E.rutor[ratt].u = nr; } }
+  }
+  E.logg.push(ruta === null ? 'h' : ruta);
+  E.i++;
+  LINJER.forEach(function(L, li){ if (E.linjer.indexOf(li) < 0 && L.every(function(c){ return E.rutor[c].s === 'ok'; })) E.linjer.push(li); });
+  valdRuta = -1; spara(E.nyckel, E); ritaElev();
+}
+$('las').onclick = function(){ if (valdRuta >= 0) svara(valdRuta); };
+$('finnsInte').onclick = function(){ svara(-1); };
+$('hoppa').onclick = function(){ svara(null); };
+
+// ---------- Startvy ----------
+function forsokKod(){
+  var info = lasKod($('kod').value);
+  if (!info){ $('kodfel').textContent = 'Koden stämmer inte. Kolla siffrorna på tavlan.'; return; }
+  $('kodfel').textContent = ''; startaElev(info);
+}
+$('gaMed').onclick = forsokKod;
+$('kod').addEventListener('keydown', function(e){ if (e.key === 'Enter') forsokKod(); });
+(function(){
+  var s = las('mb-senast'); if (!s) return; var e = las('mb-elev-' + s); var info = lasKod(String(s));
+  if (!e || !info) return; var S = spel(info); if (e.i >= S.upp.length) return;
+  var f = $('fortsatt'); f.classList.remove('dold');
+  f.innerHTML = '<button class="lank">Fortsätt spelet med kod ' + kodText(s) + ' (uppgift ' + (e.i + 1) + ')</button>';
+  f.firstChild.onclick = function(){ startaElev(info); };
+})();
+
+// ---------- Lärarens val ----------
+var valtKap = 0, valdTid = 60;
+function ritaVal(){
+  var h = '';
+  [7, 8, 9].forEach(function(ak){
+    var ks = KAPITEL.map(function(K, i){ return [K, i]; }).filter(function(x){ return x[0].ak === ak; });
+    h += '<div class="kapkort" style="margin:6px 0"><b style="font-size:18px;width:60px">Åk ' + ak + '</b><span class="rad" style="margin:0">';
+    if (!ks.length) h += '<span class="snart">Kommer snart</span>';
+    ks.forEach(function(x){ h += '<button class="chip' + (x[1] === valtKap ? ' pa' : '') + '" data-k="' + x[1] + '">Kapitel ' + x[0].kap + ' ' + x[0].namn + '</button>'; });
+    h += '</span></div>';
+  });
+  $('kapval').innerHTML = h;
+  [].forEach.call($('kapval').querySelectorAll('[data-k]'), function(b){ b.onclick = function(){ valtKap = +b.dataset.k; ritaVal(); }; });
+  var K = KAPITEL[valtKap];
+  $('lekar').innerHTML = K.lektioner.map(function(l, i){ return '<label><input type="checkbox" checked data-i="' + i + '"> ' + l[0] + ' ' + l[1] + '</label>'; }).join('');
+  $('tider').innerHTML = [[0, 'Ingen klocka'], [30, '30 s'], [60, '1 min'], [90, '1,5 min'], [120, '2 min']].map(function(t){ return '<button class="chip' + (t[0] === valdTid ? ' pa' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('');
+  [].forEach.call($('tider').querySelectorAll('[data-t]'), function(b){ b.onclick = function(){ valdTid = +b.dataset.t; [].forEach.call($('tider').children, function(c){ c.classList.toggle('pa', c === b); }); }; });
+  $('lekval').classList.remove('dold');
+}
+$('skapa').onclick = function(){
+  var mask = 0, n = 0;
+  [].forEach.call($('lekar').querySelectorAll('input'), function(c){ if (c.checked){ mask |= 1 << +c.dataset.i; n++; } });
+  if (n < 3){ $('valfel').textContent = 'Välj minst 3 lektioner, annars blir det för få uppgifter.'; return; }
+  $('valfel').textContent = '';
+  var seed = Math.floor(Math.random() * 100);
+  L = {kod: goraKod(valtKap, mask, seed), i: -1, visaSvar: false, tid: valdTid};
+  spara('mb-larare', L); startaLarare();
+};
+
+// ---------- Projektorn ----------
+var L = null, LS = null, klocka = null, klockStart = 0;
+function startaLarare(){
+  LS = spel(lasKod(String(L.kod)));
+  $('pnamn').textContent = 'Mattebingo · Åk ' + LS.K.ak + ' · ' + LS.K.namn;
+  $('pkod').textContent = kodText(L.kod);
+  visa('proj'); ritaProj(true);
+}
+function adress(){ return location.href.split('#')[0].split('?')[0]; }
+function ritaProj(nyUppg){
+  var m = $('pmitt'), n = LS.upp.length;
+  $('modal').classList.add('dold');
+  if (L.i < 0){
+    m.innerHTML = '<div class="pnr">Eleverna öppnar Mattebingo och skriver koden</div><div class="storkod">' + kodText(L.kod) + '</div>' +
+      '<div class="adr">' + adress().replace(/^https?:\/\//, '') + '</div>' +
+      '<div class="pknappar"><button class="knapp gul" id="pNasta">Starta första uppgiften ▸</button></div>' +
+      '<div class="pnr" style="font-size:18px">' + n + ' uppgifter från lektion ' + LS.lek.join(', ') + '</div>';
+  } else if (L.i >= n){
+    m.innerHTML = '<div class="pnr">Spelet är slut</div><div class="lista" style="margin-top:14px">' + facit(n) + '</div>' +
+      '<div class="pknappar"><button class="knapp gul" id="pNytt">Nytt spel</button></div>';
+  } else {
+    var u = LS.upp[L.i], lang = u.q.replace(/<[^>]+>|\{|\}/g, '').length > 22;
+    m.innerHTML = '<div class="pnr">Uppgift ' + (L.i + 1) + ' av ' + n + '</div>' +
+      '<div class="ptask' + (lang ? ' lang' : '') + '">' + fmt(u.q) + '</div>' +
+      (L.visaSvar ? '<div class="psvar">Svar: <b>' + fmt(u.a) + '</b><br>' + fmt(u.s) + '</div>' : '') +
+      '<div class="pknappar">' + (L.visaSvar ? '' : '<button class="knapp" id="pSvar">Visa svar och lösning</button>') +
+      '<button class="knapp gul" id="pNasta">' + (L.i + 1 < n ? 'Nästa uppgift ▸' : 'Avsluta och visa alla svar') + '</button>' +
+      '<button class="knapp" id="pKolla">Kolla en bingo</button></div>';
+  }
+  var b;
+  if ((b = $('pNasta'))) b.onclick = function(){ L.i++; L.visaSvar = false; spara('mb-larare', L); ritaProj(true); };
+  if ((b = $('pSvar'))) b.onclick = function(){ L.visaSvar = true; spara('mb-larare', L); ritaProj(false); };
+  if ((b = $('pKolla'))) b.onclick = function(){
+    var md = $('modal'); md.innerHTML = '<div class="pnr" style="color:#fff">Svar hittills – jämför med elevens bingorad</div><div class="lista">' + facit(L.i + 1) + '</div><button class="knapp gul" id="mStang">Stäng</button>';
+    md.classList.remove('dold'); $('mStang').onclick = function(){ md.classList.add('dold'); };
+  };
+  if ((b = $('pNytt'))) b.onclick = function(){ localStorage.removeItem('mb-larare'); larare(); };
+  $('pfot').textContent = L.i >= 0 && L.i < n ? 'Tidigare: ' + LS.upp.slice(Math.max(0, L.i - 5), L.i).map(function(u, k){ return (Math.max(0, L.i - 5) + k + 1) + ') ' + u.q.replace(/<br>/g, ' ').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '$1/$2'); }).join('   ') : '';
+  if (nyUppg) startaKlocka();
+}
+function facit(antal){ return LS.upp.slice(0, antal).map(function(u, k){ return '<div>' + (k + 1) + ') ' + fmt(u.q.replace(/<br>/g, ' ')) + ' &nbsp;→&nbsp; <b>' + fmt(u.a) + '</b></div>'; }).join(''); }
+function startaKlocka(){
+  clearInterval(klocka); var t = $('ptid');
+  if (!L.tid || L.i < 0 || L.i >= LS.upp.length){ t.classList.add('dold'); return; }
+  klockStart = Date.now(); t.classList.remove('dold', 'slut');
+  function tick(){ var kvar = Math.max(0, L.tid - Math.floor((Date.now() - klockStart) / 1000)); t.textContent = Math.floor(kvar / 60) + ':' + ('0' + kvar % 60).slice(-2); t.classList.toggle('slut', kvar === 0); if (!kvar) clearInterval(klocka); }
+  tick(); klocka = setInterval(tick, 250);
+}
+$('avsluta').onclick = function(){ clearInterval(klocka); localStorage.removeItem('mb-larare'); larare(); };
+
+// ---------- Lärarläget: kräver lärarsidans lösenord ----------
+var NYCKEL = 'mk-prov-nyckel';
+function b64(t){ return Uint8Array.from(atob(t), function(c){ return c.charCodeAt(0); }); }
+function u8b64(a){ var t = ''; a.forEach(function(x){ t += String.fromCharCode(x); }); return btoa(t); }
+function provaNyckel(raa){
+  var tok = document.body.dataset.token;
+  if (!tok) return Promise.resolve(true);   // testversion utan lösenord
+  var allt = b64(tok);
+  return crypto.subtle.importKey('raw', raa, 'AES-GCM', false, ['decrypt'])
+    .then(function(k){ return crypto.subtle.decrypt({name: 'AES-GCM', iv: allt.slice(0, 12)}, k, allt.slice(12)); })
+    .then(function(b){ if (new TextDecoder().decode(b) !== 'mattebingo-larare') throw 0; return true; });
+}
+function oppnaLarare(){
+  $('loggain').classList.add('dold'); $('valkort').classList.remove('dold'); ritaVal();
+  var l = las('mb-larare'), f = $('lfort'); f.innerHTML = '';
+  if (l && lasKod(String(l.kod))){
+    f.innerHTML = '<div class="kort" style="text-align:left;margin:6px 0">Du har ett spel igång (kod ' + kodText(l.kod) + ', uppgift ' + Math.max(1, l.i + 1) + '). <button class="knapp" id="lFort">Fortsätt spelet</button></div>';
+    $('lFort').onclick = function(){ L = l; startaLarare(); };
+  }
+}
+function larare(){
+  visa('val'); $('valkort').classList.add('dold'); $('lfort').innerHTML = '';
+  var sparad = null; try { sparad = sessionStorage.getItem(NYCKEL); } catch (e){}
+  var tok = document.body.dataset.token;
+  if (!tok){ oppnaLarare(); return; }
+  var visaLogin = function(){ $('loggain').classList.remove('dold'); $('lpass').focus(); };
+  if (sparad) provaNyckel(b64(sparad)).then(oppnaLarare, visaLogin); else visaLogin();
+}
+$('lform').addEventListener('submit', function(e){
+  e.preventDefault(); $('lfel').textContent = 'Öppnar …';
+  var ord = $('lpass').value.trim().toLowerCase().split(/\s+/).join(''), d = document.body.dataset;
+  crypto.subtle.importKey('raw', new TextEncoder().encode(ord), 'PBKDF2', false, ['deriveBits'])
+    .then(function(k){ return crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: b64(d.salt), iterations: +d.varv}, k, 256); })
+    .then(function(bits){ var raa = new Uint8Array(bits); return provaNyckel(raa).then(function(){ try { sessionStorage.setItem(NYCKEL, u8b64(raa)); } catch (x){} $('lfel').textContent = ''; oppnaLarare(); }); })
+    .catch(function(){ $('lfel').textContent = 'Fel lösenord. Försök igen.'; $('lpass').select(); });
+});
+if (location.hash === '#larare') larare();
+window.addEventListener('hashchange', function(){ if (location.hash === '#larare') larare(); });
+})();
+</script>
+</body>
+</html>
