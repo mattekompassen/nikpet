@@ -96,6 +96,10 @@ button{font-family:inherit;cursor:pointer}
 .c.val{outline:4px solid var(--gul);outline-offset:-1px}
 .c.bingo{box-shadow:0 0 0 4px var(--gul) inset}
 .c:disabled{cursor:default}
+.c.vila{opacity:.55}
+.puls{animation:puls 1s ease-in-out 3}
+@keyframes puls{0%,100%{transform:scale(1)}50%{transform:scale(1.06);box-shadow:0 0 0 6px rgba(221,150,48,.35)}}
+.pelev{font-size:20px;color:#BFE3D2;margin-top:6px}
 .eside{width:400px;display:flex;flex-direction:column;gap:12px}
 .ebox{background:#fff;border-radius:16px;padding:14px 20px;border:2px solid var(--l)}
 .enr{font-size:40px;font-weight:bold;color:var(--ink);line-height:1.1}
@@ -273,18 +277,23 @@ function ritaElev(){
     var b = document.createElement('button');
     b.className = 'c' + (r.s ? ' ' + r.s : '') + (i === valdRuta ? ' val' : '') + (bingoCeller[i] ? ' bingo' : '') + (function(n){ return n > 9 ? ' xlang' : n > 4 ? ' lang' : ''; })(String(r.t).replace(/\{.*\}/, 'xx').length);
     b.innerHTML = fmt(r.t);
-    b.disabled = !!r.s || slut || !!E.vantar;
-    b.onclick = function(){ valdRuta = (valdRuta === i ? -1 : i); ritaElev(); };
+    b.disabled = !!r.s || slut;
+    if (E.vantar && !slut && !r.s) b.className += ' vila';
+    // Vänteläge: rutan går att trycka på, men visar bara vad eleven ska göra först.
+    b.onclick = function(){
+      if (E.vantar){ var m = $('esvar'); m.innerHTML = 'Vänta! Tryck först på den <b>orange knappen</b> när uppgift ' + (E.i + 1) + ' syns på tavlan.'; m.className = 'esvar f';
+        var nk = $('nasta'); nk.classList.remove('puls'); void nk.offsetWidth; nk.classList.add('puls'); return; }
+      valdRuta = (valdRuta === i ? -1 : i); ritaElev(); };
     g.appendChild(b);
   });
   var vant = !!E.vantar && !slut;
   $('eetikett').textContent = vant ? (E.i ? 'Du har svarat' : 'Spelet börjar snart') : 'Läraren visar nu';
   $('enr').textContent = slut ? 'Spelet är slut' : vant ? (E.i ? 'Uppgift ' + E.i + ' klar' : 'Redo!') : 'Uppgift ' + (E.i + 1);
-  $('einstr').innerHTML = slut ? 'Bra jobbat! Visa gärna din bricka för läraren.' : vant ? 'Vänta tills läraren visar <b>uppgift ' + (E.i + 1) + '</b> på tavlan.' : 'Räkna. Tryck på ditt svar och sedan <b>Lås svaret</b>.';
+  $('einstr').innerHTML = slut ? 'Bra jobbat! Visa gärna din bricka för läraren.' : vant ? 'Titta på tavlan. När <b>uppgift ' + (E.i + 1) + '</b> syns där: tryck på den orange knappen.' : 'Räkna. Tryck på ditt svar och sedan <b>Lås svaret</b>.';
   var lasK = $('las');
   lasK.disabled = slut || valdRuta < 0;
   lasK.classList.toggle('dold', vant); $('finnsInte').classList.toggle('dold', vant);
-  var nk = $('nasta'); nk.classList.toggle('dold', !vant); nk.innerHTML = 'Nu visar läraren uppgift ' + (E.i + 1) + ' ▸';
+  var nk = $('nasta'); nk.classList.toggle('dold', !vant); nk.innerHTML = 'Uppgift ' + (E.i + 1) + ' syns på tavlan – tryck här ▸';
   var bk = $('bakat'); bk.classList.toggle('dold', !(E.fram && !vant && !slut)); bk.textContent = '◂ Läraren visar fortfarande uppgift ' + E.i;
   lasK.innerHTML = valdRuta < 0 ? 'Välj en ruta' : 'Lås svaret: ' + fmt(E.rutor[valdRuta].t);
   $('finnsInte').disabled = slut;
@@ -407,6 +416,7 @@ function ritaProj(nyUppg){
   if (L.i < 0){
     m.innerHTML = '<div class="pnr">Eleverna öppnar Mattebingo och skriver koden</div><div class="storkod">' + kodText(L.kod) + '</div>' +
       '<div class="adr">' + adress().replace(/^https?:\/\//, '') + '</div>' +
+      '<div class="pelev">För varje ny uppgift trycker eleverna på den orange knappen på sin dator.</div>' +
       '<div class="pknappar"><button class="knapp gul" id="pNasta">Starta första uppgiften ▸</button></div>' +
       '<div class="pnr" style="font-size:18px">' + n + ' uppgifter från lektion ' + LS.lek.join(', ') + '</div>';
   } else if (L.i >= n){
@@ -415,6 +425,7 @@ function ritaProj(nyUppg){
   } else {
     var u = LS.upp[L.i], lang = u.q.replace(/<[^>]+>|\{|\}/g, '').length > 22;
     m.innerHTML = '<div class="pnr">Uppgift ' + (L.i + 1) + ' av ' + n + '</div>' +
+      '<div class="pelev">Eleverna: tryck på <b>”Uppgift ' + (L.i + 1) + ' syns på tavlan”</b> och välj svar</div>' +
       '<div class="ptask' + (lang ? ' lang' : '') + '">' + fmt(u.q) + '</div>' +
       (L.visaSvar ? '<div class="psvar">Svar: <b>' + fmt(u.a) + '</b><br>' + fmt(u.s) + '</div>' : '') +
       '<div class="pknappar">' + (L.visaSvar ? '' : '<button class="knapp" id="pSvar">Visa svar och lösning</button>') +
