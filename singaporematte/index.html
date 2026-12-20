@@ -58,6 +58,9 @@ svg{width:100%;height:auto;display:block}
 .knapp.tips{background:#fff;color:var(--gron);border:2px solid #C9D9C8}
 .fb{font-size:16px;min-height:0;width:100%}.fb:empty{display:none}.fb.fel{color:#B5503A}.fb.tip{color:var(--gra)}
 .svar{margin-top:12px;background:var(--lg);border:2px solid #A8C4A0;border-radius:10px;padding:10px 14px;display:none;font-weight:700}
+.logg{font-size:14px;color:#8A6A12;background:#FDF3DA;border-radius:999px;padding:2px 10px}.logg.ok{color:var(--gron);background:transparent}
+.svar .sum{font-weight:400}
+nav.uppg button.klar.gul::after{color:#D9A21B}nav.uppg button.akt.klar.gul::after{color:#FDEBC4}
 .hjalp{font-size:15px;color:var(--gra);margin-top:10px}
 @media (max-width:900px){.bocker,main.ova{grid-template-columns:1fr}}
 </style></head><body>
@@ -377,6 +380,116 @@ function genForh3(){
     A:{namn:P0.A,d:a}, B:{namn:P0.B,d:b}, kand:'sum', v, enh:P0.enh, sok:['A','B'], frag:{A:fr(P0.A),B:fr(P0.B)}});
 }
 
+
+/* ---------- 6A kap 3 Bråk, 6B kap 1 Decimaltal ---------- */
+// Bråk av ett antal: det hela i n block, t block markerade
+function brakAv(o){
+  // o: {kalla,text,fraga,tot,n,t,enh,mer:[S..]}
+  const b=o.tot/o.n, st=[S(`Hur mycket är 1/${o.n} av ${f(o.tot)}?`, b, o.enh, `Dela ${f(o.tot)} i ${o.n} lika stora block: ${f(o.tot)} / ${o.n}.`)];
+  if(o.t>1) st.push(S(`Hur mycket är ${o.t}/${o.n} av ${f(o.tot)}?`, b*o.t, o.enh, `${o.t} block: ${o.t} · ${f(b)}.`, [[b,'Det är ett block. Du ska ha '+o.t+' block.']]));
+  return {kalla:o.kalla, text:o.text, fragor:o.fraga, n:o.n, tot:o.tot, totTxt:[[-1,f(o.tot)+(o.enh?' '+o.enh:'')]], blockTxt:[[-1,''],[0,f(b)]],
+    steg:st.concat(o.mer||[]), mark:[{a:0,b:o.t,fill:'#FDEBC4',txt:[[-1,o.t+'/'+o.n],[st.length-1,o.t+'/'+o.n+' = '+f(b*o.t)]],under:''}]};
+}
+// Dela lika: det hela i n block
+function delaLika(o){
+  const b=o.tot/o.n;
+  return {kalla:o.kalla, text:o.text, fragor:o.fraga, n:o.n, tot:o.tot, totTxt:[[-1,f(o.tot)+(o.enh?' '+o.enh:'')]], blockTxt:[[-1,'?'],[0,f(b)]],
+    steg:[S(o.q||'Hur mycket är ett block?', b, o.enh, `${f(o.tot)} / ${o.n}.`, [[o.tot,'Det är det hela. Dela med '+o.n+'.']])].concat(o.mer||[]), mark:[]};
+}
+// A är k gånger så mycket som B, B känd
+function ganger(o){
+  // o: {kalla,text,fraga,A,B,k,v,enh,q}
+  const w=o.v*o.k;
+  return rader({kalla:o.kalla, text:o.text, fragor:o.fraga,
+    rad:[{namn:o.B,n:1,txt:[[-1,f(o.v)]]},{namn:o.A,n:o.k,txt:[[-1,''],[0,f(o.v)]]}],
+    hoger:[{fran:0,till:0,txt:[[-1,f(o.v)+' '+o.enh]]},{fran:1,till:1,txt:[[-1,'?'],[1,f(w)+' '+o.enh]]}],
+    steg:[S(`Hur många block är ${o.A}?`, o.k, 'block', `${o.k} gånger så mycket = ${o.k} block.`),
+          S(o.q, w, o.enh, `${o.k} · ${f(o.v)}.`, [[o.v,`Det är ${o.B}. Multiplicera med ${o.k}.`],[o.v+o.k,'Gånger, inte plus.']])]});
+}
+
+Object.assign(OVN, {
+ 'brak1': {bok:'6A', kap:'Kapitel 3', namn:'Bråk av ett antal', lek:'Lektion 7 · s. 110–112',
+   hjalp:'Nämnaren säger hur många lika stora block det hela ska delas i. Täljaren säger hur många block du tar.',
+   uppg:[
+    brakAv({kalla:'Som Vi utforskar, s. 110', tot:40, n:5, t:1, enh:'plommon', text:'Det finns 40 plommon i en låda. Nora vill ha 1/5 av plommonen, Elias vill ha 1/2 och Vera vill ha 3/8.', fraga:'Hur många plommon vill Nora ha?'}),
+    brakAv({kalla:'Som Vi utforskar, s. 110', tot:40, n:2, t:1, enh:'plommon', text:'Det finns 40 plommon. Elias vill ha 1/2 av plommonen.', fraga:'Hur många plommon vill Elias ha?'}),
+    brakAv({kalla:'Som Vi utforskar, s. 111', tot:40, n:8, t:3, enh:'plommon', text:'Det finns 40 plommon. Vera vill ha 3/8 av plommonen. Nora vill ha 8 och Elias 20.', fraga:'Hur många plommon vill Vera ha? Räcker plommonen till alla tre?',
+      mer:[S('Hur många plommon vill de ha sammanlagt?',43,'plommon','8 + 20 + 15.'),S('Hur många plommon fattas?',3,'plommon','43 − 40. Plommonen räcker inte.')]}),
+    brakAv({kalla:'Som uppgift 1a, s. 111', tot:21, n:3, t:2, enh:'', text:'Rita 21 som 3 lika stora block.', fraga:'Hur mycket är 1/3 av 21 och 2/3 av 21?'}),
+    brakAv({kalla:'Som uppgift 1b, s. 111', tot:56, n:7, t:6, enh:'', text:'Rita 56 som 7 lika stora block.', fraga:'Hur mycket är 1/7 av 56 och 6/7 av 56?'}),
+    brakAv({kalla:'Som uppgift 3, s. 112', tot:72, n:4, t:1, enh:'pärlor', text:'Ida har 72 pärlor. 1/4 av pärlorna är röda, 4/9 är gula och resten är blå.', fraga:'Hur många pärlor är röda?'}),
+    brakAv({kalla:'Som uppgift 3, s. 112', tot:72, n:9, t:4, enh:'pärlor', text:'Ida har 72 pärlor. 18 är röda (1/4). 4/9 av pärlorna är gula och resten är blå.', fraga:'Hur många pärlor är gula? Hur många är blå?',
+      mer:[S('Hur många pärlor är blå?',22,'pärlor','72 − 18 − 32.',[[40,'Glöm inte att dra bort de röda också.']])]})
+   ], extra:genBrak},
+ 'ganger1': {bok:'6B', kap:'Kapitel 1', namn:'Gånger så mycket', lek:'Lektion 8 och 11 · s. 30–40',
+   hjalp:'Rita den minsta som ett block. Gånger så mycket betyder lika många block.',
+   uppg:[
+    ganger({kalla:'Som Vi lär, s. 30', A:'katten', B:'valpen', k:3, v:2.45, enh:'kg', text:'En hundvalp väger 2,45 kg. En katt väger 3 gånger så mycket som valpen.', fraga:'Hur mycket väger katten?', q:'Hur mycket väger katten?'}),
+    ganger({kalla:'Som s. 31', A:'katten', B:'valpen', k:3, v:2.65, enh:'kg', text:'Valpen har vuxit och väger nu 2,65 kg. Katten väger fortfarande 3 gånger så mycket som valpen.', fraga:'Hur mycket väger katten nu?', q:'Hur mycket väger katten?'}),
+    forh({kalla:'Som Vi utforskar, s. 39', text:'Ett rep och ett snöre är tillsammans 8,40 m. Repet är 3 gånger så långt som snöret.', fraga:'Hur långt är snöret? Hur långt är repet?',
+      A:{namn:'snöre',d:1}, B:{namn:'rep',d:3}, kand:'sum', v:8.4, enh:'m', sok:['A','B'], frag:{A:'Hur långt är snöret?',B:'Hur långt är repet?'}}),
+    delaLika({kalla:'Som uppgift 1a, s. 40', tot:7.26, n:3, enh:'', text:'Dela 7,26 i 3 lika stora block.', fraga:'7,26 / 3 = ?'}),
+    delaLika({kalla:'Som uppgift 1b, s. 40', tot:6.84, n:4, enh:'', text:'Dela 6,84 i 4 lika stora block.', fraga:'6,84 / 4 = ?'}),
+    delaLika({kalla:'Som uppgift 1c, s. 40', tot:8.45, n:5, enh:'', text:'Dela 8,45 i 5 lika stora block.', fraga:'8,45 / 5 = ?'}),
+    delaLika({kalla:'Som uppgift 1d, s. 40', tot:1.56, n:4, enh:'', text:'Dela 1,56 i 4 lika stora block.', fraga:'1,56 / 4 = ?'}),
+    delaLika({kalla:'Som uppgift 1e, s. 40', tot:1.56, n:3, enh:'', text:'Dela 1,56 i 3 lika stora block. Jämför med förra uppgiften.', fraga:'1,56 / 3 = ?'}),
+    delaLika({kalla:'Som uppgift 2, s. 40', tot:38.85, n:3, enh:'kr', text:'3 paket kex kostar 38,85 kr.', fraga:'a) Hur mycket kostar ett paket?\nb) Hur mycket kostar 7 paket?', q:'a) Hur mycket kostar ett paket?',
+      mer:[S('b) Hur mycket kostar 7 paket?',90.65,'kr','7 · 12,95.',[[38.85,'Det är 3 paket. Du ska ha 7.']])]})
+   ], extra:genGanger},
+ 'problem1': {bok:'6B', kap:'Kapitel 1', namn:'Problemlösning', lek:'Lektion 12 och 13 · s. 41–44',
+   hjalp:'Rita en rad för varje person eller sak. Leta efter det som är lika i raderna och det som skiljer.',
+   uppg:[
+    rader({kalla:'Som Vi utforskar, s. 41', text:'Leo köper 5 pizzabitar. Mira köper 3 pizzabitar och 2 drickor. En dricka kostar 12,45 kr. Mira betalar 49,60 kr mindre än Leo.', fragor:'Hur mycket kostar en pizzabit?',
+      rad:[{namn:'Leo',n:5,txt:[[-1,''],[2,'37,25']]},{namn:'Mira',n:3,ext:24.9/37.25,extTxt:[[-1,'2 drickor'],[0,'24,90']],bort:5-3-24.9/37.25,bortTxt:[[-1,'49,60 kr'],[0,'49,60 kr']],txt:[[-1,''],[2,'37,25']]}],
+      hoger:[],
+      steg:[S('Hur mycket kostar 2 drickor?',24.9,'kr','2 · 12,45.'),
+            S('Hur mycket kostar 2 pizzabitar?',74.5,'kr','Leos 2 extra pizzabitar kostar lika mycket som Miras drickor + 49,60 kr.',[[49.6,'Lägg till drickorna också.'],[24.9,'Lägg till 49,60 kr.']]),
+            S('Hur mycket kostar en pizzabit?',37.25,'kr','74,50 / 2.')]}),
+    rader({kalla:'Som uppgift 1, s. 42', text:'En pizzabit kostar 37,25 kr och en dricka 12,45 kr. Leo köper 5 pizzabitar. Mira köper 3 pizzabitar och 2 drickor.', fragor:'a) Hur mycket betalar Leo och Mira?\nb) Ella köper 2 pizzabitar och 1 dricka. Hon betalar med en 100-lapp. Hur mycket får hon tillbaka?',
+      rad:[{namn:'Leo',n:5,txt:[[-1,'37,25']]},{namn:'Mira',n:3,ext:24.9/37.25,extTxt:[[-1,'24,90']],txt:[[-1,'37,25']]},{namn:'Ella',n:2,ext:12.45/37.25,extTxt:[[-1,'12,45']],txt:[[-1,'37,25']]}],
+      hoger:[{fran:0,till:0,txt:[[-1,'?'],[1,'186,25 kr']]},{fran:1,till:1,txt:[[-1,'?'],[2,'136,65 kr']]},{fran:2,till:2,txt:[[-1,'?'],[3,'86,95 kr']]}],
+      steg:[S('a) Hur mycket betalar Leo?',186.25,'kr','5 · 37,25.'),S('Hur mycket betalar Mira?',136.65,'kr','3 · 37,25 + 24,90.',[[111.75,'Glöm inte drickorna.']]),
+            S('b) Hur mycket kostar Ellas mat?',86.95,'kr','2 · 37,25 + 12,45.'),S('Hur mycket får Ella tillbaka?',13.05,'kr','100 − 86,95.')]}),
+    rader({kalla:'Som uppgift 2, s. 43', text:'En affär får 9 lådor och 3 påsar. Alla lådor väger lika mycket. Första leveransen är 6 lådor. Andra leveransen är 3 lådor och 3 påsar. Första leveransen väger 2,7 kg mer än den andra. De 3 påsarna väger 5,4 kg.', fragor:'a) Hur mycket väger första leveransen?\nb) Hur mycket väger andra leveransen?',
+      rad:[{namn:'första',n:6,txt:[[-1,''],[1,'2,7']]},{namn:'andra',n:3,ext:2,extTxt:[[-1,'påsar 5,4']],bort:1,bortTxt:[[-1,'2,7 kg']],txt:[[-1,''],[1,'2,7']]}],
+      hoger:[{fran:0,till:0,txt:[[-1,'?'],[2,'16,2 kg']]},{fran:1,till:1,txt:[[-1,'?'],[3,'13,5 kg']]}],
+      steg:[S('Hur mycket väger 3 lådor?',8.1,'kg','De 3 extra lådorna i första leveransen väger lika mycket som påsarna + 2,7 kg: 5,4 + 2,7.',[[5.4,'Lägg till 2,7 kg.'],[2.7,'Lägg till påsarna också.']]),
+            S('Hur mycket väger en låda?',2.7,'kg','8,1 / 3.'),
+            S('a) Hur mycket väger första leveransen?',16.2,'kg','6 · 2,7.'),
+            S('b) Hur mycket väger andra leveransen?',13.5,'kg','3 · 2,7 + 5,4.',[[8.1,'Glöm inte påsarna.']])]}),
+    rader({kalla:'Som uppgift, s. 44', text:'Ett spel kostar 64,50 kr. Spelet kostar hälften så mycket som 3 bollar.', fragor:'Hur mycket kostar en boll?',
+      rad:[{namn:'spel',n:1,txt:[[-1,'64,50']]},{namn:'3 bollar',n:2,txt:[[-1,'64,50']]}],
+      hoger:[{fran:0,till:0,txt:[[-1,'64,50 kr']]},{fran:1,till:1,txt:[[-1,'?'],[0,'129 kr']]}],
+      steg:[S('Hur mycket kostar 3 bollar?',129,'kr','3 bollar kostar dubbelt så mycket som spelet: 2 · 64,50.',[[32.25,'Spelet är hälften av bollarna, inte tvärtom.']]),
+            S('Hur mycket kostar en boll?',43,'kr','129 / 3.')]})
+   ], extra:genProblem1}
+});
+for(const k of PLAN['6A'][1].ov) if(k[0]==='Bråk av ett antal') k[2]='brak1';
+for(const k of PLAN['6B'][0].ov){ const m={'Gånger så mycket':'ganger1','Problemlösning':'problem1'}[k[0]]; if(m) k[2]=m; }
+
+function genBrak(){
+  const n=rnd([3,4,5,6,8,9,10]), t=1+Math.floor(Math.random()*(n-1)), tot=n*rnd([3,4,5,6,7,8,9,12]);
+  const [enh,vad,vem]=rnd([['äpplen','äts upp','Ett fruktfat har'],['elever','cyklar till skolan','En skola har'],['kort','är röda','En kortlek har'],['frimärken','kommer från Sverige','Ett album har']]);
+  return brakAv({kalla:'Extra – nya tal', tot, n, t, enh, text:`${vem} ${tot} ${enh}. ${t}/${n} av dem ${vad}.`, fraga:`Hur många ${enh} ${vad}?`});
+}
+function genGanger(){
+  const k=rnd([2,3,4,5]), b=rnd([1.25,1.35,2.15,2.4,3.05,1.8,2.65,0.95]);
+  const T=rnd([{A:'Elsa',B:'Tim',an:'Elsa',bn:'Tim',enh:'kr',vb:'har',fs:'Hur mycket har'},{A:'repet',B:'snöret',an:'Repet',bn:'snöret',enh:'m',vb:'är',fs:'Hur långt är'},{A:'hunden',B:'katten',an:'Hunden',bn:'katten',enh:'kg',vb:'väger',fs:'Hur mycket väger'}]);
+  if(Math.random()<.5) return ganger({kalla:'Extra – nya tal', A:T.A, B:T.B, k, v:b, enh:T.enh, text:`${T.bn[0].toUpperCase()+T.bn.slice(1)} ${T.vb} ${f(b)} ${T.enh}${T.vb==='är'?' lång'+(T.bn==='snöret'?'t':''):''}. ${T.an} ${T.vb} ${k} gånger så mycket.`, fraga:`${T.fs} ${T.A}?`, q:`${T.fs} ${T.A}?`});
+  const v=Math.round(b*(k+1)*100)/100;
+  return forh({kalla:'Extra – nya tal', text:`${T.an} och ${T.bn} ${T.vb==='har'?'har':T.vb} tillsammans ${f(v)} ${T.enh}. ${T.an} ${T.vb} ${k} gånger så mycket som ${T.bn}.`, fraga:`${T.fs} ${T.B}? ${T.fs} ${T.A}?`,
+    A:{namn:T.B,d:1}, B:{namn:T.A,d:k}, kand:'sum', v, enh:T.enh, sok:['A','B'], frag:{A:`${T.fs} ${T.B}?`,B:`${T.fs} ${T.A}?`}});
+}
+function genProblem1(){
+  const la=rnd([1.5,1.8,2.2,2.4,2.5,3.2,3.6]), pa=rnd([1,1.5,2]);
+  // 3 påsar väger p kg, 3 lådor = p + d
+  const p=Math.round(pa*la*100)/100, d=Math.round((3*la-p)*100)/100;
+  return rader({kalla:'Extra – nya tal', text:`Första leveransen är 6 lådor. Andra leveransen är 3 lådor och 3 påsar. Alla lådor väger lika mycket. Första leveransen väger ${f(d)} kg mer än den andra. De 3 påsarna väger ${f(p)} kg tillsammans.`, fragor:'Hur mycket väger en låda?',
+    rad:[{namn:'första',n:6,txt:[[-1,''],[1,f(la)]]},{namn:'andra',n:3,ext:p/la,extTxt:[[-1,'påsar '+f(p)]],bort:3-p/la,bortTxt:[[-1,f(d)+' kg']],txt:[[-1,''],[1,f(la)]]}],
+    hoger:[{fran:0,till:0,txt:[[-1,'?'],[2,f(6*la)+' kg']]}],
+    steg:[S('Hur mycket väger 3 lådor?',3*la,'kg',`${f(p)} + ${f(d)}.`,[[p,`Lägg till ${f(d)} kg.`]]),S('Hur mycket väger en låda?',la,'kg',`${f(3*la)} / 3.`),S('Hur mycket väger första leveransen?',6*la,'kg',`6 · ${f(la)}.`)]});
+}
+
 /* ---------- Ritning: flera rader ---------- */
 function ritaRader(u,s){
   const svg=document.getElementById('modell'), R=u.rad;
@@ -429,6 +542,10 @@ function genPris(){
 }
 
 /* ---------- Motor ---------- */
+function stod(S){ return (S.fel||[]).some(x=>x)||(S.tips||[]).some(x=>x); }
+function logg(S,i){ const n=S.fel[i]||0, tp=S.tips[i];
+  if(!n&&!tp) return '<span class="logg ok">✔ rätt direkt</span>';
+  return '<span class="logg">'+[n?`rätt efter ${n+1} försök`:'rätt',tp?'1 tips':''].filter(Boolean).join(' · ')+'</span>'; }
 function f(n){ return (Math.round(n*100)/100).toLocaleString('sv-SE'); }
 function delarTxt(k){ return k===1?'1 block':(Number.isInteger(k)?k+' block':f(k)+' block'); }
 function valj(lista, s){ let t=null; for(const [i,x] of lista) if(i<=s-1) t=x; return t; }
@@ -463,9 +580,9 @@ function visa(){
   const o=OVN[akt.id], extra=akt.i==='x', u=extra?akt.x:o.uppg[akt.i];
   document.title=o.namn+' – Singaporematte';
   const key=extra?'x':akt.i; if(!akt.st[key]) akt.st[key]={s:0};
-  const S=akt.st[key];
+  const S=akt.st[key]; S.fel=S.fel||[]; S.tips=S.tips||[];
   let h=`<div class="topp"><a class="tillbaka" href="#">← Alla övningar</a><h2>${o.namn}</h2><small>Bok ${o.bok} · ${o.kap} · ${o.lek}</small></div><nav class="uppg">`;
-  o.uppg.forEach((x,i)=>{ h+=`<button data-i="${i}" class="${i===akt.i?'akt':''} ${akt.st[i]&&akt.st[i].klar?'klar':''}" title="${x.kalla}">${i+1}</button>`; });
+  o.uppg.forEach((x,i)=>{ h+=`<button data-i="${i}" class="${i===akt.i?'akt':''} ${akt.st[i]&&akt.st[i].klar?'klar'+(stod(akt.st[i])?' gul':''):''}" title="${x.kalla}">${i+1}</button>`; });
   h+=`<span class="sep"></span><button data-i="x" class="x ${extra?'akt':''}">Extra: nya tal</button></nav>`;
   h+=`<main class="ova"><section class="kort"><span class="tag ${extra?'x':''}">${u.kalla}</span><div class="txt">${P(u.text)}${u.fragor.split('\n').map(s=>'<b>'+P(s)+'</b>').join('')}</div>`;
   if(extra) h+='<p><button class="knapp tips" id="ny">Ge mig en ny uppgift</button></p>';
@@ -477,7 +594,7 @@ function visa(){
   u.steg.forEach((q,i)=>{
     const ok=i<S.s, las=i>S.s;
     const d=document.createElement('div'); d.className='rad'+(ok?' ok':'')+(las?' las':'');
-    d.innerHTML=`<label>${P(q.q)}</label><input inputmode="decimal" aria-label="Svar" ${ok?'value="'+f(q.a)+'" readonly':''}> <span>${q.enh==='%'?'%':q.enh}</span>`+(ok?'':'<button class="knapp">Rätta</button><button class="knapp tips">Tips</button>')+'<div class="fb"></div>';
+    d.innerHTML=`<label>${P(q.q)}</label><input inputmode="decimal" aria-label="Svar" ${ok?'value="'+(q.enh==='kr'&&!Number.isInteger(q.a)?q.a.toFixed(2).replace('.',','):f(q.a))+'" readonly':''}> <span>${q.enh==='%'?'%':q.enh}</span>`+(ok?logg(S,i):'<button class="knapp">Rätta</button><button class="knapp tips">Tips</button>')+'<div class="fb"></div>';
     steg.appendChild(d);
     if(ok) return;
     const inp=d.querySelector('input'), fb=d.querySelector('.fb'), [br,bt]=d.querySelectorAll('button');
@@ -485,19 +602,19 @@ function visa(){
       const x=parseFloat(inp.value.replace(/\s|kr|st|%|block/g,'').replace(',','.'));
       if(isNaN(x)){ fb.className='fb fel'; fb.textContent='Skriv ett tal.'; return; }
       if(Math.abs(x-q.a)<1e-6){ S.s=i+1; S.klar=S.s>=u.steg.length; visa(); return; }
-      fb.className='fb fel';
+      fb.className='fb fel'; S.fel[i]=(S.fel[i]||0)+1;
       const fel=(q.fel||[]).find(([v])=>Math.abs(x-v)<1e-6);
       fb.textContent=fel?P(fel[1]):'Inte riktigt. Titta i blocket och försök igen.';
     };
     br.onclick=ratta; inp.onkeydown=e=>{ if(e.key==='Enter') ratta(); };
-    bt.onclick=()=>{ fb.className='fb tip'; fb.textContent=P(q.tips); };
+    bt.onclick=()=>{ S.tips[i]=true; fb.className='fb tip'; fb.textContent=P(q.tips); };
   });
   const sv=document.getElementById('svar');
   if(S.klar){
-    sv.style.display='block';
-    if(extra){ sv.innerHTML='Bra jobbat! <button class="knapp" id="nasta">Ny uppgift →</button>'; document.getElementById('nasta').onclick=()=>{ akt.x=o.extra(); akt.st.x={s:0}; visa(); }; }
-    else if(akt.i<o.uppg.length-1){ sv.innerHTML='Bra jobbat! Alla svar är rätt. <button class="knapp" id="nasta">Nästa uppgift →</button>'; document.getElementById('nasta').onclick=()=>{ akt.i++; visa(); window.scrollTo(0,0); }; }
-    else { sv.innerHTML='Bra jobbat! Du har gjort alla uppgifter. Vill du öva mer? <button class="knapp" id="nasta">Extra: nya tal →</button>'; document.getElementById('nasta').onclick=()=>{ akt.x=o.extra(); akt.st.x={s:0}; akt.i='x'; visa(); }; }
+    sv.style.display='block'; const direkt=u.steg.filter((_,k)=>!S.fel[k]&&!S.tips[k]).length, sum=`<span class="sum">${direkt} av ${u.steg.length} steg rätt direkt.</span> `;
+    if(extra){ sv.innerHTML='Bra jobbat! '+sum+'<button class="knapp" id="nasta">Ny uppgift →</button>'; document.getElementById('nasta').onclick=()=>{ akt.x=o.extra(); akt.st.x={s:0}; visa(); }; }
+    else if(akt.i<o.uppg.length-1){ sv.innerHTML='Bra jobbat! Alla svar är rätt. '+sum+'<button class="knapp" id="nasta">Nästa uppgift →</button>'; document.getElementById('nasta').onclick=()=>{ akt.i++; visa(); window.scrollTo(0,0); }; }
+    else { sv.innerHTML='Bra jobbat! '+sum+'Du har gjort alla uppgifter. Vill du öva mer? <button class="knapp" id="nasta">Extra: nya tal →</button>'; document.getElementById('nasta').onclick=()=>{ akt.x=o.extra(); akt.st.x={s:0}; akt.i='x'; visa(); }; }
   }
   if(u.rader) ritaRader(u,S.s); else rita(u,S.s);
   const forsta=steg.querySelector('.rad:not(.ok):not(.las) input'); if(forsta) forsta.focus();
