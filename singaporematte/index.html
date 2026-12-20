@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Singaporematte – öva med blockmodellen</title>
+<style>
+:root{--bg:#F7F3EA;--ink:#2F3E2E;--gron:#5B8C5A;--lg:#E3EEDC;--gul:#F2C14E;--ly:#FDEBC4;--kor:#E07A5F;--lk:#FBE1D8;--bla:#6A9BC3;--lb:#D6E6F2;--gra:#7A8576;--kant:#DDE6D8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:18px}
+header{background:linear-gradient(135deg,#2F3E2E,#4B6B49);color:#fff;padding:16px 28px;display:flex;align-items:center;gap:18px}
+header h1{margin:0;font-size:28px}header p{margin:2px 0 0;opacity:.85;font-size:16px}
+header a{color:inherit;text-decoration:none}
+.logo{display:flex;gap:3px}.logo i{display:block;width:14px;height:24px;background:#E3EEDC;border-radius:2px}.logo i.h{background:repeating-linear-gradient(45deg,#E07A5F 0 3px,#fff 3px 7px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+button{font:inherit}
+/* startsida */
+.flikar{display:flex;gap:8px;margin:20px 0 6px}
+.flikar button{font-weight:700;border:2px solid #C9D9C8;background:#fff;color:var(--ink);border-radius:999px;padding:6px 18px;cursor:pointer}
+.flikar button.akt{background:var(--gron);border-color:var(--gron);color:#fff}
+.flikar button:disabled{opacity:.5;cursor:default}
+.intro{color:#4B5A49;margin:8px 0 18px;max-width:820px;line-height:1.45}
+.bocker{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:36px}
+.bok h2{margin:0 0 10px;font-size:24px}
+.kap{background:#fff;border:2px solid var(--kant);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.kap h3{margin:0 0 8px;font-size:19px}
+.ov{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF1EC}
+.ov .nm{flex:1}.ov .nm small{display:block;color:var(--gra);font-size:15px}
+.ov a,.ov span.snart{font-weight:700;border-radius:8px;padding:6px 14px;text-decoration:none;white-space:nowrap}
+.ov a{background:var(--gron);color:#fff}
+.ov span.snart{background:#EEF1EC;color:#98A295;font-size:15px}
+.tank{background:#fff;border:2px solid var(--kant);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.tank summary{font-weight:700;cursor:pointer}
+.tank ol{margin:10px 0 0;padding-left:22px;line-height:1.5}
+/* övning */
+.topp{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0 6px}
+.tillbaka{font-weight:700;color:var(--gron);text-decoration:none;border:2px solid #C9D9C8;background:#fff;border-radius:999px;padding:5px 14px}
+.topp h2{margin:0;font-size:22px}.topp small{color:var(--gra)}
+nav.uppg{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 14px;align-items:center}
+nav.uppg button{font-weight:700;border:2px solid #C9D9C8;background:#fff;color:var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer}
+nav.uppg button.akt{background:var(--gron);border-color:var(--gron);color:#fff}
+nav.uppg button.klar::after{content:" ✔";color:var(--gron)}nav.uppg button.akt.klar::after{color:#fff}
+nav.uppg button.x{border-color:#F0C2B5}nav.uppg button.x.akt{background:var(--kor);border-color:var(--kor)}
+nav.uppg .sep{width:2px;height:26px;background:#C9D9C8;margin:0 6px}
+main.ova{display:grid;grid-template-columns:minmax(300px,430px) 1fr;gap:22px;padding-bottom:28px}
+.kort{background:#fff;border:2px solid var(--kant);border-radius:14px;padding:16px}
+.tag{display:inline-block;background:var(--lg);color:var(--gron);font-weight:700;border-radius:999px;padding:2px 12px;font-size:15px;margin-bottom:8px}
+.tag.x{background:var(--lk);color:#B5503A}
+.txt{font-size:20px;line-height:1.5}.txt b{display:block;margin-top:6px}
+.txt table{border-collapse:collapse;margin:8px 0}.txt td{border:1.5px solid #C9D9C8;padding:3px 12px}
+svg{width:100%;height:auto;display:block}
+.steg{margin-top:10px}
+.rad{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px solid #EEE}
+.rad label{flex:1 1 230px;font-weight:700}
+.rad input{font:inherit;width:120px;padding:5px 10px;border:2px solid #C9D9C8;border-radius:8px}
+.rad input:focus{outline:none;border-color:var(--gron)}
+.rad.ok input{border-color:var(--gron);background:var(--lg)}
+.rad.las{opacity:.4;pointer-events:none}
+.knapp{font-weight:700;border:0;border-radius:8px;padding:6px 13px;cursor:pointer;background:var(--gron);color:#fff}
+.knapp.tips{background:#fff;color:var(--gron);border:2px solid #C9D9C8}
+.fb{font-size:16px;min-height:0;width:100%}.fb:empty{display:none}.fb.fel{color:#B5503A}.fb.tip{color:var(--gra)}
+.svar{margin-top:12px;background:var(--lg);border:2px solid #A8C4A0;border-radius:10px;padding:10px 14px;display:none;font-weight:700}
+.hjalp{font-size:15px;color:var(--gra);margin-top:10px}
+@media (max-width:900px){.bocker,main.ova{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="logo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="h"></i><i class="h"></i><i class="h"></i></div>
+<div><h1><a href="#">Singaporematte</a></h1><p>Öva med blockmodellen – uppgifter som i din mattebok, med nya tal</p></div></header>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+/* ---------- Innehåll ----------
+   Uppgifterna följer bokens uppgifter i samma ordning, men med nya tal och nytt sammanhang.
+   En uppgift: kalla, text, fragor, n (antal block), tot/totTxt, steg, markeringar.
+   Text-listor [[steg, text], ...]: texten visas när så många steg är lösta (-1 = från början). */
+
+const P = s => s.replace(/ %/g, '\u00a0%');
+
+// Hjälp för uppgifter av typen "x % av ett antal" med 10 block
+function procentAv(o){
+  // o: {kalla, text, fraga, tot, enh, p, avrunda?:{text}, utanTio?}
+  const st=[], v=o.tot/10, n=10, mk=[];
+  st.push({q:'Hur mycket är 10 %?', a:v, enh:o.enh, tips:'Det hela är 100 % = '+f(o.tot)+'. Dela i 10 lika delar: '+f(o.tot)+' / 10.',
+    fel:[[o.tot,'Det där är det hela. Dela med 10.']]});
+  if(o.p%10){ st.push({q:'Hur mycket är 5 %?', a:v/2, enh:o.enh, tips:'5 % är ett halvt block. Dela '+f(v)+' med 2.'}); }
+  st.push({q:'Hur mycket är '+o.p+' %?', a:v*o.p/10, enh:o.enh, tips: o.p%10 ? (Math.floor(o.p/10)+' hela block och ett halvt: '+Math.floor(o.p/10)+' · '+f(v)+' + '+f(v/2)+'.') : (o.p/10+' block: '+o.p/10+' · '+f(v)+'.'),
+    fel:[[o.p,'Procent är inte antal. '+o.p+' % är '+delarTxt(o.p/10)+' i blocket.']]});
+  mk.push({a:0,b:o.p/10,fill:'#FDEBC4',txt:[[-1,'?'],[st.length-1,f(v*o.p/10)]],under:o.p+' %'});
+  if(o.avrunda){ st.push({q:o.avrunda, a:Math.floor(v*o.p/10+1e-9), enh:o.enh, tips:'Man kan inte ha en del av en elev. Högst betyder att vi inte får gå över '+f(v*o.p/10)+'.',
+    fel:[[Math.ceil(v*o.p/10),'Då blir det för många. Högst betyder att vi avrundar nedåt.']]}); }
+  return {kalla:o.kalla, text:o.text, fragor:o.fraga, n, tot:o.tot, totTxt:[[-1,f(o.tot)+' '+o.enh]], blockTxt:[[-1,'10 %'],[0,f(v)]], steg:st, mark:mk};
+}
+function procentAvEn(o){
+  // "1 %"-metoden
+  const v=o.tot/100;
+  return {kalla:o.kalla, text:o.text, fragor:o.fraga, n:10, hundra:true, tot:o.tot, totTxt:[[-1,f(o.tot)+' '+o.enh]], blockTxt:[[-1,'10 %']],
+    steg:[{q:'Hur mycket är 1 %?', a:v, enh:o.enh, tips:'1 % är en hundradel. Dela '+f(o.tot)+' med 100.', fel:[[o.tot/10,'Det där är 10 %. 1 % är en tiondel av det.']]},
+          {q:'Hur mycket är '+o.p+' %?', a:v*o.p, enh:o.enh, tips:o.p+' · '+f(v)+'.'},
+          ...(o.avrunda?[{q:o.avrunda, a:Math.floor(v*o.p+1e-9), enh:o.enh, tips:'Högst betyder att vi inte får gå över '+f(v*o.p)+'. Avrunda nedåt.', fel:[[Math.ceil(v*o.p),'Då blir det för många. Avrunda nedåt.']]}]:[])],
+    mark:[{a:0,b:o.p/10,fill:'#FDEBC4',txt:[[-1,'?'],[1,f(v*o.p)]],under:o.p+' %'}]};
+}
+// Rabatt eller prishöjning med n block
+function prisAndring(o){
+  // o: {kalla, text, fraga, tot, p, typ:'rabatt'|'hoj', sak, fragaA?, fragaB?}
+  const n={10:10,20:5,25:4,50:2,30:10,40:10,60:10,70:10,5:10,15:10}[o.p], pp=100/n, k=o.p/pp, v=o.tot/n, d=v*k;
+  const ny = o.typ==='rabatt' ? o.tot-d : o.tot+d, st=[], mk=[];
+  if(n!==10) st.push({q:'Hur många procent är ett block?', a:pp, enh:'%', tips:'Det hela är 100 %. Det finns '+n+' lika stora block: 100 / '+n+'.', fel:[[n,'Det är antalet block. Hur många procent är vart och ett?']]});
+  const i1=st.length;
+  st.push({q:'Hur mycket är ett block ('+pp+' %)?', a:v, enh:'kr', tips:'Dela priset '+f(o.tot)+' kr i '+n+' lika delar.'});
+  if(k!==1) st.push({q:(o.fragaA||(o.typ==='rabatt'?'Hur stor är rabatten ('+o.p+' %)?':'Hur stor är prishöjningen ('+o.p+' %)?')), a:d, enh:'kr', tips:k+' block: '+k+' · '+f(v)+' kr.', fel:[[o.p,'Procent är inte kronor. '+o.p+' % är '+k+' block.']]});
+  else st[i1].q = o.fragaA||(o.typ==='rabatt'?'Hur stor är rabatten ('+o.p+' %)?':'Hur stor är prishöjningen ('+o.p+' %)?');
+  const iD=st.length-1;
+  st.push({q:(o.fragaB||(o.typ==='rabatt'?'Vad kostar '+o.sak+' med rabatt?':'Vad kostar '+o.sak+' efter prishöjningen?')), a:ny, enh:'kr',
+    tips:o.typ==='rabatt'?'Dra bort rabatten från priset: '+f(o.tot)+' − '+f(d)+'.':'Lägg till höjningen: '+f(o.tot)+' + '+f(d)+'.',
+    fel:o.typ==='rabatt'?[[d,'Det där är rabatten. Dra bort den från priset.'],[o.tot+d,'Det är rea, så priset ska bli lägre.']]:[[d,'Det där är höjningen. Lägg till den till priset.'],[o.tot-d,'Priset höjs. Lägg till i stället för att dra bort.']]});
+  const iN=st.length-1;
+  if(o.typ==='rabatt'){
+    mk.push({a:n-k,b:n,fill:'url(#ht)',txt:[[-1,'?'],[iD,'−'+f(d)+' kr']],under:'rabatt'});
+    mk.push({a:0,b:n-k,fill:'#E3EEDC',txt:[[iD,'?'],[iN,f(ny)+' kr']],under:'nytt pris'});
+  } else {
+    mk.push({a:n,b:n+k,fill:'#FDEBC4',txt:[[-1,'?'],[iD,'+'+f(d)+' kr']],under:'höjning',ext:true});
+    mk.push({a:0,b:n+k,fill:null,txt:[[iD,'?'],[iN,f(ny)+' kr']],under:'nytt pris',rad:2});
+  }
+  return {kalla:o.kalla, text:o.text, fragor:o.fraga, n, ext:o.typ==='hoj'?k:0, tot:o.tot, totTxt:[[-1,f(o.tot)+' kr']],
+    blockTxt:n===10?[[-1,'10 %'],[i1,f(v)]]:[[-1,''],[0,pp+' %'],[i1,f(v)]], steg:st, mark:mk};
+}
+// "Kvar på slutet"-problem: bakåt från det som är kvar
+function bakat(o){
+  // o: {kalla,text,fraga, forst:{p,namn}, sedan:{p,namn,blk}, kvar, kvarBlk}
+  const n=5, v=o.kvar/o.kvarBlk, tot=v*n;
+  const st=[
+    {q:'Hur många block är '+o.forst.p+' %?', a:1, enh:'block', tips:'Det hela, 100 %, är 5 block. Ett block är 100 / 5 = 20 %.'},
+    {q:'Hur många block är kvar efter '+o.forst.namn+'?', a:4, enh:'block', tips:'5 − 1.'},
+    {q:o.sedan.p+' % av de 4 blocken – hur många block är det?', a:o.sedan.blk, enh:'block', tips: o.sedan.p===75?'75 % är tre fjärdedelar. Tre fjärdedelar av 4 block.':'50 % är hälften. Hälften av 4 block.', fel:[[o.sedan.p,'Hur många block? '+o.sedan.p+' % av 4 block.']]},
+    {q:'Hur många block är kvar på slutet?', a:o.kvarBlk, enh:'block', tips:'4 − '+o.sedan.blk+'.'},
+    {q:'Hur mycket är ett block?', a:v, enh:'kr', tips:f(o.kvar)+' kr är '+(o.kvarBlk===1?'1 block':o.kvarBlk+' block')+'.'+(o.kvarBlk>1?' Dela med '+o.kvarBlk+'.':'')},
+    {q:o.fragaSist, a:tot, enh:'kr', tips:'Det hela är 5 block: 5 · '+f(v)+' kr.', fel:[[o.kvar,'Det där är det som är kvar. Hur mycket är alla 5 blocken?']]}];
+  const b1=1, b2=1+o.sedan.blk;
+  return {kalla:o.kalla, text:o.text, fragor:o.fraga, n, tot:null, totTxt:[[-1,'? kr'],[5,f(tot)+' kr']], blockTxt:[[-1,''],[4,f(v)]],
+    steg:st, mark:[{a:0,b:b1,fill:'#D6E6F2',txt:[[0,o.forst.kort]],under:o.forst.p+' %'},
+                   {a:b1,b:b2,fill:'#FDEBC4',txt:[[2,o.sedan.kort]],under:o.sedan.p+' % av resten'},
+                   {a:b2,b:5,fill:'#E3EEDC',txt:[[3,f(o.kvar)+' kr']],under:'kvar'}]};
+}
+
+const OVN = {
+ 'procent1': {bok:'6A', kap:'Kapitel 4', namn:'Procent av ett antal', lek:'Lektion 1 · s. 118–120',
+   hjalp:'Det hela är 100 %. Dela det i 10 block: varje block är 10 %.',
+   uppg:[
+    procentAv({kalla:'Som Vi utforskar, s. 118', tot:70, enh:'simmare', p:30,
+      text:'Tre skolor är med i en simtävling. I varje lag får högst 30 % av simmarna gå i åk 5.<table><tr><td>Lag Ekskolan</td><td>70 simmare</td></tr><tr><td>Lag Lindskolan</td><td>45 simmare</td></tr><tr><td>Lag Tallskolan</td><td>34 simmare</td></tr></table>',
+      fraga:'Lag Ekskolan: hur många från åk 5 får som mest vara med?'}),
+    procentAv({kalla:'Som Vi utforskar, s. 119', tot:45, enh:'simmare', p:30, avrunda:'Hur många från åk 5 får som mest vara med?',
+      text:'Lag Lindskolan har 45 simmare. Högst 30 % får gå i åk 5.', fraga:'Hur många från åk 5 får som mest vara med?'}),
+    procentAv({kalla:'Som Vi utforskar, s. 119', tot:34, enh:'simmare', p:30, avrunda:'Hur många från åk 5 får som mest vara med?',
+      text:'Lag Tallskolan har 34 simmare. Högst 30 % får gå i åk 5.', fraga:'Hur många från åk 5 får som mest vara med?'}),
+    procentAvEn({kalla:'Som Vi lär, s. 119', tot:70, enh:'simmare', p:23, avrunda:'Hur många från åk 5 får som mest vara med?',
+      text:'Gränsen ändras till 23 %. Lag Ekskolan har 70 simmare.', fraga:'Hur många från åk 5 i lag Ekskolan får som mest vara med nu?'}),
+    procentAv({kalla:'Som uppgift 1a, s. 120', tot:120, enh:'elever', p:10,
+      text:'Tabellen visar vilken sport 120 elever i åk 6 tycker bäst om.<table><tr><td>fotboll</td><td>40 %</td></tr><tr><td>innebandy</td><td>35 %</td></tr><tr><td>simning</td><td>10 %</td></tr><tr><td>dans</td><td>15 %</td></tr></table>',
+      fraga:'a) Simning: 10 % av 120 ='}),
+    procentAv({kalla:'Som uppgift 1b, s. 120', tot:120, enh:'elever', p:40, text:'120 elever. Fotboll: 40 %.', fraga:'b) Fotboll: 40 % av 120 ='}),
+    procentAv({kalla:'Som uppgift 1c, s. 120', tot:120, enh:'elever', p:15, text:'120 elever. Dans: 15 %.', fraga:'c) Dans: 15 % av 120 ='}),
+    procentAv({kalla:'Som uppgift 1d, s. 120', tot:120, enh:'elever', p:35, text:'120 elever. Innebandy: 35 %.', fraga:'d) Innebandy: 35 % av 120 ='}),
+    procentAvEn({kalla:'Som pratbubblan, s. 120', tot:120, enh:'', p:43, text:'Utmaning! Använd 1 %.', fraga:'Hur mycket är 43 % av 120?'})
+   ], extra:genProcentAv},
+ 'procent2': {bok:'6A', kap:'Kapitel 4', namn:'Rabatt och prishöjning', lek:'Lektion 2 · s. 121–123',
+   hjalp:'Dela priset i lika stora block. Räkna ut ett block först.',
+   uppg:[
+    prisAndring({kalla:'Som Vi lär, s. 121', tot:300, p:10, typ:'rabatt', sak:'kepsen', text:'Leo köper en keps. Ursprungligt pris är 300 kr. Rabatten är 10 %.', fraga:'Hur mycket kostar kepsen efter prissänkningen?'}),
+    prisAndring({kalla:'Som Vi lär, s. 122', tot:800, p:25, typ:'rabatt', sak:'jackan', text:'Sara köper en jacka. Ursprungligt pris är 800 kr. Rabatten är 25 %.', fraga:'Hur mycket kostar jackan efter prissänkningen?'}),
+    prisAndring({kalla:'Som Vi lär, s. 122', tot:150, p:20, typ:'rabatt', sak:'vantarna', text:'Omar köper ett par vantar. Ursprungligt pris är 150 kr. Rabatten är 20 %.', fraga:'Hur mycket kostar vantarna efter prissänkningen?'}),
+    prisAndring({kalla:'Som Vi lär, s. 122', tot:400, p:10, typ:'hoj', sak:'skjortan', text:'En skjorta kostar 400 kr. Priset höjs med 10 %.', fraga:'Hur mycket kostar skjortan efter prishöjningen?'}),
+    prisAndring({kalla:'Som uppgift 1, s. 123', tot:460, p:50, typ:'rabatt', sak:'sovsäcken', text:'Ali köper en sovsäck på rea. Den kostar 460 kr. Det är 50 % rabatt.', fraga:'a) Hur stor är rabatten i kronor?\nb) Hur mycket kostar sovsäcken med rabatten?',
+      fragaA:'a) Hur stor är rabatten i kronor?', fragaB:'b) Vad kostar sovsäcken med rabatten?'}),
+    prisAndring({kalla:'Som uppgift 2, s. 123', tot:450, p:20, typ:'hoj', sak:'årskortet', text:'Ett årskort till simhallen kostar 450 kr. Efter ett år höjs priset med 20 %.', fraga:'a) Hur stor är prishöjningen i kronor?\nb) Hur mycket kostar årskortet efter prishöjningen?',
+      fragaA:'a) Hur stor är prishöjningen i kronor?', fragaB:'b) Vad kostar årskortet efter prishöjningen?'}),
+    bakat({kalla:'Som uppgift 3, s. 123', text:'Maja använder 20 % av sina sparpengar till en biobiljett. 75 % av pengarna som är kvar använder hon till en tröja. Sedan har hon 60 kr kvar.',
+      fraga:'Hur mycket sparpengar hade hon från början?', forst:{p:20,namn:'biobiljetten',kort:'bio'}, sedan:{p:75,namn:'tröjan',kort:'tröja',blk:3}, kvar:60, kvarBlk:1,
+      fragaSist:'Hur mycket sparpengar hade Maja från början?'})
+   ], extra:genPris}
+};
+
+// Startsidan: allt som är planerat (id = klar övning, annars kommer snart)
+const PLAN = {
+ '6A':[
+  {kap:'Kapitel 2 De fyra räknesätten', ov:[['Gånger så långt och dela lika','s. 47–71']]},
+  {kap:'Kapitel 3 Bråk', ov:[['Bråk av ett antal','s. 110–112']]},
+  {kap:'Kapitel 4 Procent och förhållande', ov:[['Procent av ett antal','s. 118–120','procent1'],['Rabatt och prishöjning','s. 121–123','procent2'],['Hur många procent?','s. 125–127'],['Procent mer och mindre än','s. 128–129'],['Förhållande med block','s. 130–131'],['Förhållande: del och helhet','s. 132–134'],['Förhållande: summa och skillnad','s. 135–140']]}],
+ '6B':[
+  {kap:'Kapitel 1 Decimaltal', ov:[['Gånger så mycket','s. 30–40'],['Problemlösning','s. 41–44']]},
+  {kap:'Kapitel 2 Mönster, uttryck och ekvationer', ov:[['Från block till ekvation','s. 58–62'],['Problemlösning med ekvationer','s. 63–70']]}]
+};
+
+/* ---------- Slumpade extrauppgifter ---------- */
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+function genProcentAv(){
+  const [enh,vad]=rnd([['elever','tycker om att läsa'],['bilar','är röda'],['äpplen','är gröna'],['biljetter','är sålda'],['fåglar','är sparvar']]);
+  const tot=rnd([40,60,80,120,140,160,200,240,300]), p=rnd([10,20,30,40,60,70,80,90,15,25,35,45,55,65,75,85]);
+  return procentAv({kalla:'Extra – nya tal', tot, enh, p, text:P(`Det finns ${f(tot)} ${enh}. ${p} % av dem ${vad}.`), fraga:`Hur många ${enh} ${vad}?`});
+}
+function genPris(){
+  if(Math.random()<.25){
+    const [forst,sedan]=rnd([[{p:20,namn:'boken',kort:'bok',till:'en bok'},{p:75,namn:'spelet',kort:'spel',blk:3,till:'ett spel'}],[{p:20,namn:'tröjan',kort:'tröja',till:'en tröja'},{p:50,namn:'skorna',kort:'skor',blk:2,till:'ett par skor'}],[{p:20,namn:'biljetten',kort:'biljett',till:'en biljett'},{p:75,namn:'väskan',kort:'väska',blk:3,till:'en väska'}]]);
+    const kvarBlk=4-sedan.blk, v=rnd([30,40,50,60,70,80,90]), kvar=v*kvarBlk, namn=rnd(['Elsa','Noah','Lova','Adam','Ida']);
+    return bakat({kalla:'Extra – nya tal', text:P(`${namn} använder 20 % av sin veckopeng till ${forst.till}. ${sedan.p} % av pengarna som är kvar använder ${namn} till ${sedan.till}. Sedan finns ${kvar} kr kvar.`),
+      fraga:'Hur stor är veckopengen?', forst, sedan, kvar, kvarBlk, fragaSist:'Hur stor är veckopengen?'});
+  }
+  const typ=Math.random()<.55?'rabatt':'hoj', p=rnd([10,20,25,50,30,40]);
+  const n={10:10,20:5,25:4,50:2,30:10,40:10}[p];
+  const tot=rnd([200,240,300,360,400,480,500,600,800,1000,1200,1600,2000].filter(x=>x%(n*2)===0||n===10));
+  const [sak,Sak]=rnd([['jackan','En jacka'],['cykeln','En cykel'],['spelet','Ett spel'],['lampan','En lampa'],['hörlurarna','Ett par hörlurar'],['väskan','En väska']]);
+  return prisAndring({kalla:'Extra – nya tal', tot, p, typ, sak, text:P(`${Sak} kostar ${f(tot)} kr. `+(typ==='rabatt'?`Det är ${p} % rabatt.`:`Priset höjs med ${p} %.`)),
+    fraga:typ==='rabatt'?`Hur mycket kostar ${sak} med rabatten?`:`Hur mycket kostar ${sak} efter prishöjningen?`});
+}
+
+/* ---------- Motor ---------- */
+function f(n){ return (Math.round(n*100)/100).toLocaleString('sv-SE'); }
+function delarTxt(k){ return k===1?'1 block':(Number.isInteger(k)?k+' block':f(k)+' block'); }
+function valj(lista, s){ let t=null; for(const [i,x] of lista) if(i<=s-1) t=x; return t; }
+const app=document.getElementById('app');
+let akt=null;   // {id, i, st:{}}
+
+function startsida(){
+  document.title='Singaporematte – öva med blockmodellen';
+  let h='<div class="flikar"><button class="akt">Åk 6</button><button disabled title="Kommer snart">Åk 5 – kommer snart</button></div>';
+  h+='<p class="intro">Här övar du på uppgifter som liknar uppgifterna i din mattebok. Talen och sammanhanget är nya, men uppgifterna kommer i samma ordning som i boken. Leta upp kapitlet och sidan du arbetar med.</p>';
+  h+='<details class="tank"><summary>Så tänker du med blockmodellen</summary><ol><li>Läs hela uppgiften. Vad handlar den om?</li><li>Rita det hela som ett block och dela det i lika stora delar.</li><li>Skriv in det du vet. Sätt ett ? där svaret ska stå.</li><li>Räkna ut hur mycket ett block är.</li><li>Räkna ut det du söker och svara med en hel mening.</li></ol></details>';
+  h+='<div class="bocker">';
+  for(const bok of ['6A','6B']){
+    h+=`<section class="bok"><h2>Bok ${bok}</h2>`;
+    for(const k of PLAN[bok]){
+      h+=`<div class="kap"><h3>${k.kap}</h3>`;
+      for(const [nm,sid,id] of k.ov) h+=`<div class="ov"><span class="nm">${nm}<small>${sid}</small></span>`+(id?`<a href="#${id}">Öva</a>`:'<span class="snart">Kommer snart</span>')+'</div>';
+      h+='</div>';
+    }
+    h+='</section>';
+  }
+  app.innerHTML=h+'</div><p class="hjalp" style="padding-bottom:24px">Inget sparas. Sidan börjar om när du laddar om den.</p>';
+}
+
+function oppna(id, i){
+  const o=OVN[id]; if(!o){ startsida(); return; }
+  if(!akt||akt.id!==id) akt={id, i:0, st:{}, x:null};
+  if(i!==undefined) akt.i=i;
+  visa();
+}
+function visa(){
+  const o=OVN[akt.id], extra=akt.i==='x', u=extra?akt.x:o.uppg[akt.i];
+  document.title=o.namn+' – Singaporematte';
+  const key=extra?'x':akt.i; if(!akt.st[key]) akt.st[key]={s:0};
+  const S=akt.st[key];
+  let h=`<div class="topp"><a class="tillbaka" href="#">← Alla övningar</a><h2>${o.namn}</h2><small>Bok ${o.bok} · ${o.kap} · ${o.lek}</small></div><nav class="uppg">`;
+  o.uppg.forEach((x,i)=>{ h+=`<button data-i="${i}" class="${i===akt.i?'akt':''} ${akt.st[i]&&akt.st[i].klar?'klar':''}" title="${x.kalla}">${i+1}</button>`; });
+  h+=`<span class="sep"></span><button data-i="x" class="x ${extra?'akt':''}">Extra: nya tal</button></nav>`;
+  h+=`<main class="ova"><section class="kort"><span class="tag ${extra?'x':''}">${u.kalla}</span><div class="txt">${P(u.text)}${u.fragor.split('\n').map(s=>'<b>'+P(s)+'</b>').join('')}</div>`;
+  if(extra) h+='<p><button class="knapp tips" id="ny">Ge mig en ny uppgift</button></p>';
+  h+=`</section><section class="kort"><svg id="modell" viewBox="0 0 720 250"></svg><div class="steg" id="steg"></div><div class="svar" id="svar"></div><div class="hjalp">${o.hjalp} Skriv bara talet, till exempel 45 eller 4,5.</div></section></main>`;
+  app.innerHTML=h;
+  app.querySelectorAll('nav.uppg button').forEach(b=>b.onclick=()=>{ const i=b.dataset.i; if(i==='x'){ akt.x=o.extra(); akt.st.x={s:0}; akt.i='x'; } else akt.i=+i; visa(); });
+  if(extra) document.getElementById('ny').onclick=()=>{ akt.x=o.extra(); akt.st.x={s:0}; visa(); };
+  const steg=document.getElementById('steg');
+  u.steg.forEach((q,i)=>{
+    const ok=i<S.s, las=i>S.s;
+    const d=document.createElement('div'); d.className='rad'+(ok?' ok':'')+(las?' las':'');
+    d.innerHTML=`<label>${P(q.q)}</label><input inputmode="decimal" aria-label="Svar" ${ok?'value="'+f(q.a)+'" readonly':''}> <span>${q.enh==='%'?'%':q.enh}</span>`+(ok?'':'<button class="knapp">Rätta</button><button class="knapp tips">Tips</button>')+'<div class="fb"></div>';
+    steg.appendChild(d);
+    if(ok) return;
+    const inp=d.querySelector('input'), fb=d.querySelector('.fb'), [br,bt]=d.querySelectorAll('button');
+    const ratta=()=>{
+      const x=parseFloat(inp.value.replace(/\s|kr|st|%|block/g,'').replace(',','.'));
+      if(isNaN(x)){ fb.className='fb fel'; fb.textContent='Skriv ett tal.'; return; }
+      if(Math.abs(x-q.a)<1e-6){ S.s=i+1; S.klar=S.s>=u.steg.length; visa(); return; }
+      fb.className='fb fel';
+      const fel=(q.fel||[]).find(([v])=>Math.abs(x-v)<1e-6);
+      fb.textContent=fel?P(fel[1]):'Inte riktigt. Titta i blocket och försök igen.';
+    };
+    br.onclick=ratta; inp.onkeydown=e=>{ if(e.key==='Enter') ratta(); };
+    bt.onclick=()=>{ fb.className='fb tip'; fb.textContent=P(q.tips); };
+  });
+  const sv=document.getElementById('svar');
+  if(S.klar){
+    sv.style.display='block';
+    if(extra){ sv.innerHTML='Bra jobbat! <button class="knapp" id="nasta">Ny uppgift →</button>'; document.getElementById('nasta').onclick=()=>{ akt.x=o.extra(); akt.st.x={s:0}; visa(); }; }
+    else if(akt.i<o.uppg.length-1){ sv.innerHTML='Bra jobbat! Alla svar är rätt. <button class="knapp" id="nasta">Nästa uppgift →</button>'; document.getElementById('nasta').onclick=()=>{ akt.i++; visa(); window.scrollTo(0,0); }; }
+    else { sv.innerHTML='Bra jobbat! Du har gjort alla uppgifter. Vill du öva mer? <button class="knapp" id="nasta">Extra: nya tal →</button>'; document.getElementById('nasta').onclick=()=>{ akt.x=o.extra(); akt.st.x={s:0}; akt.i='x'; visa(); }; }
+  }
+  rita(u,S.s);
+  const forsta=steg.querySelector('.rad:not(.ok):not(.las) input'); if(forsta) forsta.focus();
+}
+
+function rita(u,s){
+  const svg=document.getElementById('modell');
+  const ext=u.ext||0, n=u.n, BW=Math.min(600/(n+ext), 64*10/n*(n<=5?1:1)), X=20+((680-BW*(n+ext))/2), Y=74, H=58;
+  const T=(x,y,t,opt='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Calibri,Arial" ${opt}>${t}</text>`;
+  const brace=(x1,x2,y,ned)=>{ const m=(x1+x2)/2, d=ned?10:-10; return `<path d="M${x1} ${y} q0 ${d} 8 ${d} H${m-8} q8 0 8 ${d} q0 ${-d} 8 ${-d} H${x2-8} q8 0 8 ${-d}" fill="none" stroke="#2F3E2E" stroke-width="2"/>`; };
+  const xb=b=>X+b*BW;
+  let o=`<defs><pattern id="ht" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="3.5" height="8" fill="#E07A5F"/></pattern></defs>`;
+  // fyllningar
+  for(const m of u.mark){ const t=valj(m.txt,s); if(t===null||!m.fill) continue;
+    o+=`<rect x="${xb(m.a)}" y="${Y}" width="${(m.b-m.a)*BW}" height="${H}" fill="${m.fill}"/>`; }
+  // block
+  const bt=valj(u.blockTxt,s);
+  const delade=new Set(), tyst=new Set(); for(const m of u.mark) if(valj(m.txt,s)!==null) for(const g of [m.a,m.b]) if(g%1) (Math.abs(g%1-.5)<1e-9?delade:tyst).add(Math.floor(g));
+  const halv = bt===null||bt==='' ? null : (bt.endsWith('%') ? f(parseFloat(bt)/2)+' %' : f(u.tot/n/2));
+  for(let i=0;i<n;i++){ o+=`<rect x="${xb(i)}" y="${Y}" width="${BW}" height="${H}" fill="none" stroke="#5B8C5A" stroke-width="2"/>`;
+    if(!bt||tyst.has(i)) continue;
+    if(delade.has(i)&&halv){ o+=T(xb(i)+BW/4,Y+H/2+5,halv,'font-size="12" font-weight="700" fill="#2F3E2E"')+T(xb(i)+3*BW/4,Y+H/2+5,halv,'font-size="12" font-weight="700" fill="#2F3E2E"'); }
+    else o+=T(xb(i)+BW/2,Y+H/2+6,bt,`font-size="${BW<50?13:16}" font-weight="700" fill="#2F3E2E"`); }
+  if(ext){ o+=`<rect x="${xb(n)}" y="${Y}" width="${ext*BW}" height="${H}" fill="none" stroke="#F2C14E" stroke-width="2" stroke-dasharray="6 4"/>`; }
+  // halva block
+  for(const m of u.mark){ for(const g of [m.a,m.b]) if(g%1 && valj(m.txt,s)!==null) o+=`<line x1="${xb(g)}" x2="${xb(g)}" y1="${Y}" y2="${Y+H}" stroke="#5B8C5A" stroke-width="2" stroke-dasharray="4 3"/>`; }
+  // det hela
+  o+=brace(xb(0),xb(n),Y-6,false)+T((xb(0)+xb(n))/2,Y-28,valj(u.totTxt,s)||'','font-size="20" font-weight="700" fill="#2F3E2E"');
+  // markeringar under
+  for(const m of u.mark){ const t=valj(m.txt,s); if(t===null) continue;
+    const yy=Y+H+6+(m.rad===2?62:0), cx=(xb(m.a)+xb(m.b))/2;
+    o+=brace(xb(m.a)+2,xb(m.b)-2,yy,true)+T(cx,yy+30,P(t),`font-size="17" font-weight="700" fill="${t.startsWith('−')?'#B5503A':'#2F3E2E'}"`);
+    if(m.under) o+=T(cx,yy+49,P(m.under),'font-size="14" fill="#7A8576"'); }
+  const maxRad=Math.max(0,...u.mark.map(m=>m.rad===2?2:1));
+  svg.setAttribute('viewBox',`0 0 720 ${maxRad===2?270:210}`);
+  svg.innerHTML=o;
+}
+
+function route(){ const id=location.hash.slice(1); if(id&&OVN[id]) oppna(id); else { akt=null; startsida(); } window.scrollTo(0,0); }
+window.addEventListener('hashchange',route);
+route();
+</script></body></html>
