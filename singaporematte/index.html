@@ -188,6 +188,224 @@ const PLAN = {
   {kap:'Kapitel 2 Mönster, uttryck och ekvationer', ov:[['Från block till ekvation','s. 58–62'],['Problemlösning med ekvationer','s. 63–70']]}]
 };
 
+/* ---------- Kapitel 4, lektion 3–9 ---------- */
+const S=(q,a,enh,tips,fel)=>({q,a,enh,tips,fel});
+// Procentandel: det hela delas i block om k
+function andelK(o){
+  // o: {kalla,text,fraga,del,hel,k,enh}
+  const nb=o.hel/o.k, pb=o.del/nb, st=[];
+  st.push(S(`Dela ${f(o.hel)} i block om ${f(o.k)}. Hur många block blir det?`, nb, 'block', `${f(o.hel)} / ${f(o.k)}.`));
+  st.push(S(`Hur många ${o.enh} är det i varje block?`, pb, o.enh, `Dela ${f(o.del)} lika på ${nb} block: ${f(o.del)} / ${nb}.`, [[o.del,'Det är alla. Dela på blocken.']]));
+  if(o.k!==100) st.push(S(`Hur många blir det per 100?`, pb*100/o.k, o.enh, `Ett block är ${f(o.k)}. Hur många block om ${f(o.k)} går det på 100? Multiplicera ${f(pb)} med ${f(100/o.k)}.`));
+  st.push(S('Hur många procent är det?', pb*100/o.k, '%', 'Procent betyder per hundra.'));
+  return {kalla:o.kalla, text:o.text, fragor:o.fraga, n:nb, tot:o.hel, totTxt:[[-1,f(o.hel)+' '+o.enh]], blockTxt:[[-1,''],[0,f(o.k)]],
+    steg:st, mark:Array.from({length:nb},(_,i)=>({a:i,b:i+pb/o.k,fill:'#FDEBC4',txt:[[1,'']],ingen:true})).concat([{a:0,b:1,fill:null,txt:[[1,f(pb)+' av '+f(o.k)]],under:''}])};
+}
+// Procentandel med få block (t.ex. 3 av 5)
+function andelBlock(o){
+  const pp=100/o.hel;
+  return {kalla:o.kalla, text:o.text, fragor:o.fraga, n:o.hel, tot:o.hel, totTxt:[[-1,'100 %']], blockTxt:[[-1,''],[0,f(pp)+' %']],
+    steg:[S('Hur många procent är ett block?', pp, '%', `Det hela är 100 % och det finns ${o.hel} block: 100 / ${o.hel}.`),
+          S(`Hur många procent är ${o.del} block?`, pp*o.del, '%', `${o.del} · ${f(pp)} %.`)],
+    mark:[{a:0,b:o.del,fill:'#FDEBC4',txt:[[-1,o.del+' av '+o.hel],[1,f(pp*o.del)+' %']],under:''}]};
+}
+// Flera rader block
+function rader(o){ return Object.assign({rader:true}, o); }
+
+function mer(o){
+  // o: {kalla,text,fraga,a:{namn,v},b:{namn},p,typ:'mer'|'mindre'}
+  const v=o.a.v/10, k=o.p/10, d=v*k, ny=o.typ==='mer'?o.a.v+d:o.a.v-d, st=[];
+  st.push(S('Hur mycket är 10 % av '+f(o.a.v)+' kr?', v, 'kr', `${o.a.namn}s pengar är 100 %. Dela i 10 block: ${f(o.a.v)} / 10.`));
+  if(o.p%10) st.push(S('Hur mycket är 5 %?', v/2, 'kr', '5 % är ett halvt block.'));
+  if(k!==1) st.push(S(`Hur mycket är ${o.p} %?`, d, 'kr', o.p%10?`${Math.floor(k)} block och ett halvt.`:`${k} block: ${k} · ${f(v)}.`));
+  st.push(S(`Hur mycket pengar har ${o.b.namn}?`, ny, 'kr', o.typ==='mer'?`${f(o.a.v)} + ${f(d)}.`:`${f(o.a.v)} − ${f(d)}.`,
+    o.typ==='mer'?[[o.a.v-d,`${o.b.namn} har mer, inte mindre. Lägg till.`],[d,'Det är skillnaden. Lägg till den till '+f(o.a.v)+'.']]:[[o.a.v+d,`${o.b.namn} har mindre. Dra bort.`],[d,'Det är skillnaden. Dra bort den från '+f(o.a.v)+'.']]));
+  const iv=0, iN=st.length-1, iD=st.length-2;
+  const rA={namn:o.a.namn, n:10, txt:[[-1,'10 %'],[iv,f(v)]]};
+  const rB=o.typ==='mer'?{namn:o.b.namn, n:10, ext:k, extTxt:[[-1,'?'],[iD,'+'+f(d)]], txt:[[-1,'10 %'],[iv,f(v)]]}
+                       :{namn:o.b.namn, n:10-k, bort:k, bortTxt:[[-1,'?'],[iD,'−'+f(d)]], txt:[[-1,'10 %'],[iv,f(v)]]};
+  return rader({kalla:o.kalla, text:o.text, fragor:o.fraga, rad:[rA,rB], uppe:{rad:0,a:0,b:10,txt:[[-1,f(o.a.v)+' kr']]},
+    hoger:[{fran:1,till:1,txt:[[-1,'?'],[iN,f(ny)+' kr']]}], steg:st});
+}
+// Förhållande a:b, en del känd, eller summan känd
+function forh(o){
+  // o: {kalla,text,fraga, A:{namn,d}, B:{namn,d}, kand:'A'|'B'|'sum', v, enh, sok:['A','B'] }
+  const st=[]; let blk;
+  if(o.kand==='sum'){ st.push(S('Hur många delar är det sammanlagt?', o.A.d+o.B.d, 'delar', `${o.A.d} + ${o.B.d}.`)); blk=o.v/(o.A.d+o.B.d);
+    st.push(S('Hur mycket är en del?', blk, o.enh, `${f(o.v)} / ${o.A.d+o.B.d}.`)); }
+  else { const K=o[o.kand]; blk=o.v/K.d; st.push(S('Hur mycket är en del?', blk, o.enh, `${o.kand==='A'?o.A.namn:o.B.namn}: ${f(o.v)} är ${K.d} ${K.d===1?'del':'delar'}. Dela med ${K.d}.`, [[o.v,'Det är hela raden. Dela med antalet delar.']])); }
+  const i1=st.length-1;
+  for(const x of o.sok){ const R=o[x]; st.push(S(o.frag&&o.frag[x]||`Hur mycket är ${R.namn}?`, R.d*blk, o.enh, `${R.d} ${R.d===1?'del':'delar'}: ${R.d} · ${f(blk)}.`)); R.i=st.length-1; }
+  if(o.procent) { st.push(S(o.procent.q, o.procent.a, '%', o.procent.tips)); }
+  const rad=['A','B'].map(x=>({namn:o[x].namn, n:o[x].d, txt:[[-1,''],[i1,f(blk)]]}));
+  const hoger = o.kand==='sum' ? [{fran:0,till:1,txt:[[-1,f(o.v)+' '+o.enh]]}] : [];
+  for(const x of ['A','B']) if(o.kand===x) hoger.push({fran:x==='A'?0:1,till:x==='A'?0:1,txt:[[-1,f(o.v)+' '+o.enh]]});
+    else if(o.kand!=='sum') hoger.push({fran:x==='A'?0:1,till:x==='A'?0:1,txt:[[-1,'?'],[o[x].i??99,f(o[x].d*blk)+' '+o.enh]]});
+  if(o.kand==='sum') for(const x of o.sok) hoger.push({fran:x==='A'?0:1,till:x==='A'?0:1,lilla:true,txt:[[-1,''],[o[x].i,f(o[x].d*blk)+(o.enh?' '+o.enh:'')]]});
+  return rader({kalla:o.kalla, text:o.text, fragor:o.fraga, rad, hoger, steg:st});
+}
+
+Object.assign(OVN, {
+ 'procent3': {bok:'6A', kap:'Kapitel 4', namn:'Hur många procent?', lek:'Lektion 3 · s. 125–127',
+   hjalp:'Procent betyder per hundra. Ta reda på hur många det blir per 100.',
+   uppg:[
+    andelK({kalla:'Som Vi utforskar, s. 125', del:84, hel:300, k:100, enh:'elever',
+      text:'Tabellen visar hur många elever i åk 6 som valt schack på rasten.<table><tr><td>Ekskolan</td><td>300 elever</td><td>84 valde schack</td></tr><tr><td>Lindskolan</td><td>250 elever</td><td>90 valde schack</td></tr><tr><td>Tallskolan</td><td>120 elever</td><td>48 valde schack</td></tr></table>',
+      fraga:'Ekskolan: hur många procent valde schack?'}),
+    andelK({kalla:'Som Vi lär, s. 126', del:90, hel:250, k:50, enh:'elever', text:'På Lindskolan valde 90 av 250 elever schack.', fraga:'Hur många procent valde schack?'}),
+    andelK({kalla:'Som Vi lär, s. 126', del:48, hel:120, k:20, enh:'elever', text:'På Tallskolan valde 48 av 120 elever schack. Jämför med Ekskolan (28 %) och Lindskolan (36 %).', fraga:'Hur många procent valde schack? Vilken skola har störst andel?'}),
+    andelK({kalla:'Som uppgift 1, s. 127', del:150, hel:500, k:100, enh:'pärlor', text:'Burk A har 500 pärlor. 150 av dem är röda.\nBurk B har 200 pärlor. 70 av dem är röda.', fraga:'Burk A: hur många procent av pärlorna är röda?'}),
+    andelK({kalla:'Som uppgift 1, s. 127', del:70, hel:200, k:100, enh:'pärlor', text:'Burk B har 200 pärlor. 70 av dem är röda. I burk A var 30 % röda.', fraga:'Burk B: hur många procent är röda? Vilken burk har störst andel röda?'}),
+    andelK({kalla:'Som uppgift 2a, s. 127', del:28, hel:40, k:10, enh:'pennor', text:'28 av 40 pennor är blå.', fraga:'Hur många procent är blå?'}),
+    andelK({kalla:'Som uppgift 2b, s. 127', del:12, hel:80, k:20, enh:'elever', text:'12 av 80 elever är sjuka.', fraga:'Hur många procent är sjuka?'}),
+    andelK({kalla:'Som uppgift 2c, s. 127', del:54, hel:120, k:20, enh:'elever', text:'54 av 120 elever tycker om bad.', fraga:'Hur många procent tycker om bad?'}),
+    andelBlock({kalla:'Som uppgift 3a, s. 127', del:3, hel:5, text:'Skriv bråket i procent.', fraga:'3/5 = ? %'}),
+    andelBlock({kalla:'Som uppgift 3b, s. 127', del:9, hel:20, text:'Skriv bråket i procent.', fraga:'9/20 = ? %'}),
+    andelK({kalla:'Som uppgift 3c, s. 127', del:74, hel:200, k:100, enh:'', text:'Skriv bråket i procent.', fraga:'74/200 = ? %'}),
+    andelK({kalla:'Som uppgift 3d, s. 127', del:39, hel:150, k:50, enh:'', text:'Skriv bråket i procent.', fraga:'39/150 = ? %'})
+   ], extra:genAndel},
+ 'procent4': {bok:'6A', kap:'Kapitel 4', namn:'Procent mer och mindre än', lek:'Lektion 4 · s. 128–129',
+   hjalp:'Rita en rad block för varje person eller sak. Den man jämför med är 100 % = 10 block.',
+   uppg:[
+    rader({kalla:'Som Vi utforskar, s. 128', text:'Cykelhjälmen kostar 10 % mer än vantarna. Halsduken kostar 20 % mindre än vantarna. Tillsammans kostar de tre sakerna 870 kr.', fragor:'Hur mycket kostar cykelhjälmen?',
+      rad:[{namn:'vantar',n:10,txt:[[-1,''],[4,'30']]},{namn:'hjälm',n:10,ext:1,extTxt:[[-1,'10 %']],txt:[[-1,''],[4,'30']]},{namn:'halsduk',n:8,bort:2,bortTxt:[[-1,'20 %']],txt:[[-1,''],[4,'30']]}],
+      uppe:{rad:0,a:0,b:10,txt:[[-1,'100 %']]}, hoger:[{fran:0,till:2,txt:[[-1,'870 kr']]},{fran:1,till:1,lilla:true,txt:[[5,'330 kr']]}],
+      steg:[S('Hur många block är vantarna (100 %)?',10,'block','100 % är 10 block, ett block är 10 %.'),
+            S('Hur många block är cykelhjälmen?',11,'block','10 % mer = ett block till.'),
+            S('Hur många block är halsduken?',8,'block','20 % mindre = två block färre.'),
+            S('Hur många block är det sammanlagt?',29,'block','10 + 11 + 8.'),
+            S('Hur mycket är ett block?',30,'kr','870 kr / 29.',[[870,'Det är allt. Dela med antalet block.']]),
+            S('Hur mycket kostar cykelhjälmen?',330,'kr','11 block: 11 · 30.',[[300,'Det är vantarna. Hjälmen är 11 block.']])]}),
+    mer({kalla:'Som uppgift 1a, s. 129', text:'Mira har 80 kr. Leo har 10 % mer än Mira.', fraga:'Hur mycket pengar har Leo?', a:{namn:'Mira',v:80}, b:{namn:'Leo'}, p:10, typ:'mer'}),
+    mer({kalla:'Som uppgift 1b, s. 129', text:'Ali har 90 kr. Sara har 30 % mindre än Ali.', fraga:'Hur mycket pengar har Sara?', a:{namn:'Ali',v:90}, b:{namn:'Sara'}, p:30, typ:'mindre'}),
+    mer({kalla:'Som uppgift 1c, s. 129', text:'Noor har 160 kr. Omar har 25 % mer än Noor.', fraga:'Hur mycket pengar har Omar?', a:{namn:'Noor',v:160}, b:{namn:'Omar'}, p:25, typ:'mer'})
+   ], extra:genMer},
+ 'forhallande1': {bok:'6A', kap:'Kapitel 4', namn:'Förhållande med block', lek:'Lektion 5 · s. 130–131',
+   hjalp:'Rita den minsta som ett block. Hur många sådana block är den andra?',
+   uppg:[
+    forh({kalla:'Som Vi utforskar, s. 130', text:'En noshörning väger 2 400 kg. En häst väger 600 kg.', fraga:'Jämför hur mycket noshörningen väger i förhållande till hästen.',
+      A:{namn:'noshörning',d:4}, B:{namn:'häst',d:1}, kand:'B', v:600, enh:'kg', sok:['A'], frag:{A:'Hur mycket väger 4 block?'}}),
+    rader({kalla:'Som Vi lär, s. 130', text:'Noshörningen väger 2 400 kg och hästen 600 kg. Noshörningen är 4 block och hästen 1 block.', fragor:'Skriv förhållandet.',
+      rad:[{namn:'noshörning',n:4,txt:[[-1,'600']]},{namn:'häst',n:1,txt:[[-1,'600']]}], hoger:[{fran:0,till:0,txt:[[-1,'2 400 kg']]},{fran:1,till:1,txt:[[-1,'600 kg']]}],
+      steg:[S('Noshörningen : hästen = ? : 1',4,'','Hur många block är noshörningen?'),S('Hästen : noshörningen = 1 : ?',4,'','Nu börjar vi med hästen.')]}),
+    rader({kalla:'Som uppgift 1a, s. 131', text:'En känguru väger 80 kg. Ett lejon väger 240 kg.', fragor:'Vilket är förhållandet mellan kängurus och lejonets massa? Svara i enklaste form.',
+      rad:[{namn:'känguru',n:1,txt:[[-1,'80']]},{namn:'lejon',n:3,txt:[[0,'80']]}], hoger:[{fran:0,till:0,txt:[[-1,'80 kg']]},{fran:1,till:1,txt:[[-1,'240 kg']]}],
+      steg:[S('Hur många gånger så mycket väger lejonet?',3,'gånger','240 / 80.'),S('Kängurun : lejonet = 1 : ?',3,'','Kängurun är 1 block.')]}),
+    rader({kalla:'Som uppgift 1b, s. 131', text:'Ett rådjur väger 30 kg. En björn väger 300 kg.', fragor:'Vilket är förhållandet mellan rådjurets och björnens massa?',
+      rad:[{namn:'rådjur',n:1,txt:[[-1,'30']]},{namn:'björn',n:10,txt:[[0,'30']]}], hoger:[{fran:0,till:0,txt:[[-1,'30 kg']]},{fran:1,till:1,txt:[[-1,'300 kg']]}],
+      steg:[S('Hur många gånger så mycket väger björnen?',10,'gånger','300 / 30.'),S('Rådjuret : björnen = 1 : ?',10,'','Rådjuret är 1 block.')]}),
+    rader({kalla:'Som uppgift 2, s. 131', text:'Recept på saft: 15 dl vatten och 3 dl saft.', fragor:'Vilket är förhållandet mellan mängden saft och vatten?',
+      rad:[{namn:'saft',n:1,txt:[[-1,'3']]},{namn:'vatten',n:5,txt:[[0,'3']]}], hoger:[{fran:0,till:0,txt:[[-1,'3 dl']]},{fran:1,till:1,txt:[[-1,'15 dl']]}],
+      steg:[S('Hur många gånger så mycket vatten som saft?',5,'gånger','15 / 3.'),S('Saft : vatten = 1 : ?',5,'','Saften är 1 block.')]})
+   ], extra:genForh1},
+ 'forhallande2': {bok:'6A', kap:'Kapitel 4', namn:'Förhållande: del och helhet', lek:'Lektion 6 · s. 132–134',
+   hjalp:'Förhållandet 2 : 5 betyder att den ena har 2 delar och den andra 5 delar. Räkna ut en del först.',
+   uppg:[
+    forh({kalla:'Som Vi lär, s. 132', text:'Längdförhållandet mellan två snören är 2 : 5. Det korta snöret är 14 cm.', fraga:'Hur långt är det långa snöret?', A:{namn:'kort',d:2}, B:{namn:'långt',d:5}, kand:'A', v:14, enh:'cm', sok:['B'], frag:{B:'Hur långt är det långa snöret?'}}),
+    forh({kalla:'Som s. 133', text:'Längdförhållandet mellan två snören är 2 : 5. Nu är det långa snöret 12 cm.', fraga:'Hur långt är det korta snöret?', A:{namn:'kort',d:2}, B:{namn:'långt',d:5}, kand:'B', v:12, enh:'cm', sok:['A'], frag:{A:'Hur långt är det korta snöret?'}}),
+    forh({kalla:'Som pratbubblan, s. 133', text:'Längdförhållandet är 2 : 5. Snörena är 21 cm sammanlagt.', fraga:'Hur långt är varje snöre?', A:{namn:'kort',d:2}, B:{namn:'långt',d:5}, kand:'sum', v:21, enh:'cm', sok:['A','B'], frag:{A:'Hur långt är det korta snöret?',B:'Hur långt är det långa snöret?'}}),
+    forh({kalla:'Som uppgift 1, s. 133', text:'Förhållandet mellan pappas och Idas massa är 3 : 1. Pappa väger 84 kg.', fraga:'Hur mycket väger Ida?', A:{namn:'pappa',d:3}, B:{namn:'Ida',d:1}, kand:'A', v:84, enh:'kg', sok:['B'], frag:{B:'Hur mycket väger Ida?'}}),
+    forh({kalla:'Som uppgift 2, s. 134', text:'Förhållandet mellan hur lång en tomatplanta är nu och hur lång den var för en månad sedan är 7 : 4. Nu är den 56 cm.', fraga:'Hur lång var den för en månad sedan?', A:{namn:'nu',d:7}, B:{namn:'förut',d:4}, kand:'A', v:56, enh:'cm', sok:['B'], frag:{B:'Hur lång var plantan för en månad sedan?'}}),
+    forh({kalla:'Som uppgift 3a, s. 134', text:'Förhållandet mellan antalet päron och plommon i en skål är 3 : 4. I skålen finns 12 päron.', fraga:'Hur många plommon finns det?', A:{namn:'päron',d:3}, B:{namn:'plommon',d:4}, kand:'A', v:12, enh:'st', sok:['B'], frag:{B:'Hur många plommon finns det?'}}),
+    forh({kalla:'Som uppgift 3b, s. 134', text:'I skålen finns 16 plommon. Förhållandet mellan antalet plommon och kiwi är 4 : 1.', fraga:'Hur många kiwi finns det?', A:{namn:'plommon',d:4}, B:{namn:'kiwi',d:1}, kand:'A', v:16, enh:'st', sok:['B'], frag:{B:'Hur många kiwi finns det?'}})
+   ], extra:genForh2},
+ 'forhallande3': {bok:'6A', kap:'Kapitel 4', namn:'Förhållande: summa och skillnad', lek:'Lektion 7 och 9 · s. 135–140',
+   hjalp:'Rita en rad för varje sort. Ta bort det som är extra, räkna delarna och ta reda på en del.',
+   uppg:[
+    rader({kalla:'Som Vi utforskar, s. 135', text:'Förhållandet mellan antalet kanelbullar och kardemummabullar är 2 : 3. Det finns 24 fler vaniljbullar än kanelbullar. Sammanlagt finns det 304 bullar.', fragor:'Hur många bullar finns det av varje sort?',
+      rad:[{namn:'kardemumma',n:3,txt:[[-1,''],[2,'40']]},{namn:'kanel',n:2,txt:[[-1,''],[2,'40']]},{namn:'vanilj',n:2,txt:[[-1,''],[2,'40']],plus:'24'}],
+      hoger:[{fran:0,till:2,txt:[[-1,'304'],[0,'304 − 24 = 280']]}],
+      steg:[S('Ta bort de 24 extra vaniljbullarna. Hur många bullar är det då?',280,'st','304 − 24.'),
+            S('Hur många delar är det?',7,'delar','3 + 2 + 2.'),
+            S('Hur mycket är en del?',40,'st','280 / 7.',[[304/7,'Ta bort de 24 först.']]),
+            S('Hur många kardemummabullar?',120,'st','3 · 40.'),S('Hur många kanelbullar?',80,'st','2 · 40.'),
+            S('Hur många vaniljbullar?',104,'st','2 · 40 + 24.',[[80,'Glöm inte de 24 extra.']])]}),
+    rader({kalla:'Som uppgift 1, s. 136', text:'Förhållandet mellan det gula och det vita paketets massa är 2 : 1. Förhållandet mellan det svarta och det vita paketets massa är 5 : 1. Det gula och det svarta paketet väger sammanlagt 84 kg.', fragor:'Hur mycket väger det vita paketet?',
+      rad:[{namn:'gult',n:2,txt:[[-1,''],[1,'12']]},{namn:'svart',n:5,txt:[[-1,''],[1,'12']]},{namn:'vitt',n:1,txt:[[-1,''],[1,'12']]}],
+      hoger:[{fran:0,till:1,txt:[[-1,'84 kg']]},{fran:2,till:2,txt:[[-1,'?'],[1,'12 kg']]}],
+      steg:[S('Hur många delar väger det gula och det svarta tillsammans?',7,'delar','2 + 5.'),S('Hur mycket är en del?',12,'kg','84 / 7.'),
+            S('Hur mycket väger det gula paketet?',24,'kg','2 · 12.'),S('Hur mycket väger det svarta paketet?',60,'kg','5 · 12.')]}),
+    forh({kalla:'Som uppgift 2, s. 136', text:'Jorden i en säck hälls över i två olika stora påsar. Förhållandet mellan påsarnas massa är 2 : 3. Säcken vägde 20 kg.', fraga:'Hur mycket väger den tyngsta påsen?', A:{namn:'lätt påse',d:2}, B:{namn:'tung påse',d:3}, kand:'sum', v:20, enh:'kg', sok:['B'], frag:{B:'Hur mycket väger den tyngsta påsen?'}}),
+    forh({kalla:'Som uppgift 3, s. 136', text:'Förhållandet mellan två tal är 2 : 5. Summan av talen är 133.', fraga:'Vilka tal är det?', A:{namn:'tal 1',d:2}, B:{namn:'tal 2',d:5}, kand:'sum', v:133, enh:'', sok:['A','B'], frag:{A:'Vilket är det minsta talet?',B:'Vilket är det största talet?'}}),
+    forh({kalla:'Som Kunskapslogg, s. 140', text:'Förhållandet mellan Linas och Adams sparpengar är 1 : 4. Tillsammans har de 3 150 kr.', fraga:'Hur mycket pengar har var och en? Hur många procent av pengarna har Lina?', A:{namn:'Lina',d:1}, B:{namn:'Adam',d:4}, kand:'sum', v:3150, enh:'kr', sok:['A','B'], frag:{A:'Hur mycket har Lina?',B:'Hur mycket har Adam?'},
+      procent:{q:'Hur många procent av pengarna har Lina?', a:20, tips:'Lina har 1 del av 5. 100 % / 5.'}})
+   ], extra:genForh3}
+});
+for(const k of PLAN['6A'][2].ov){ const m={'Hur många procent?':'procent3','Procent mer och mindre än':'procent4','Förhållande med block':'forhallande1','Förhållande: del och helhet':'forhallande2','Förhållande: summa och skillnad':'forhallande3'}[k[0]]; if(m) k[2]=m; }
+
+function genAndel(){
+  const [hel,k]=rnd([[40,10],[50,10],[20,10],[80,20],[120,20],[250,50],[150,50],[200,100],[300,100],[400,100],[500,100]]), nb=hel/k;
+  const pb=1+Math.floor(Math.random()*(k-1)), del=pb*nb;
+  const [enh,vad]=rnd([['elever','har en hund'],['kulor','är gröna'],['bilar','är elbilar'],['frön','har grott']]);
+  return andelK({kalla:'Extra – nya tal', del, hel, k, enh, text:`${del} av ${hel} ${enh} ${vad}.`, fraga:`Hur många procent ${vad}?`});
+}
+function genMer(){
+  const typ=Math.random()<.5?'mer':'mindre', p=rnd([10,20,30,40,25,15]), v=rnd(p%10?[40,60,80,120,160,200]:[50,60,70,80,90,120,150,200,250]);
+  const [a,b]=rnd([['Ella','Sam'],['Jonas','Maja'],['Hugo','Alva'],['Ines','Liam']]);
+  return mer({kalla:'Extra – nya tal', text:P(`${a} har ${v} kr. ${b} har ${p} % ${typ} än ${a}.`), fraga:`Hur mycket pengar har ${b}?`, a:{namn:a,v}, b:{namn:b}, p, typ});
+}
+function genForh1(){
+  const m=rnd([2,3,4,5,6,8,10]);
+  const T=rnd([
+    {a:'kattungen',b:'hunden',A:'En kattunge',B:'en hund',vb:'väger',enh:'kg',v:[2,3,4,5]},
+    {a:'koppen',b:'kannan',A:'En kopp',B:'en kanna',vb:'rymmer',enh:'dl',v:[2,3]},
+    {a:'pennan',b:'staven',A:'En penna',B:'en stav',vb:'är',enh:'cm',v:[10,12,15,20]},
+    {a:'bilen',b:'lastbilen',A:'En bil',B:'en lastbil',vb:'väger',enh:'kg',v:[1500,2000]}]);
+  const v=rnd(T.v), w=v*m, Ab=T.a[0].toUpperCase()+T.a.slice(1);
+  return rader({kalla:'Extra – nya tal', text:`${T.A} ${T.vb} ${f(v)} ${T.enh}${T.vb==='är'?' lång':''}. ${T.B[0].toUpperCase()+T.B.slice(1)} ${T.vb} ${f(w)} ${T.enh}${T.vb==='är'?' lång':''}.`,
+    fragor:`Vilket är förhållandet mellan ${T.a} och ${T.b}?`, rad:[{namn:T.a,n:1,txt:[[-1,f(v)]]},{namn:T.b,n:m,txt:[[0,f(v)]]}],
+    hoger:[{fran:0,till:0,txt:[[-1,f(v)+' '+T.enh]]},{fran:1,till:1,txt:[[-1,f(w)+' '+T.enh]]}],
+    steg:[S(`Hur många gånger så mycket är ${T.b}?`,m,'gånger',`${f(w)} / ${f(v)}.`),S(`${Ab} : ${T.b} = 1 : ?`,m,'',`${Ab} är 1 block.`)]});
+}
+const PAR=[
+  {A:'Elsa',B:'Tim',om:'sparpengar',enh:'kr',t:(a,b)=>`Förhållandet mellan Elsas och Tims sparpengar är ${a} : ${b}.`},
+  {A:'röda',B:'blå',om:'kulor',enh:'st',t:(a,b)=>`Förhållandet mellan antalet röda och blå kulor i en påse är ${a} : ${b}.`},
+  {A:'saft',B:'vatten',om:'',enh:'dl',t:(a,b)=>`Förhållandet mellan saft och vatten i en blandning är ${a} : ${b}.`},
+  {A:'flickor',B:'pojkar',om:'barn',enh:'st',t:(a,b)=>`Förhållandet mellan antalet flickor och pojkar i en kör är ${a} : ${b}.`}];
+const kand=(P,x,v)=>({Elsa:`Elsa har ${v} kr.`,Tim:`Tim har ${v} kr.`,röda:`Det finns ${v} röda kulor.`,blå:`Det finns ${v} blå kulor.`,saft:`Det är ${v} dl saft.`,vatten:`Det är ${v} dl vatten.`,flickor:`Det är ${v} flickor.`,pojkar:`Det är ${v} pojkar.`})[x];
+const fr=x=>({Elsa:'Hur mycket har Elsa?',Tim:'Hur mycket har Tim?',röda:'Hur många röda kulor finns det?',blå:'Hur många blå kulor finns det?',saft:'Hur mycket saft är det?',vatten:'Hur mycket vatten är det?',flickor:'Hur många flickor är det?',pojkar:'Hur många pojkar är det?'})[x];
+const tot=(P,v)=>({kr:`Tillsammans har de ${f(v)} kr.`,st:`Sammanlagt är det ${f(v)} ${P.om}.`,dl:`Sammanlagt är det ${f(v)} dl.`})[P.enh];
+function genForh2(){
+  const [a,b]=rnd([[2,3],[3,4],[2,5],[3,5],[4,5],[1,3],[5,2],[4,3]]), blk=rnd([2,3,4,5,6,7,8,9,12]), P0=rnd(PAR);
+  const k=Math.random()<.5?'A':'B', v=(k==='A'?a:b)*blk, sok=k==='A'?'B':'A';
+  return forh({kalla:'Extra – nya tal', text:P0.t(a,b)+' '+kand(P0,P0[k],v), fraga:fr(P0[sok]),
+    A:{namn:P0.A,d:a}, B:{namn:P0.B,d:b}, kand:k, v, enh:P0.enh, sok:[sok], frag:{[sok]:fr(P0[sok])}});
+}
+function genForh3(){
+  const [a,b]=rnd([[1,2],[1,3],[2,3],[3,4],[2,5],[3,5],[1,4]]), blk=rnd([6,8,9,12,15,20,25,30,45,60]), P0=rnd(PAR), v=(a+b)*blk;
+  return forh({kalla:'Extra – nya tal', text:P0.t(a,b)+' '+tot(P0,v), fraga:fr(P0.A)+' '+fr(P0.B),
+    A:{namn:P0.A,d:a}, B:{namn:P0.B,d:b}, kand:'sum', v, enh:P0.enh, sok:['A','B'], frag:{A:fr(P0.A),B:fr(P0.B)}});
+}
+
+/* ---------- Ritning: flera rader ---------- */
+function ritaRader(u,s){
+  const svg=document.getElementById('modell'), R=u.rad;
+  const len=r=>r.n+(r.ext||0)+(r.bort||0);
+  const maxL=Math.max(...R.map(len)), BW=Math.min(56, 430/maxL), X=120, H=40, GAP=34, Y0=u.uppe?62:24;
+  const T=(x,y,t,opt='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Calibri,Arial" ${opt}>${t}</text>`;
+  const yr=i=>Y0+i*(H+GAP);
+  let o=`<defs><pattern id="ht2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="3.5" height="8" fill="#E07A5F"/></pattern></defs>`;
+  const FARG=['#E3EEDC','#FDEBC4','#D6E6F2','#FBE1D8'];
+  R.forEach((r,i)=>{ const y=yr(i), t=valj(r.txt,s);
+    o+=`<text x="${X-12}" y="${y+H/2+6}" text-anchor="end" font-family="Calibri,Arial" font-size="16" font-weight="700" fill="#2F3E2E">${r.namn}</text>`;
+    for(let j=0;j<r.n;j++){ o+=`<rect x="${X+j*BW}" y="${y}" width="${BW}" height="${H}" fill="${FARG[i%4]}" stroke="#5B8C5A" stroke-width="2"/>`; if(t) o+=T(X+j*BW+BW/2,y+H/2+5,t,`font-size="${BW<34?11:14}" font-weight="700" fill="#2F3E2E"`); }
+    let xe=X+r.n*BW;
+    if(r.ext){ o+=`<rect x="${xe}" y="${y}" width="${r.ext*BW}" height="${H}" fill="#FDEBC4" stroke="#F2C14E" stroke-width="2" stroke-dasharray="6 4"/>`; const et=valj(r.extTxt||[],s); if(et) o+=T(xe+r.ext*BW/2,y+H+20,P(et),'font-size="14" font-weight="700" fill="#B07D12"'); xe+=r.ext*BW; }
+    if(r.bort){ o+=`<rect x="${xe}" y="${y}" width="${r.bort*BW}" height="${H}" fill="url(#ht2)" stroke="#E07A5F" stroke-width="2" stroke-dasharray="6 4"/>`; const bt=valj(r.bortTxt||[],s); if(bt) o+=T(xe+r.bort*BW/2,y+H+20,P(bt),'font-size="14" font-weight="700" fill="#B5503A"'); xe+=r.bort*BW; }
+    if(r.plus){ o+=`<rect x="${xe}" y="${y}" width="44" height="${H}" fill="#fff" stroke="#5B8C5A" stroke-width="2" stroke-dasharray="4 3"/>`+T(xe+22,y+H/2+5,r.plus,'font-size="14" font-weight="700" fill="#2F3E2E"'); }
+  });
+  if(u.uppe){ const y=yr(u.uppe.rad)-6, x1=X+u.uppe.a*BW, x2=X+u.uppe.b*BW, m=(x1+x2)/2;
+    o+=`<path d="M${x1} ${y} q0 -10 8 -10 H${m-8} q8 0 8 -10 q0 10 8 10 H${x2-8} q8 0 8 10" fill="none" stroke="#2F3E2E" stroke-width="2"/>`+T(m,y-26,P(valj(u.uppe.txt,s)||''),'font-size="17" font-weight="700" fill="#2F3E2E"'); }
+  const xMax=X+maxL*BW+ (R.some(r=>r.plus)?50:0);
+  (u.hoger||[]).forEach(h=>{ const t=valj(h.txt,s); if(t===null||t==='') return;
+    const y1=yr(h.fran)+2, y2=yr(h.till)+H-2, m=(y1+y2)/2, x=(h.lilla? X+Math.max(...R.slice(h.fran,h.till+1).map(len))*BW+(R[h.fran].plus?50:0) : xMax)+12;
+    const xx = h.lilla ? x : x + (u.hoger.some(g=>g.lilla)?90:0);
+    o+=`<path d="M${xx} ${y1} q10 0 10 8 V${m-8} q0 8 10 8 q-10 0 -10 8 V${y2-8} q0 8 -10 8" fill="none" stroke="#2F3E2E" stroke-width="2"/>`;
+    o+=`<text x="${xx+26}" y="${m+6}" font-family="Calibri,Arial" font-size="17" font-weight="700" fill="#2F3E2E">${P(t)}</text>`; });
+  const h=Y0+R.length*(H+GAP)+4;
+  svg.setAttribute('viewBox',`0 0 720 ${h}`); svg.innerHTML=o;
+}
+
 /* ---------- Slumpade extrauppgifter ---------- */
 const rnd = a => a[Math.floor(Math.random()*a.length)];
 function genProcentAv(){
@@ -281,7 +499,7 @@ function visa(){
     else if(akt.i<o.uppg.length-1){ sv.innerHTML='Bra jobbat! Alla svar är rätt. <button class="knapp" id="nasta">Nästa uppgift →</button>'; document.getElementById('nasta').onclick=()=>{ akt.i++; visa(); window.scrollTo(0,0); }; }
     else { sv.innerHTML='Bra jobbat! Du har gjort alla uppgifter. Vill du öva mer? <button class="knapp" id="nasta">Extra: nya tal →</button>'; document.getElementById('nasta').onclick=()=>{ akt.x=o.extra(); akt.st.x={s:0}; akt.i='x'; visa(); }; }
   }
-  rita(u,S.s);
+  if(u.rader) ritaRader(u,S.s); else rita(u,S.s);
   const forsta=steg.querySelector('.rad:not(.ok):not(.las) input'); if(forsta) forsta.focus();
 }
 
@@ -297,7 +515,7 @@ function rita(u,s){
     o+=`<rect x="${xb(m.a)}" y="${Y}" width="${(m.b-m.a)*BW}" height="${H}" fill="${m.fill}"/>`; }
   // block
   const bt=valj(u.blockTxt,s);
-  const delade=new Set(), tyst=new Set(); for(const m of u.mark) if(valj(m.txt,s)!==null) for(const g of [m.a,m.b]) if(g%1) (Math.abs(g%1-.5)<1e-9?delade:tyst).add(Math.floor(g));
+  const delade=new Set(), tyst=new Set(); for(const m of u.mark) if(valj(m.txt,s)!==null&&!m.ingen) for(const g of [m.a,m.b]) if(g%1) (Math.abs(g%1-.5)<1e-9?delade:tyst).add(Math.floor(g));
   const halv = bt===null||bt==='' ? null : (bt.endsWith('%') ? f(parseFloat(bt)/2)+' %' : f(u.tot/n/2));
   for(let i=0;i<n;i++){ o+=`<rect x="${xb(i)}" y="${Y}" width="${BW}" height="${H}" fill="none" stroke="#5B8C5A" stroke-width="2"/>`;
     if(!bt||tyst.has(i)) continue;
@@ -305,11 +523,11 @@ function rita(u,s){
     else o+=T(xb(i)+BW/2,Y+H/2+6,bt,`font-size="${BW<50?13:16}" font-weight="700" fill="#2F3E2E"`); }
   if(ext){ o+=`<rect x="${xb(n)}" y="${Y}" width="${ext*BW}" height="${H}" fill="none" stroke="#F2C14E" stroke-width="2" stroke-dasharray="6 4"/>`; }
   // halva block
-  for(const m of u.mark){ for(const g of [m.a,m.b]) if(g%1 && valj(m.txt,s)!==null) o+=`<line x1="${xb(g)}" x2="${xb(g)}" y1="${Y}" y2="${Y+H}" stroke="#5B8C5A" stroke-width="2" stroke-dasharray="4 3"/>`; }
+  for(const m of u.mark){ if(m.ingen) continue; for(const g of [m.a,m.b]) if(g%1 && valj(m.txt,s)!==null) o+=`<line x1="${xb(g)}" x2="${xb(g)}" y1="${Y}" y2="${Y+H}" stroke="#5B8C5A" stroke-width="2" stroke-dasharray="4 3"/>`; }
   // det hela
   o+=brace(xb(0),xb(n),Y-6,false)+T((xb(0)+xb(n))/2,Y-28,valj(u.totTxt,s)||'','font-size="20" font-weight="700" fill="#2F3E2E"');
   // markeringar under
-  for(const m of u.mark){ const t=valj(m.txt,s); if(t===null) continue;
+  for(const m of u.mark){ const t=valj(m.txt,s); if(t===null||m.ingen) continue;
     const yy=Y+H+6+(m.rad===2?62:0), cx=(xb(m.a)+xb(m.b))/2;
     o+=brace(xb(m.a)+2,xb(m.b)-2,yy,true)+T(cx,yy+30,P(t),`font-size="17" font-weight="700" fill="${t.startsWith('−')?'#B5503A':'#2F3E2E'}"`);
     if(m.under) o+=T(cx,yy+49,P(m.under),'font-size="14" fill="#7A8576"'); }
