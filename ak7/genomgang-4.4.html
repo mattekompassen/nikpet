@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 4.4</div><h1>4.4 Andel i bråkform</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/4.4/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Andel.</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 31</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 31</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/4.4/s01.webp", "v": "Andel.", "t": "Nu ska vi titta på vad en andel är."}, {"b": "genomgang/4.4/s02.webp", "v": "Här är 10 kulor. 3 är gula och 7 är blå.", "t": "Här är tio kulor. Tre av dem är gula och sju är blå."}, {"b": "genomgang/4.4/s03.webp", "v": "Delen är 3 gula kulor. Det hela är 10 kulor.", "t": "Delen är de tre gula kulorna. Det hela är alla tio kulorna."}, {"b": "genomgang/4.4/s04.webp", "v": "Andelen = delen / det hela = 3/10.", "t": "Andelen är delen delat med det hela. Andelen gula kulor är tre tiondelar."}, {"b": "genomgang/4.4/s05.webp", "v": "Andel: hur stor del något är av det hela.", "t": "En andel är hur stor del något är av det hela."}, {"b": "genomgang/4.4/s06.webp", "v": "Täljaren är delen: antalet gula kulor, 3.", "t": "Täljaren är delen, alltså antalet gula kulor. Det är tre."}, {"b": "genomgang/4.4/s07.webp", "v": "Nämnaren är det hela: alla kulor, 10.", "t": "Nämnaren är det hela, alltså alla kulor. Det är tio."}, {"b": "genomgang/4.4/s08.webp", "v": "Andelen = delen / det hela.", "t": "Kom ihåg: andelen är delen delat med det hela."}, {"b": "genomgang/4.4/s09.webp", "v": "Förkortning.", "t": "Nu ska vi titta på förkortning av bråk."}, {"b": "genomgang/4.4/s10.webp", "v": "4/10 av figuren är färgad.", "t": "Här är fyra tiondelar av figuren färgad."}, {"b": "genomgang/4.4/s11.webp", "v": "2/5 är lika stort. Lika stora lila områden!", "t": "Här är två femtedelar färgad. De lila områdena är lika stora!"}, {"b": "genomgang/4.4/s12.webp", "v": "4/10 = (4 : 2)/(10 : 2) = 2/5. Vi förkortar med 2.", "t": "Vi förkortar fyra tiondelar med två. Fyra delat med två är två, och tio delat med två är fem. Det blir två femtedelar."}, {"b": "genomgang/4.4/s13.webp", "v": "Förkorta: dividera täljare och nämnare med samma tal.", "t": "När vi förkortar dividerar vi täljaren och nämnaren med samma tal."}, {"b": "genomgang/4.4/s14.webp", "v": "Samma värde: bråket ser annorlunda ut, men värdet ändras inte.", "t": "Bråket ser annorlunda ut, men värdet ändras inte."}, {"b": "genomgang/4.4/s15.webp", "v": "Enklaste form: så liten nämnare som möjligt. Det går inte att förkorta mer.", "t": "Ett bråk i enklaste form har så liten nämnare som möjligt. Det går inte att förkorta mer."}, {"b": "genomgang/4.4/s16.webp", "v": "Tips: hittar du inte det största talet? Förkorta flera gånger.", "t": "Ett tips: om du inte hittar det största talet att förkorta med, kan du förkorta flera gånger."}, {"b": "genomgang/4.4/s17.webp", "v": "Exempel: andel i enklaste form.", "t": "Nu ett exempel där vi skriver andelar i enklaste form."}, {"b": "genomgang/4.4/s18.webp", "v": "Hur stor andel av frukterna är äpplen? Av 100 hönor är 55 vita och 25 bruna. Resten är svarta. Hur stor andel är svarta? Svara i enklaste form.", "t": "Hur stor andel av frukterna är äpplen? Och: av hundra hönor är femtiofem vita och tjugofem bruna. Resten är svarta. Hur stor andel är svarta? Svara i enklaste form."}, {"b": "genomgang/4.4/s19.webp", "v": "Det finns 8 äpplen (gröna) och 4 apelsiner.", "t": "Det finns åtta gröna äpplen och fyra apelsiner, alltså tolv frukter."}, {"b": "genomgang/4.4/s20.webp", "v": "Äpplen: 8/12 = (8 : 4)/(12 : 4) = 2/3. Förkorta med 4.", "t": "Andelen äpplen är åtta tolftedelar. Vi förkortar med fyra och får två tredjedelar."}, {"b": "genomgang/4.4/s21.webp", "v": "Svarta: 100 – 55 – 25 = 20. Räkna ut delen först.", "t": "För hönorna räknar vi ut delen först. Hundra minus femtiofem minus tjugofem är tjugo svarta hönor."}, {"b": "genomgang/4.4/s22.webp", "v": "Svarta: 20/100 = (20 : 20)/(100 : 20) = 1/5. Förkorta med 20.", "t": "Andelen svarta hönor är tjugo hundradelar. Vi förkortar med tjugo och får en femtedel."}, {"b": "genomgang/4.4/s23.webp", "v": "Svar: andelen äpplen är två tredjedelar. Andelen svarta hönor är en femtedel.", "t": "Svaret är: andelen äpplen är två tredjedelar. Andelen svarta hönor är en femtedel."}, {"b": "genomgang/4.4/s24.webp", "v": "Redovisa: presentera och teckna din beräkning, skriv ut mellanledet och svara med hel mening.", "t": "Tänk på hur du redovisar. Presentera och teckna din beräkning, skriv ut mellanledet och svara med hel mening."}, {"b": "genomgang/4.4/s25.webp", "v": "Exempel: tid i bråkform. 45 min av 60 min.", "t": "Nu ett exempel där vi skriver tid i bråkform."}, {"b": "genomgang/4.4/s26.webp", "v": "Skriv tiderna i timmar: a) 10 min, b) 45 min.", "t": "Skriv tiderna i timmar. a, tio minuter. b, fyrtiofem minuter."}, {"b": "genomgang/4.4/s27.webp", "v": "En klocka visar en timme.", "t": "Här är en klocka. Ett varv är en timme."}, {"b": "genomgang/4.4/s28.webp", "v": "1 h = 60 min. En timme är det hela.", "t": "En timme är sextio minuter. En timme är det hela."}, {"b": "genomgang/4.4/s29.webp", "v": "a) 10 min = 10/60 h = (10 : 10)/(60 : 10) h = 1/6 h. Förkorta med 10.", "t": "a. Tio minuter är tio sextiondels timme. Vi förkortar med tio och får en sjättedels timme."}, {"b": "genomgang/4.4/s30.webp", "v": "b) 45 min = 45/60 h = (45 : 15)/(60 : 15) h = 3/4 h. Förkorta med 15.", "t": "b. Fyrtiofem minuter är fyrtiofem sextiondels timme. Vi förkortar med femton och får tre fjärdedels timme."}, {"b": "genomgang/4.4/s31.webp", "v": "Svar: a) en sjättedels timme, b) tre fjärdedels timme.", "t": "Svaret är: a, en sjättedels timme, och b, tre fjärdedels timme."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};

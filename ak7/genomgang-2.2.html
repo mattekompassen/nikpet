@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 2.2</div><h1>2.2 Mönster</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/2.2/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Mönster och talföljd. Trianglar av tändstickor: figur 1 har 3 stickor, figur 2 har 5, figur 3 har 7 och sedan 9.</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 42</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 42</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/2.2/s01.webp", "v": "Mönster och talföljd. Trianglar av tändstickor: figur 1 har 3 stickor, figur 2 har 5, figur 3 har 7 och sedan 9.", "t": "Mönster och talföljd. Här bygger vi trianglar av tändstickor. Figur ett har tre stickor, figur två har fem, figur tre har sju, och nästa har nio. För varje ny figur kommer två stickor till."}, {"b": "genomgang/2.2/s02.webp", "v": "Antalet stickor bildar en talföljd: 3, 5, 7, 9 …", "t": "Antalet stickor bildar en talföljd: tre, fem, sju, nio och så vidare."}, {"b": "genomgang/2.2/s03.webp", "v": "Differensen är skillnaden mellan två tal som följer på varandra: 5 – 3 = 2.", "t": "Differänsen är skillnaden mellan två tal som följer på varandra. Fem minus tre är två."}, {"b": "genomgang/2.2/s04.webp", "v": "Nästa tal: lägg till differensen. 9 + 2 = 11.", "t": "Du får nästa tal genom att lägga till differänsen. Nio plus två är elva."}, {"b": "genomgang/2.2/s05.webp", "v": "Kom ihåg: antalet ökar med 2 för varje ny triangel. Differensen i talföljden är 2.", "t": "Kom ihåg: antalet ökar med två för varje ny triangel. Differänsen i talföljden är två."}, {"b": "genomgang/2.2/s06.webp", "v": "Exempel: hur många stickor? Figur 1 har 5 stickor, figur 2 har 9 och figur 3 har 13. Grannarna delar på en sticka.", "t": "Nu ett exempel. Figur ett har fem stickor, figur två har nio och figur tre har tretton. Rutorna som står bredvid varandra delar på en sticka."}, {"b": "genomgang/2.2/s07.webp", "v": "Hur många tändstickor är det i figur a) 4, b) 6 och c) 8?", "t": "Hur många tändstickor är det i figur fyra, figur sex och figur åtta?"}, {"b": "genomgang/2.2/s08.webp", "v": "Differensen: 9 – 5", "t": "Ta först reda på differänsen. Nio minus fem."}, {"b": "genomgang/2.2/s09.webp", "v": "9 – 5 = 4", "t": "Nio minus fem är fyra. Varje ny figur har fyra stickor fler."}, {"b": "genomgang/2.2/s10.webp", "v": "a) Figur 4: 13 + 4", "t": "Uppgift a. Figur fyra har fyra stickor mer än figur tre: tretton plus fyra."}, {"b": "genomgang/2.2/s11.webp", "v": "13 + 4 = 17", "t": "Tretton plus fyra är sjutton."}, {"b": "genomgang/2.2/s12.webp", "v": "b) Figur 6: 17 + 4 + 4", "t": "Uppgift b. Från figur fyra till figur sex lägger vi till fyra två gånger: sjutton plus fyra plus fyra."}, {"b": "genomgang/2.2/s13.webp", "v": "17 + 4 + 4 = 25", "t": "Det blir tjugofem."}, {"b": "genomgang/2.2/s14.webp", "v": "c) Figur 8: 25 + 4 + 4", "t": "Uppgift c. Från figur sex till figur åtta: tjugofem plus fyra plus fyra."}, {"b": "genomgang/2.2/s15.webp", "v": "25 + 4 + 4 = 33", "t": "Det blir trettiotre."}, {"b": "genomgang/2.2/s16.webp", "v": "Svar: a) 17  b) 25  c) 33 tändstickor", "t": "Svaren är: figur fyra har sjutton, figur sex har tjugofem och figur åtta har trettiotre tändstickor."}, {"b": "genomgang/2.2/s17.webp", "v": "Varje ny figur har 4 stickor fler.", "t": "Kom ihåg att varje ny figur har fyra stickor fler."}, {"b": "genomgang/2.2/s18.webp", "v": "Redovisa: skriv vilken differensen är, teckna din beräkning och svara med hel mening.", "t": "Så redovisar du: skriv vilken differänsen är. Teckna din beräkning. Svara med en hel mening."}, {"b": "genomgang/2.2/s19.webp", "v": "Exempel: vilket tal saknas? I a) blir talen 3 gånger större. I b) minskar talen med 1, 2, 3 och 4.", "t": "Nu ett exempel där ett tal saknas. Titta på hur talen förändras."}, {"b": "genomgang/2.2/s20.webp", "v": "Vilket tal saknas? a) 1, 3, 9, 27, ?  b) 20, 19, 17, 14, ?", "t": "Vilket tal saknas? I uppgift a är talföljden ett, tre, nio, tjugosju. I uppgift b är talföljden tjugo, nitton, sjutton, fjorton."}, {"b": "genomgang/2.2/s21.webp", "v": "a) 3 · 27", "t": "Uppgift a. Nästa tal är tre gånger tjugosju."}, {"b": "genomgang/2.2/s22.webp", "v": "3 · 27 = 81", "t": "Tre gånger tjugosju är åttioett."}, {"b": "genomgang/2.2/s23.webp", "v": "Varje tal är 3 gånger så stort som talet innan.", "t": "Varje tal är tre gånger så stort som talet innan."}, {"b": "genomgang/2.2/s24.webp", "v": "b) 14 – 4", "t": "Uppgift b. Nästa tal är fjorton minus fyra."}, {"b": "genomgang/2.2/s25.webp", "v": "14 – 4 = 10", "t": "Fjorton minus fyra är tio."}, {"b": "genomgang/2.2/s26.webp", "v": "Differenserna ökar med 1: 1, 2, 3, 4.", "t": "Här ökar differenserna med ett varje gång: först ett, sedan två, tre och fyra."}, {"b": "genomgang/2.2/s27.webp", "v": "Svar: a) 81  b) 10", "t": "Svaren är: a åttioett och b tio."}, {"b": "genomgang/2.2/s28.webp", "v": "Alla talföljder ökar inte lika mycket varje gång.", "t": "Alla talföljder ökar inte lika mycket varje gång."}, {"b": "genomgang/2.2/s29.webp", "v": "Tänk på: titta på hur talen förändras. Plus, minus eller gånger? Beskriv med ord hur talföljden utvecklas.", "t": "Tänk på: titta på hur talen förändras. Är det plus, minus eller gånger? Beskriv med ord hur talföljden utvecklas."}, {"b": "genomgang/2.2/s30.webp", "v": "Exempel: talföljd med ett uttryck. Tabellen visar n och 4n – 3.", "t": "Nu ett exempel där en talföljd beskrivs med ett uttryck."}, {"b": "genomgang/2.2/s31.webp", "v": "Talen räknas ut med uttrycket 4n – 3, där n = 1, n = 2 och så vidare. a) Vilka är de tre första talen? b) Vilken är differensen?", "t": "I en talföljd räknas talen ut med uttrycket fyra n minus tre, där n är ett, två och så vidare. Uppgift a: vilka är de tre första talen? Uppgift b: vilken är differänsen?"}, {"b": "genomgang/2.2/s32.webp", "v": "n = 1: 4 · 1 – 3", "t": "När n är ett får du fyra gånger ett minus tre."}, {"b": "genomgang/2.2/s33.webp", "v": "4 · 1 – 3 = 1", "t": "Det blir ett."}, {"b": "genomgang/2.2/s34.webp", "v": "n = 2: 4 · 2 – 3", "t": "När n är två får du fyra gånger två minus tre."}, {"b": "genomgang/2.2/s35.webp", "v": "4 · 2 – 3 = 5", "t": "Det blir fem."}, {"b": "genomgang/2.2/s36.webp", "v": "n = 3: 4 · 3 – 3", "t": "När n är tre får du fyra gånger tre minus tre."}, {"b": "genomgang/2.2/s37.webp", "v": "4 · 3 – 3 = 9", "t": "Det blir nio."}, {"b": "genomgang/2.2/s38.webp", "v": "b) Differensen: 9 – 5", "t": "Uppgift b. Differänsen är nio minus fem."}, {"b": "genomgang/2.2/s39.webp", "v": "9 – 5 = 4", "t": "Nio minus fem är fyra."}, {"b": "genomgang/2.2/s40.webp", "v": "Svar: a) 1, 5 och 9  b) Differensen är 4.", "t": "Svaren är: de tre första talen är ett, fem och nio, och differänsen är fyra."}, {"b": "genomgang/2.2/s41.webp", "v": "Observera att 4n = 4 · n.", "t": "Lägg märke till att fyra n betyder fyra gånger n."}, {"b": "genomgang/2.2/s42.webp", "v": "Redovisa: gör gärna en tabell, ersätt n med 1, 2 och 3 och svara med hel mening.", "t": "Så redovisar du: gör gärna en tabell. Ersätt n med ett, två och tre. Svara med en hel mening."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};

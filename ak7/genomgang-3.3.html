@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 3.3</div><h1>3.3 Vinklar</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/3.3/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Vridning mäts i grader.</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 29</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 29</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/3.3/s01.webp", "v": "Vridning mäts i grader.", "t": "Nu ska vi se hur vridning mäts i grader."}, {"b": "genomgang/3.3/s02.webp", "v": "Ett helt varv är 360°.", "t": "Ett helt varv är trehundrasextio grader."}, {"b": "genomgang/3.3/s03.webp", "v": "Ett halvt varv är 180°.", "t": "Ett halvt varv är hundraåttio grader."}, {"b": "genomgang/3.3/s04.webp", "v": "Ett kvarts varv är 90°.", "t": "Ett kvarts varv är nittio grader."}, {"b": "genomgang/3.3/s05.webp", "v": "En vinkel har en vinkelspets, två vinkelben och en båge.", "t": "En vinkel har en vinkelspets och två vinkelben. Vinkeln markeras med en båge."}, {"b": "genomgang/3.3/s06.webp", "v": "Grader: ett helt varv är 360°, ett halvt varv 180° och ett kvarts varv 90°.", "t": "Grader. Ett helt varv är trehundrasextio grader. Ett halvt varv är hundraåttio grader och ett kvarts varv är nittio grader."}, {"b": "genomgang/3.3/s07.webp", "v": "En vinkel är två strålar, vinkelben, som möts i vinkelspetsen.", "t": "En vinkel består av två strålar, som kallas vinkelben. De möts i vinkelspetsen."}, {"b": "genomgang/3.3/s08.webp", "v": "Vi markerar en vinkel med en båge. En rät vinkel (90°) markeras med en hake.", "t": "Vi markerar en vinkel med en båge. En rät vinkel, alltså nittio grader, markeras med en hake."}, {"b": "genomgang/3.3/s09.webp", "v": "Olika vinklar.", "t": "Nu ska vi titta på olika sorters vinklar."}, {"b": "genomgang/3.3/s10.webp", "v": "Spetsig vinkel: mindre än 90°, till exempel 35°.", "t": "En spetsig vinkel är mindre än nittio grader. Här är den trettiofem grader."}, {"b": "genomgang/3.3/s11.webp", "v": "Rät vinkel: exakt 90°.", "t": "En rät vinkel är exakt nittio grader."}, {"b": "genomgang/3.3/s12.webp", "v": "Trubbig vinkel: större än 90° men mindre än 180°, till exempel 130°.", "t": "En trubbig vinkel är större än nittio grader men mindre än hundraåttio grader. Här är den hundratrettio grader."}, {"b": "genomgang/3.3/s13.webp", "v": "Rak vinkel: exakt 180°.", "t": "En rak vinkel är exakt hundraåttio grader."}, {"b": "genomgang/3.3/s14.webp", "v": "Mäta vinklar med gradskiva.", "t": "Nu ska vi mäta vinklar med en gradskiva."}, {"b": "genomgang/3.3/s15.webp", "v": "Lägg mittpunkten i vinkelspetsen.", "t": "Lägg gradskivans mittpunkt i vinkelspetsen."}, {"b": "genomgang/3.3/s16.webp", "v": "Det ena vinkelbenet ligger längs gradskivans nollinje.", "t": "Det ena vinkelbenet ligger längs linjen genom noll och hundraåttio grader."}, {"b": "genomgang/3.3/s17.webp", "v": "Här är det andra vinkelbenet.", "t": "Här är det andra vinkelbenet."}, {"b": "genomgang/3.3/s18.webp", "v": "Läs av: vinkeln är 60°.", "t": "Vi läser av på skalan som börjar med noll vid det första vinkelbenet. Vinkeln är sextio grader."}, {"b": "genomgang/3.3/s19.webp", "v": "1. Lägg gradskivans mittpunkt i vinkelspetsen.", "t": "Steg ett. Lägg gradskivans mittpunkt i vinkelspetsen."}, {"b": "genomgang/3.3/s20.webp", "v": "2. Lägg det ena vinkelbenet längs linjen genom 0° och 180°.", "t": "Steg två. Lägg det ena vinkelbenet längs linjen genom noll och hundraåttio grader."}, {"b": "genomgang/3.3/s21.webp", "v": "3. Läs av. Utgå alltid från skalan som börjar med 0° vid vinkelbenet och följ den till det andra vinkelbenet.", "t": "Steg tre. Läs av. Utgå alltid från skalan som börjar med noll grader vid vinkelbenet. Följ den skalan till det andra vinkelbenet."}, {"b": "genomgang/3.3/s22.webp", "v": "Rimligt? Är vinkeln spetsig eller trubbig? Välj rätt skala.", "t": "Är svaret rimligt? Tänk efter om vinkeln är spetsig eller trubbig, så att du väljer rätt skala."}, {"b": "genomgang/3.3/s23.webp", "v": "Sidovinklar och vertikalvinklar.", "t": "Nu ska vi titta på sidovinklar och vertikalvinklar."}, {"b": "genomgang/3.3/s24.webp", "v": "Sidovinklar: v = 180° – 55° = 125°.", "t": "Här ligger två vinklar längs en rät linje. Den ena är femtiofem grader. Då är v hundraåttio minus femtiofem, alltså hundratjugofem grader."}, {"b": "genomgang/3.3/s25.webp", "v": "Två linjer som skär varandra ger fyra vinklar: v₁ = v₃ och v₂ = v₄.", "t": "När två linjer skär varandra bildas fyra vinklar. Vinkel ett är lika stor som vinkel tre, och vinkel två är lika stor som vinkel fyra."}, {"b": "genomgang/3.3/s26.webp", "v": "v = 180° – 55° = 125° (sidovinklar) och u = 55° (vertikalvinklar).", "t": "Här är en vinkel femtiofem grader. v är sidovinkel till den, så v är hundraåttio minus femtiofem, alltså hundratjugofem grader. u är vertikalvinkel till den, så u är femtiofem grader."}, {"b": "genomgang/3.3/s27.webp", "v": "Sidovinklar ligger sida vid sida längs en rät linje och har ett vinkelben gemensamt. Tillsammans är de 180°.", "t": "Sidovinklar ligger sida vid sida längs en rät linje och har ett vinkelben gemensamt. Tillsammans är de hundraåttio grader."}, {"b": "genomgang/3.3/s28.webp", "v": "Vertikalvinklar: när två linjer skär varandra är vinklarna mitt emot varandra lika stora.", "t": "Vertikalvinklar. När två linjer skär varandra bildas fyra vinklar. Vinklarna mitt emot varandra är lika stora."}, {"b": "genomgang/3.3/s29.webp", "v": "Sidovinklar: v₁ + v₂ = 180°.", "t": "För sidovinklar gäller att vinkel ett plus vinkel två är hundraåttio grader."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};

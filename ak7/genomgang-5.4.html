@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 5.4</div><h1>5.4 Lägesmått</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/5.4/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Typvärde och medelvärde: temperaturen i Gävle under en vårvecka.</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 26</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 26</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/5.4/s01.webp", "v": "Typvärde och medelvärde: temperaturen i Gävle under en vårvecka.", "t": "Nu ska vi titta på typvärde och medelvärde. Vi använder temperaturen i Gävle under en vårvecka."}, {"b": "genomgang/5.4/s02.webp", "v": "Mån 7 °C, tis 7 °C, ons 12 °C, tors 13 °C, fre 15 °C, lör 9 °C och sön 7 °C.", "t": "Måndag sju grader, tisdag sju grader, onsdag tolv grader, torsdag tretton grader, fredag femton grader, lördag nio grader och söndag sju grader."}, {"b": "genomgang/5.4/s03.webp", "v": "Typvärde: 7 °C, eftersom det förekommer tre gånger.", "t": "Typvärdet är sju grader, eftersom det förekommer tre gånger."}, {"b": "genomgang/5.4/s04.webp", "v": "Medelvärde: (7 + 7 + 12 + 13 + 15 + 9 + 7)/7 °C = 70/7 °C = 10 °C.", "t": "Medelvärdet får vi om vi adderar alla temperaturer och dividerar med sju. Summan är sjuttio. Sjuttio delat med sju är tio grader."}, {"b": "genomgang/5.4/s05.webp", "v": "Lägesmått: värden som beskriver ett material, typvärde, medelvärde och median.", "t": "Lägesmått är värden som beskriver ett material. Det är typvärde, medelvärde och median."}, {"b": "genomgang/5.4/s06.webp", "v": "Typvärde: det vanligaste värdet. Det kan finnas flera typvärden.", "t": "Typvärdet är det vanligaste värdet. Det kan finnas flera typvärden."}, {"b": "genomgang/5.4/s07.webp", "v": "Medelvärde: addera alla värden och dividera med antalet. Kallas också genomsnitt.", "t": "Medelvärdet får du om du adderar alla värden och dividerar med antalet värden. Det kallas också genomsnitt."}, {"b": "genomgang/5.4/s08.webp", "v": "Median med udda antal värden (7 stycken).", "t": "Nu ska vi titta på median. Först med ett udda antal värden, sju stycken."}, {"b": "genomgang/5.4/s09.webp", "v": "Värdena: 7, 7, 12, 13, 15, 9, 7.", "t": "Värdena är sju, sju, tolv, tretton, femton, nio och sju."}, {"b": "genomgang/5.4/s10.webp", "v": "I storleksordning: 7, 7, 7, 9, 12, 13, 15. Medianen är 9 °C.", "t": "Vi skriver dem i storleksordning: sju, sju, sju, nio, tolv, tretton, femton. Värdet i mitten är nio. Medianen är nio grader."}, {"b": "genomgang/5.4/s11.webp", "v": "Jämnt antal värden (6 st): 25, 25, 50, 100, 200, 1 000. Median = (50 + 100)/2 = 75.", "t": "Med ett jämnt antal värden, till exempel sex stycken, finns det två värden i mitten: femtio och hundra. Medianen är medelvärdet av dem, alltså sjuttiofem."}, {"b": "genomgang/5.4/s12.webp", "v": "Median: värdet i mitten när värdena står i storleksordning.", "t": "Medianen är värdet i mitten när värdena står i storleksordning."}, {"b": "genomgang/5.4/s13.webp", "v": "Ordna först! Skriv värdena från minst till störst innan du letar efter mitten.", "t": "Ordna först! Skriv värdena från minst till störst innan du letar efter mitten."}, {"b": "genomgang/5.4/s14.webp", "v": "Två i mitten: vid jämnt antal värden är medianen medelvärdet av de två mittersta.", "t": "Om det finns ett jämnt antal värden är medianen medelvärdet av de två mittersta värdena."}, {"b": "genomgang/5.4/s15.webp", "v": "Exempel: Jessicas lotterivinster.", "t": "Nu ett exempel med Jessicas lotterivinster."}, {"b": "genomgang/5.4/s16.webp", "v": "Vinster: 100, 25, 25, 50, 1 000, 25, 100, 100, 200 och 25 kr. Ta reda på typvärdet, medelvärdet och medianen.", "t": "Jessica vann hundra, tjugofem, tjugofem, femtio, tusen, tjugofem, hundra, hundra, tvåhundra och tjugofem kronor. Ta reda på typvärdet, medelvärdet och medianen."}, {"b": "genomgang/5.4/s17.webp", "v": "Typvärde: 25 kr, det vanligaste värdet.", "t": "Typvärdet är tjugofem kronor. Det är det vanligaste värdet."}, {"b": "genomgang/5.4/s18.webp", "v": "Medelvärde: 1 650/10 kr = 165 kr. Summan delat med 10.", "t": "Summan av vinsterna är tusen sexhundrafemtio kronor. Vi delar med tio och får medelvärdet hundrasextiofem kronor."}, {"b": "genomgang/5.4/s19.webp", "v": "I storleksordning: 25, 25, 25, 25, 50, 100, 100, 100, 200, 1 000.", "t": "Vi skriver vinsterna i storleksordning."}, {"b": "genomgang/5.4/s20.webp", "v": "Median: (50 + 100)/2 kr = 75 kr. Det är två tal i mitten.", "t": "Det är två tal i mitten, femtio och hundra. Medianen är sjuttiofem kronor."}, {"b": "genomgang/5.4/s21.webp", "v": "Svar: medianen 75 kr ger bäst bild. Vinsten 1 000 kr drar upp medelvärdet.", "t": "Medianen sjuttiofem kronor ger bäst bild av vinsterna. Den stora vinsten på tusen kronor drar upp medelvärdet."}, {"b": "genomgang/5.4/s22.webp", "v": "Vilket lägesmått passar?", "t": "Vilket lägesmått passar bäst?"}, {"b": "genomgang/5.4/s23.webp", "v": "Typvärde: det vanligaste. Fungerar även för ord, till exempel favoritfärg.", "t": "Typvärdet är det vanligaste värdet. Det fungerar även för ord, till exempel favoritfärg."}, {"b": "genomgang/5.4/s24.webp", "v": "Medelvärde: alla värden räknas. Påverkas mycket av värden som avviker.", "t": "I medelvärdet räknas alla värden. Det påverkas mycket av värden som avviker."}, {"b": "genomgang/5.4/s25.webp", "v": "Median: värdet i mitten. Påverkas inte av ett enda stort värde.", "t": "Medianen är värdet i mitten. Den påverkas inte av ett enda stort värde."}, {"b": "genomgang/5.4/s26.webp", "v": "Använd flera! Flera lägesmått ger en bättre bild än bara ett.", "t": "Använd gärna flera lägesmått. De ger en bättre bild än bara ett."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};

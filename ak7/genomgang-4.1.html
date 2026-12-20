@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 4.1</div><h1>4.1 Proportionalitet</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/4.1/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Koordinatsystemet.</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 29</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 29</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/4.1/s01.webp", "v": "Koordinatsystemet.", "t": "Nu ska vi titta på koordinatsystemet."}, {"b": "genomgang/4.1/s02.webp", "v": "Origo är punkten (0, 0).", "t": "Origo är punkten noll, noll."}, {"b": "genomgang/4.1/s03.webp", "v": "Punkten A har koordinaterna (1, 2).", "t": "Punkten A har koordinaterna ett, två."}, {"b": "genomgang/4.1/s04.webp", "v": "Punkten B har koordinaterna (–2, 1).", "t": "Punkten B har koordinaterna minus två, ett."}, {"b": "genomgang/4.1/s05.webp", "v": "Punkten C har koordinaterna (2, –2).", "t": "Punkten C har koordinaterna två, minus två."}, {"b": "genomgang/4.1/s06.webp", "v": "Punkten D har koordinaterna (–3; –1,5).", "t": "Punkten D har koordinaterna minus tre och minus ett komma fem."}, {"b": "genomgang/4.1/s07.webp", "v": "Ett koordinatsystem är två tallinjer som skär varandra: x-axeln är vågrät och y-axeln är lodrät.", "t": "Ett koordinatsystem består av två tallinjer som skär varandra. x-axeln är vågrät och y-axeln är lodrät."}, {"b": "genomgang/4.1/s08.webp", "v": "Origo är punkten där axlarna skär varandra, (0, 0).", "t": "Origo är punkten där axlarna skär varandra. Den har koordinaterna noll, noll."}, {"b": "genomgang/4.1/s09.webp", "v": "Koordinater: A (1, 2) betyder 1 steg åt höger och sedan 2 steg upp. x-koordinaten skrivs först.", "t": "Koordinaterna för A är ett, två. Det betyder att du går ett steg åt höger och sedan två steg upp. x-koordinaten skrivs alltid först."}, {"b": "genomgang/4.1/s10.webp", "v": "Med decimaltal skriver vi semikolon mellan koordinaterna: D (–3; –1,5).", "t": "När en koordinat är ett decimaltal skriver vi semikolon mellan koordinaterna, som för punkten D."}, {"b": "genomgang/4.1/s11.webp", "v": "Proportionalitet: ett diagram över pris och vikt.", "t": "Nu ska vi titta på proportionalitet. Diagrammet visar priset i kronor och vikten i kilogram."}, {"b": "genomgang/4.1/s12.webp", "v": "Tabellen: 1 kg kostar 10 kr, 2 kg kostar 20 kr och 3 kg kostar 30 kr.", "t": "I tabellen ser vi att ett kilogram kostar tio kronor, två kilogram kostar tjugo kronor och tre kilogram kostar trettio kronor. Det ger punkterna ett, tio, två, tjugo och tre, trettio."}, {"b": "genomgang/4.1/s13.webp", "v": "Punkterna (1, 10), (2, 20) och (3, 30) markeras i diagrammet.", "t": "Vi markerar punkterna i diagrammet."}, {"b": "genomgang/4.1/s14.webp", "v": "Grafen är en rät linje som går genom origo.", "t": "Vi drar en linje genom punkterna. Grafen är en rät linje som går genom origo."}, {"b": "genomgang/4.1/s15.webp", "v": "Äpplen kostar 10 kr/kg. 2 kg kostar 20 kr och 3 kg kostar 30 kr. Det är lika mycket per kilogram hur mycket du än köper.", "t": "Äpplena kostar tio kronor per kilogram. Två kilogram kostar tjugo kronor och tre kilogram kostar trettio kronor. Det kostar lika mycket per kilogram, hur mycket du än köper."}, {"b": "genomgang/4.1/s16.webp", "v": "Priset är proportionellt mot vikten. Dubbelt så mycket kostar dubbelt så mycket.", "t": "Priset är proportionellt mot vikten. Dubbelt så mycket kostar dubbelt så mycket."}, {"b": "genomgang/4.1/s17.webp", "v": "En proportionalitet visas av en rät linje genom origo.", "t": "En proportionalitet visas i ett diagram av en rät linje genom origo."}, {"b": "genomgang/4.1/s18.webp", "v": "Exempel: pris per kilogram.", "t": "Nu ett exempel med pris per kilogram."}, {"b": "genomgang/4.1/s19.webp", "v": "En påse apelsiner väger 1,8 kg och kostar 26,82 kr. Vad kostar en påse som väger 1,4 kg? Priset är proportionellt mot vikten.", "t": "En påse apelsiner väger ett komma åtta kilogram och kostar tjugosex kronor och åttiotvå öre. Vad kostar en påse som väger ett komma fyra kilogram? Priset är proportionellt mot vikten."}, {"b": "genomgang/4.1/s20.webp", "v": "Pris för 1 kg: 26,82 kr / 1,8 kg = 14,90 kr/kg. Dela priset med vikten.", "t": "Först räknar vi ut priset för ett kilogram. Vi delar priset med vikten. Tjugosex komma åttiotvå delat med ett komma åtta är fjorton kronor och nittio öre per kilogram."}, {"b": "genomgang/4.1/s21.webp", "v": "Pris för 1,4 kg: 1,4 kg · 14,90 kr/kg. Multiplicera kilopriset med 1,4.", "t": "Sedan multiplicerar vi kilopriset med ett komma fyra."}, {"b": "genomgang/4.1/s22.webp", "v": "Det blir 20,86 kr ≈ 21 kr. Avrunda till hela kronor.", "t": "Det blir tjugo kronor och åttiosex öre. Vi avrundar till hela kronor, alltså ungefär tjugoen kronor."}, {"b": "genomgang/4.1/s23.webp", "v": "Svar: man ska betala 21 kr för apelsinerna.", "t": "Svaret är: man ska betala tjugoen kronor för apelsinerna."}, {"b": "genomgang/4.1/s24.webp", "v": "Redovisa: presentera och teckna dina beräkningar, ta med enheter i varje led och svara med hel mening.", "t": "Tänk på hur du redovisar. Presentera och teckna dina beräkningar. Ta med enheter i varje led. Svara med hel mening."}, {"b": "genomgang/4.1/s25.webp", "v": "Är det proportionellt?", "t": "Är det proportionellt? Vi tittar på några exempel."}, {"b": "genomgang/4.1/s26.webp", "v": "En rät linje genom origo: ja, det är proportionellt.", "t": "En rät linje genom origo. Ja, det är proportionellt."}, {"b": "genomgang/4.1/s27.webp", "v": "En rät linje som inte går genom origo: nej, den börjar inte i origo.", "t": "En rät linje som inte går genom origo. Nej, den börjar inte i origo, så det är inte proportionellt."}, {"b": "genomgang/4.1/s28.webp", "v": "En krokig linje: nej, den är inte rät.", "t": "En krokig linje. Nej, den är inte rät, så det är inte proportionellt."}, {"b": "genomgang/4.1/s29.webp", "v": "Liftkort: 3 dagar kostar 975 kr, alltså 325 kr/dag. 7 dagar kostar 1 995 kr, alltså 285 kr/dag. Nej, inte proportionellt!", "t": "Liftkort. Tre dagar kostar niohundrasjuttiofem kronor. Det är trehundratjugofem kronor per dag. Sju dagar kostar ettusen niohundranittiofem kronor. Det är tvåhundraåttiofem kronor per dag. Priset per dag är olika, så det är inte proportionellt."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};

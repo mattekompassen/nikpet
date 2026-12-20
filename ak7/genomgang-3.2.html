@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 3.2</div><h1>3.2 Längd och skala</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/3.2/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Linje, stråle och sträcka.</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 33</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 33</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/3.2/s01.webp", "v": "Linje, stråle och sträcka.", "t": "Nu ska vi titta på linje, stråle och sträcka."}, {"b": "genomgang/3.2/s02.webp", "v": "Det här är en linje.", "t": "Det här är en linje."}, {"b": "genomgang/3.2/s03.webp", "v": "Det här är parallella linjer.", "t": "Det här är parallella linjer."}, {"b": "genomgang/3.2/s04.webp", "v": "Det här är en stråle.", "t": "Det här är en stråle."}, {"b": "genomgang/3.2/s05.webp", "v": "Det här är en sträcka. Den är 4 cm lång.", "t": "Det här är en sträcka. Den är fyra centimeter lång."}, {"b": "genomgang/3.2/s06.webp", "v": "En linje har ingen början och inget slut. Den kan vara rät eller böjd.", "t": "En linje har ingen början och inget slut. Den kan vara rät eller böjd."}, {"b": "genomgang/3.2/s07.webp", "v": "Parallella linjer korsar aldrig varandra. Avståndet är konstant, alltid lika stort.", "t": "Parallella linjer korsar aldrig varandra. Avståndet mellan dem är konstant, alltså alltid lika stort."}, {"b": "genomgang/3.2/s08.webp", "v": "En stråle är en del av en rät linje med en början men inget slut.", "t": "En stråle är en del av en rät linje. Den har en början men inget slut."}, {"b": "genomgang/3.2/s09.webp", "v": "En sträcka har en början och ett slut. Den kan mätas och har en längd.", "t": "En sträcka har en början och ett slut. Den kan mätas och har en längd."}, {"b": "genomgang/3.2/s10.webp", "v": "Enheter för längd.", "t": "Nu ska vi titta på enheter för längd."}, {"b": "genomgang/3.2/s11.webp", "v": "Enheter för längd: mil, km, m, dm, cm och mm.", "t": "Enheter för längd är mil, kilometer, meter, decimeter, centimeter och millimeter."}, {"b": "genomgang/3.2/s12.webp", "v": "Mellan mil och km: gånger 10 eller delat med 10.", "t": "Mellan mil och kilometer är det gånger tio eller delat med tio."}, {"b": "genomgang/3.2/s13.webp", "v": "Mellan km och m: gånger 1 000 eller delat med 1 000.", "t": "Mellan kilometer och meter är det gånger tusen eller delat med tusen."}, {"b": "genomgang/3.2/s14.webp", "v": "Mellan m och dm: gånger 10 eller delat med 10.", "t": "Mellan meter och decimeter är det gånger tio eller delat med tio."}, {"b": "genomgang/3.2/s15.webp", "v": "Mellan dm och cm: gånger 10 eller delat med 10.", "t": "Mellan decimeter och centimeter är det gånger tio eller delat med tio."}, {"b": "genomgang/3.2/s16.webp", "v": "Mellan cm och mm: gånger 10 eller delat med 10.", "t": "Mellan centimeter och millimeter är det också gånger tio eller delat med tio."}, {"b": "genomgang/3.2/s17.webp", "v": "1 mil = 10 km = 10 000 m. 1 m = 10 dm = 100 cm = 1 000 mm. 1 cm = 10 mm.", "t": "En mil är tio kilometer eller tiotusen meter. En meter är tio decimeter, hundra centimeter eller tusen millimeter. En centimeter är tio millimeter."}, {"b": "genomgang/3.2/s18.webp", "v": "Exempel: 25 cm = 0,25 m, 850 mm = 0,85 m, 65 mm = 6,5 cm och 0,7 m = 70 cm.", "t": "Några exempel. Tjugofem centimeter är noll komma tjugofem meter, eftersom centi betyder hundradel. Åttahundrafemtio millimeter är noll komma åttiofem meter, eftersom milli betyder tusendel. Sextiofem millimeter är sex komma fem centimeter. Och noll komma sju meter är sjuttio centimeter."}, {"b": "genomgang/3.2/s19.webp", "v": "Kom ihåg: till en mindre enhet multiplicerar du, till en större enhet dividerar du.", "t": "Kom ihåg: till en mindre enhet multiplicerar du. Till en större enhet dividerar du."}, {"b": "genomgang/3.2/s20.webp", "v": "Skala.", "t": "Nu ska vi titta på skala."}, {"b": "genomgang/3.2/s21.webp", "v": "Skala 1 : 2 är en förminskning. Bilden är 2 cm.", "t": "Skala ett till två är en förminskning. Här är bilden två centimeter."}, {"b": "genomgang/3.2/s22.webp", "v": "Skala 1 : 1 är naturlig storlek. Bilden är 4 cm.", "t": "Skala ett till ett är naturlig storlek. Här är bilden fyra centimeter, lika stor som verkligheten."}, {"b": "genomgang/3.2/s23.webp", "v": "Skala 2 : 1 är en förstoring. Bilden är 8 cm.", "t": "Skala två till ett är en förstoring. Här är bilden åtta centimeter."}, {"b": "genomgang/3.2/s24.webp", "v": "Skalan jämför längden på bilden med verkligheten: bild : verklighet.", "t": "Skalan jämför längden på bilden med längden i verkligheten. Först bilden, sedan verkligheten."}, {"b": "genomgang/3.2/s25.webp", "v": "Förminskning: minsta talet först, till exempel 1 : 2. 1 cm på bilden = 2 cm i verkligheten. Multiplicera för att få verkligheten.", "t": "Vid förminskning står det minsta talet först, till exempel ett till två. En centimeter på bilden är två centimeter i verkligheten. Multiplicera för att få verkligheten."}, {"b": "genomgang/3.2/s26.webp", "v": "Förstoring: största talet först, till exempel 2 : 1. 2 cm på bilden = 1 cm i verkligheten. Dividera för att få verkligheten.", "t": "Vid förstoring står det största talet först, till exempel två till ett. Två centimeter på bilden är en centimeter i verkligheten. Dividera för att få verkligheten."}, {"b": "genomgang/3.2/s27.webp", "v": "Exempel: en karta i skala 1 : 50 000.", "t": "Nu ett exempel med en karta i skala ett till femtiotusen."}, {"b": "genomgang/3.2/s28.webp", "v": "Hur långt är det fågelvägen mellan Bredbyn och Näset? På kartan är avståndet 2,2 cm. Skalan är 1 : 50 000.", "t": "Hur långt är det fågelvägen mellan Bredbyn och Näset i verkligheten? På kartan är avståndet två komma två centimeter. Kartan har skalan ett till femtiotusen."}, {"b": "genomgang/3.2/s29.webp", "v": "Verkligheten = 50 000 · 2,2 cm. Kartan är en förminskning, så vi multiplicerar.", "t": "Kartan är en förminskning, så vi multiplicerar med femtiotusen. Verkligheten är femtiotusen gånger två komma två centimeter."}, {"b": "genomgang/3.2/s30.webp", "v": "Det blir 110 000 cm.", "t": "Det blir hundratiotusen centimeter."}, {"b": "genomgang/3.2/s31.webp", "v": "110 000 cm = 1 100 m, eftersom 100 cm = 1 m.", "t": "Hundra centimeter är en meter, så vi dividerar med hundra. Det blir tusen etthundra meter."}, {"b": "genomgang/3.2/s32.webp", "v": "1 100 m = 1,1 km, eftersom 1 000 m = 1 km.", "t": "Tusen meter är en kilometer. Vi omvandlar till en lämplig enhet och får en komma en kilometer."}, {"b": "genomgang/3.2/s33.webp", "v": "Svar: avståndet mellan Bredbyn och Näset är 1,1 km.", "t": "Svaret är: avståndet mellan Bredbyn och Näset är en komma en kilometer."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};

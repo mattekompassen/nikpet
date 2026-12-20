@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 4.3</div><h1>4.3 Sträcka, tid och hastighet</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/4.3/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Medelhastighet.</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 36</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 36</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/4.3/s01.webp", "v": "Medelhastighet.", "t": "Nu ska vi titta på medelhastighet."}, {"b": "genomgang/4.3/s02.webp", "v": "Start: 0 km.", "t": "Vi börjar på noll kilometer."}, {"b": "genomgang/4.3/s03.webp", "v": "Efter 1 h: 20 km.", "t": "Efter en timme har vi kommit tjugo kilometer."}, {"b": "genomgang/4.3/s04.webp", "v": "Efter 1 h till: 40 km.", "t": "Efter en timme till har vi kommit fyrtio kilometer."}, {"b": "genomgang/4.3/s05.webp", "v": "Efter 1 h till: 60 km.", "t": "Efter ytterligare en timme har vi kommit sextio kilometer."}, {"b": "genomgang/4.3/s06.webp", "v": "Grafen över sträcka (km) och tid (h) är en rät linje genom origo.", "t": "I ett diagram med sträckan i kilometer och tiden i timmar blir grafen en rät linje genom origo."}, {"b": "genomgang/4.3/s07.webp", "v": "Medelhastighet 20 km/h: du hinner 20 km på en timme. Ibland fortare, ibland långsammare. Medelvärdet är 20 km/h.", "t": "Medelhastigheten tjugo kilometer i timmen betyder att du hinner tjugo kilometer på en timme. Ibland åker du fortare och ibland långsammare, men medelvärdet är tjugo kilometer i timmen."}, {"b": "genomgang/4.3/s08.webp", "v": "Är hastigheten konstant är sträckan proportionell mot tiden.", "t": "Om hastigheten är konstant är sträckan proportionell mot tiden."}, {"b": "genomgang/4.3/s09.webp", "v": "s = v · t, sträcka = hastighet · tid.", "t": "Formeln är s är lika med v gånger t. Sträckan är hastigheten gånger tiden."}, {"b": "genomgang/4.3/s10.webp", "v": "Känner du två av storheterna kan du räkna ut den tredje.", "t": "Om du känner till två av storheterna kan du räkna ut den tredje."}, {"b": "genomgang/4.3/s11.webp", "v": "Exempel: räkna ut sträckan.", "t": "Nu ett exempel där vi räknar ut sträckan."}, {"b": "genomgang/4.3/s12.webp", "v": "Sandra kör bil med medelhastigheten 70 km/h. Hur många mil hinner hon på 3 h?", "t": "Sandra kör bil med medelhastigheten sjuttio kilometer i timmen. Hur många mil hinner hon på tre timmar?"}, {"b": "genomgang/4.3/s13.webp", "v": "Presentera fakta: v = 70 km/h och t = 3 h.", "t": "Vi presenterar fakta. Hastigheten v är sjuttio kilometer i timmen och tiden t är tre timmar."}, {"b": "genomgang/4.3/s14.webp", "v": "Skriv ner formeln: s = v · t.", "t": "Vi skriver ner formeln. s är lika med v gånger t."}, {"b": "genomgang/4.3/s15.webp", "v": "Sätt in värdena: s = 70 · 3 = 210.", "t": "Vi sätter in värdena. Sjuttio gånger tre är tvåhundratio."}, {"b": "genomgang/4.3/s16.webp", "v": "s = 210 km = 21 mil, eftersom 1 mil = 10 km.", "t": "Sträckan är tvåhundratio kilometer. En mil är tio kilometer, så det är tjugoen mil."}, {"b": "genomgang/4.3/s17.webp", "v": "Svar: Sandra hinner 21 mil.", "t": "Svaret är: Sandra hinner tjugoen mil."}, {"b": "genomgang/4.3/s18.webp", "v": "Redovisa: presentera fakta, skriv ner formeln, lös ekvationen stegvis och svara med hel mening.", "t": "Tänk på hur du redovisar. Presentera fakta, skriv ner formeln, lös ekvationen steg för steg och svara med hel mening."}, {"b": "genomgang/4.3/s19.webp", "v": "Exempel: räkna ut hastigheten.", "t": "Nu ett exempel där vi räknar ut hastigheten."}, {"b": "genomgang/4.3/s20.webp", "v": "Elias cyklar 80 km på 4 h. Vilken medelhastighet har han?", "t": "Elias cyklar åttio kilometer på fyra timmar. Vilken medelhastighet har han?"}, {"b": "genomgang/4.3/s21.webp", "v": "Presentera fakta: s = 80 km och t = 4 h.", "t": "Vi presenterar fakta. Sträckan s är åttio kilometer och tiden t är fyra timmar."}, {"b": "genomgang/4.3/s22.webp", "v": "Skriv ner formeln: s = v · t.", "t": "Vi skriver ner formeln. s är lika med v gånger t."}, {"b": "genomgang/4.3/s23.webp", "v": "80 = v · 4. Det är en ekvation!", "t": "Vi sätter in värdena och får åttio är lika med v gånger fyra. Det är en ekvation!"}, {"b": "genomgang/4.3/s24.webp", "v": "Dividera båda leden med 4: 80/4 = v · 4/4.", "t": "Vi dividerar båda leden med fyra."}, {"b": "genomgang/4.3/s25.webp", "v": "v = 20. Tänk: 20 · 4 = 80.", "t": "v är lika med tjugo. Kontrollera: tjugo gånger fyra är åttio."}, {"b": "genomgang/4.3/s26.webp", "v": "Svar: Elias medelhastighet är 20 km/h.", "t": "Svaret är: Elias medelhastighet är tjugo kilometer i timmen."}, {"b": "genomgang/4.3/s27.webp", "v": "Redovisa: presentera fakta, skriv ner formeln, lös ekvationen stegvis och svara med hel mening.", "t": "Tänk på hur du redovisar. Presentera fakta, skriv ner formeln, lös ekvationen steg för steg och svara med hel mening."}, {"b": "genomgang/4.3/s28.webp", "v": "Exempel: räkna ut tiden.", "t": "Nu ett exempel där vi räknar ut tiden."}, {"b": "genomgang/4.3/s29.webp", "v": "Jonatan åker skidor med medelhastigheten 10 km/h. Hur lång tid tar det för honom att åka 3 mil?", "t": "Jonatan åker skidor med medelhastigheten tio kilometer i timmen. Hur lång tid tar det för honom att åka tre mil?"}, {"b": "genomgang/4.3/s30.webp", "v": "Byt till km: s = 3 mil = 30 km och v = 10 km/h.", "t": "Vi byter till kilometer. Tre mil är trettio kilometer. Hastigheten är tio kilometer i timmen."}, {"b": "genomgang/4.3/s31.webp", "v": "Skriv ner formeln: s = v · t.", "t": "Vi skriver ner formeln. s är lika med v gånger t."}, {"b": "genomgang/4.3/s32.webp", "v": "Sätt in värdena: 30 = 10 · t.", "t": "Vi sätter in värdena. Trettio är lika med tio gånger t."}, {"b": "genomgang/4.3/s33.webp", "v": "Dividera båda leden med 10: 30/10 = 10 · t/10.", "t": "Vi dividerar båda leden med tio."}, {"b": "genomgang/4.3/s34.webp", "v": "t = 3. Tänk: 10 · 3 = 30.", "t": "t är lika med tre. Kontrollera: tio gånger tre är trettio."}, {"b": "genomgang/4.3/s35.webp", "v": "Svar: det tar honom 3 h att åka 3 mil.", "t": "Svaret är: det tar honom tre timmar att åka tre mil."}, {"b": "genomgang/4.3/s36.webp", "v": "Redovisa: presentera fakta, skriv ner formeln, lös ekvationen stegvis och svara med hel mening.", "t": "Tänk på hur du redovisar. Presentera fakta, skriv ner formeln, lös ekvationen steg för steg och svara med hel mening."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};

@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 3.6</div><h1>3.6 Area</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/3.6/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Enheter för area.</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 28</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 28</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/3.6/s01.webp", "v": "Enheter för area.", "t": "Nu ska vi titta på enheter för area."}, {"b": "genomgang/3.6/s02.webp", "v": "1 ruta är 1 cm · 1 cm = 1 cm².", "t": "En ruta är en centimeter gånger en centimeter. Det är en kvadratcentimeter."}, {"b": "genomgang/3.6/s03.webp", "v": "10 cm = 1 dm. Hela kvadraten: 1 dm² = 10 · 10 rutor = 100 cm².", "t": "Tio centimeter är en decimeter. Hela kvadraten är en kvadratdecimeter. Den består av tio gånger tio rutor, alltså hundra kvadratcentimeter."}, {"b": "genomgang/3.6/s04.webp", "v": "Area är hur stor en yta är. Grundenheten är kvadratmeter, 1 m².", "t": "Area är hur stor en yta är. Grundenheten är kvadratmeter."}, {"b": "genomgang/3.6/s05.webp", "v": "En kvadratmeter är arean av en kvadrat med sidan 1 m.", "t": "En kvadratmeter är arean av en kvadrat där sidan är en meter."}, {"b": "genomgang/3.6/s06.webp", "v": "Enheter för area: 1 m² = 100 dm², 1 dm² = 100 cm² och 1 cm² = 100 mm².", "t": "En kvadratmeter är hundra kvadratdecimeter. En kvadratdecimeter är hundra kvadratcentimeter. En kvadratcentimeter är hundra kvadratmillimeter."}, {"b": "genomgang/3.6/s07.webp", "v": "Polygoners area.", "t": "Nu ska vi titta på formler för area av olika polygoner."}, {"b": "genomgang/3.6/s08.webp", "v": "Rektangel: A = b · h.", "t": "Rektangelns area är basen gånger höjden."}, {"b": "genomgang/3.6/s09.webp", "v": "Kvadrat: A = s · s.", "t": "Kvadratens area är sidan gånger sidan."}, {"b": "genomgang/3.6/s10.webp", "v": "Parallellogram: A = b · h.", "t": "Parallellogrammets area är också basen gånger höjden."}, {"b": "genomgang/3.6/s11.webp", "v": "Romb: A = b · h.", "t": "Rombens area är basen gånger höjden."}, {"b": "genomgang/3.6/s12.webp", "v": "Triangel: A = b · h / 2.", "t": "Triangelns area är basen gånger höjden, delat med två."}, {"b": "genomgang/3.6/s13.webp", "v": "Tre höjder: alla tre höjderna ger samma area.", "t": "En triangel har tre höjder, en mot varje sida. Alla tre höjderna ger samma area."}, {"b": "genomgang/3.6/s14.webp", "v": "Varför fungerar formlerna?", "t": "Varför fungerar formlerna? Det ska vi se nu."}, {"b": "genomgang/3.6/s15.webp", "v": "Ett parallellogram med basen b och höjden h.", "t": "Här är ett parallellogram med basen b och höjden h."}, {"b": "genomgang/3.6/s16.webp", "v": "Flytta biten till andra sidan.", "t": "Vi klipper av en bit och flyttar den till andra sidan."}, {"b": "genomgang/3.6/s17.webp", "v": "Triangeln är ett halvt parallellogram.", "t": "En triangel med samma bas och höjd är ett halvt parallellogram."}, {"b": "genomgang/3.6/s18.webp", "v": "Parallellogram: flytta en bit, då blir det en rektangel med samma bas och höjd.", "t": "När vi flyttar biten blir parallellogrammet en rektangel med samma bas och höjd."}, {"b": "genomgang/3.6/s19.webp", "v": "A = b · h för parallellogram och rektangel.", "t": "Därför är arean basen gånger höjden, både för parallellogram och rektangel."}, {"b": "genomgang/3.6/s20.webp", "v": "Triangel: två likadana trianglar bildar ett parallellogram.", "t": "Två likadana trianglar bildar tillsammans ett parallellogram."}, {"b": "genomgang/3.6/s21.webp", "v": "A = b · h / 2 för en triangel.", "t": "Därför är triangelns area basen gånger höjden, delat med två."}, {"b": "genomgang/3.6/s22.webp", "v": "Exempel: triangelns area.", "t": "Nu ett exempel där vi räknar ut arean av en triangel."}, {"b": "genomgang/3.6/s23.webp", "v": "Beräkna arean av triangeln ABC. Basen AB är 4,4 cm. Höjden är 3,0 cm och går utanför triangeln.", "t": "Beräkna arean av triangeln A B C. Basen A B är fyra komma fyra centimeter. Höjden är tre centimeter och går utanför triangeln."}, {"b": "genomgang/3.6/s24.webp", "v": "Skriv formeln: A = b · h / 2.", "t": "Skriv formeln. Arean är basen gånger höjden, delat med två."}, {"b": "genomgang/3.6/s25.webp", "v": "Sätt in b = 4,4 cm och h = 3 cm: A = 4,4 · 3 / 2 cm².", "t": "Sätt in basen fyra komma fyra centimeter och höjden tre centimeter. Arean är fyra komma fyra gånger tre, delat med två."}, {"b": "genomgang/3.6/s26.webp", "v": "4,4 · 3 = 13,2, så A = 13,2 / 2 cm².", "t": "Fyra komma fyra gånger tre är tretton komma två. Arean är tretton komma två delat med två."}, {"b": "genomgang/3.6/s27.webp", "v": "Dividera med 2: A = 6,6 cm².", "t": "Dividera med två. Arean är sex komma sex kvadratcentimeter."}, {"b": "genomgang/3.6/s28.webp", "v": "Svar: arean är 6,6 cm².", "t": "Svaret är: arean är sex komma sex kvadratcentimeter."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};

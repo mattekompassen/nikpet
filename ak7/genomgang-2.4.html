@@ -17,7 +17,7 @@
  <text x="72" y="248" font-size="20" fill="#fff">−2</text><text x="124" y="248" font-size="20" fill="#fff">−1</text><text x="175" y="248" font-size="20" fill="#fff">0</text><text x="225" y="248" font-size="20" fill="#fff">1</text><text x="275" y="248" font-size="20" fill="#fff">2</text></svg><div><div class="sti"><a href="../index.html">Startsida</a> / <a href="../ak7.html">Åk 7</a> / <a href="../ak7/lektioner.html">Lektioner</a> / 2.4</div><h1>2.4 Ekvationer</h1><div class="etikett">Åk 7 · Videogenomgång</div><p>Titta på genomgången steg för steg.</p></div></section></div><main><section><div class="wrap"><div class="gg" id="gg">
 <div class="gg-scen" id="ggScen">
 <img id="ggA" alt="" src="genomgang/2.4/s01.webp"><img id="ggB" alt="" class="dold">
-<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Stegen visas ett i taget. Läs texten under bilden.</small></button>
+<button class="gg-start" id="ggStart" type="button"><span class="gg-trekant" aria-hidden="true"></span><b>Starta genomgången</b><small>Den här genomgången har inget ljud än. Läs texten och gå vidare i din egen takt.</small></button>
 </div>
 <div class="gg-prog" aria-hidden="true"><i id="ggProg"></i></div>
 <p class="gg-text" id="ggText" aria-live="polite">Vad är en ekvation? Den är som en våg i jämvikt: 2x + 3 = 11.</p>
@@ -26,7 +26,7 @@
 <button type="button" id="ggSpela" class="stor">&#9654;&#xFE0E; Spela</button>
 <button type="button" id="ggFram" aria-label="Nästa steg">Framåt &#9654;&#xFE0E;</button>
 </div>
-<div class="gg-rad"><span id="ggNr">Steg 1 av 32</span>
+<div class="gg-rad"><span class="gg-tyst">Inget ljud än: läs texten i din egen takt.</span><span id="ggNr">Steg 1 av 32</span>
 <label hidden><input type="checkbox" id="ggLjud"> Läs upp</label>
 <label><input type="checkbox" id="ggLugn"> Lugnare tempo</label>
 <label hidden>Röst <select id="ggRost"><option value="">Standard</option></select></label></div>
@@ -52,6 +52,7 @@
 .gg-rad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#3d3d3d}
 .gg-rad select{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--ram,#ccc);max-width:230px}
 .gg-rad label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.gg-tyst{flex-basis:100%;text-align:center;font-size:14px;color:#5a5a5a}
 .gg-info{text-align:center;font-size:14px;color:#6b4a00;background:#fff6dc;border-radius:10px;padding:8px 12px}
 @media (max-width:560px){.gg-text{font-size:17px}.gg-knappar{gap:8px}.gg-knappar button,.gg-knappar button.stor{min-width:0;padding:11px 13px;font-size:15px}.gg-start[hidden]{display:none}
 .gg-start b{font-size:19px}.gg-trekant{width:64px;height:64px}.gg-trekant:after{left:25px;top:17px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}}
@@ -61,7 +62,8 @@
 var S=[{"b": "genomgang/2.4/s01.webp", "v": "Vad är en ekvation? Den är som en våg i jämvikt: 2x + 3 = 11.", "t": "Vad är en ekvation? En ekvation är som en våg i jämvikt. På vänster sida ligger två x och tre ettor, och på höger sida ligger elva ettor. Två x plus tre är lika med elva."}, {"b": "genomgang/2.4/s02.webp", "v": "Algebraiskt uttryck: 2x + 3. Här är x en variabel.", "t": "Två x plus tre är ett algebraiskt uttryck. Där är x en variabel som kan ha olika värden."}, {"b": "genomgang/2.4/s03.webp", "v": "Ekvation: 2x + 3 = 11. Här är x ett obekant tal. Vänster led = höger led.", "t": "Två x plus tre är lika med elva är en ekvation. Där är x ett obekant tal som vi ska ta reda på. Vänster led är lika med höger led."}, {"b": "genomgang/2.4/s04.webp", "v": "Lösningen gör att likheten stämmer: x = 4, eftersom 2 · 4 + 3 = 11.", "t": "Lösningen är det värde som gör att likheten stämmer. x är fyra, eftersom två gånger fyra plus tre är elva."}, {"b": "genomgang/2.4/s05.webp", "v": "Balansmetoden: gör hela tiden samma sak i vänster och höger led.", "t": "Balansmetoden: gör hela tiden samma sak i vänster led och höger led, så att vågen är i jämvikt."}, {"b": "genomgang/2.4/s06.webp", "v": "Exempel: lös med balansmetoden.", "t": "Nu ett exempel där vi löser en ekvation med balansmetoden."}, {"b": "genomgang/2.4/s07.webp", "v": "Hur många tändstickor finns i varje ask? 2 askar och 4 stickor är lika många som 10 stickor.", "t": "Hur många tändstickor finns i varje ask? Två askar och fyra lösa stickor är lika många som tio stickor."}, {"b": "genomgang/2.4/s08.webp", "v": "x är antalet stickor i en ask: x + x + 4 = 10.", "t": "Låt x vara antalet stickor i en ask. Då blir ekvationen x plus x plus fyra är lika med tio."}, {"b": "genomgang/2.4/s09.webp", "v": "Ta bort 4 stickor från båda leden: 2x + 4 – 4 = 10 – 4.", "t": "Ta bort fyra stickor från båda leden."}, {"b": "genomgang/2.4/s10.webp", "v": "2x = 6", "t": "Då blir det två x är lika med sex."}, {"b": "genomgang/2.4/s11.webp", "v": "Dividera båda leden med 2: 2x/2 = 6/2.", "t": "Dividera båda leden med två."}, {"b": "genomgang/2.4/s12.webp", "v": "x = 3", "t": "x är lika med tre. Ett x skrivs bara x."}, {"b": "genomgang/2.4/s13.webp", "v": "Prövning: VL = 3 + 3 + 4 = 10 och HL = 10. VL = HL, alltså är x = 3 rätt.", "t": "Pröva lösningen. Vänster led blir tre plus tre plus fyra, alltså tio. Höger led är tio. Leden är lika, så x är lika med tre är rätt."}, {"b": "genomgang/2.4/s14.webp", "v": "Svar: x = 3", "t": "Svaret är: x är lika med tre. Det finns tre stickor i varje ask."}, {"b": "genomgang/2.4/s15.webp", "v": "Exempel: lös ekvationen.", "t": "Nu ett exempel till."}, {"b": "genomgang/2.4/s16.webp", "v": "Lös ekvationen 4x – 15 = 49.", "t": "Lös ekvationen fyra x minus femton är lika med fyrtionio."}, {"b": "genomgang/2.4/s17.webp", "v": "Skriv av ekvationen: 4x – 15 = 49.", "t": "Skriv först av ekvationen."}, {"b": "genomgang/2.4/s18.webp", "v": "Addera 15 till båda leden för att få x-termen ensam: 4x – 15 + 15 = 49 + 15.", "t": "Addera femton till båda leden, så att x-termen blir ensam."}, {"b": "genomgang/2.4/s19.webp", "v": "4x = 64", "t": "Då blir det fyra x är lika med sextiofyra."}, {"b": "genomgang/2.4/s20.webp", "v": "Dividera båda leden med 4: 4x/4 = 64/4.", "t": "Dividera båda leden med fyra."}, {"b": "genomgang/2.4/s21.webp", "v": "x = 16", "t": "x är lika med sexton."}, {"b": "genomgang/2.4/s22.webp", "v": "Prövning: VL = 4 · 16 – 15 = 64 – 15 = 49 och HL = 49. VL = HL, lösningen stämmer.", "t": "Pröva lösningen. Vänster led blir fyra gånger sexton minus femton, alltså sextiofyra minus femton, som är fyrtionio. Höger led är fyrtionio. Lösningen stämmer."}, {"b": "genomgang/2.4/s23.webp", "v": "Svar: x = 16", "t": "Svaret är: x är lika med sexton."}, {"b": "genomgang/2.4/s24.webp", "v": "Exempel: ekvation med nämnare.", "t": "Nu ett exempel där det finns en nämnare i ekvationen."}, {"b": "genomgang/2.4/s25.webp", "v": "Lös ekvationen 17 = y/5 – 11. Här står y-termen i höger led.", "t": "Lös ekvationen sjutton är lika med y genom fem minus elva. Här står y-termen i höger led."}, {"b": "genomgang/2.4/s26.webp", "v": "Addera 11 till båda leden: 17 + 11 = y/5 – 11 + 11.", "t": "Addera elva till båda leden."}, {"b": "genomgang/2.4/s27.webp", "v": "28 = y/5", "t": "Då blir det tjugoåtta är lika med y genom fem."}, {"b": "genomgang/2.4/s28.webp", "v": "Multiplicera båda leden med 5: 28 · 5 = y/5 · 5.", "t": "Multiplicera båda leden med fem."}, {"b": "genomgang/2.4/s29.webp", "v": "140 = y", "t": "Tjugoåtta gånger fem är hundrafyrtio. Alltså är hundrafyrtio lika med y."}, {"b": "genomgang/2.4/s30.webp", "v": "Vi brukar skriva y först: y = 140.", "t": "Vi brukar skriva y först: y är lika med hundrafyrtio."}, {"b": "genomgang/2.4/s31.webp", "v": "Prövning: VL = 17 och HL = 140 : 5 – 11 = 28 – 11 = 17. VL = HL, lösningen stämmer.", "t": "Pröva lösningen. Vänster led är sjutton. Höger led blir hundrafyrtio delat med fem minus elva, alltså tjugoåtta minus elva, som är sjutton. Lösningen stämmer."}, {"b": "genomgang/2.4/s32.webp", "v": "Svar: y = 140", "t": "Svaret är: y är lika med hundrafyrtio."}];
 var $=function(i){return document.getElementById(i)};
 var A=$('ggA'),B=$('ggB'),txt=$('ggText'),nrt=$('ggNr'),spela=$('ggSpela'),bak=$('ggBak'),fram=$('ggFram'),ljud=$('ggLjud'),lugn=$('ggLugn'),info=$('ggInfo'),start=$('ggStart'),prog=$('ggProg');
-var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null;
+var i=0,spelar=false,tok=0,timer=null,vis=A,ss=null,rost=null,LJ=false,au=LJ?new Audio():null;
+if(au){au.preload='auto';}
 S.forEach(function(s){var im=new Image();im.src=s.b});
 var valRost=$('ggRost'),NYK='mk-gg-rost';
 function valjRost(){if(!ss)return;var v=ss.getVoices().filter(function(x){return /^sv([-_]|$)/i.test(x.lang)}),spar='';
@@ -81,14 +83,20 @@ function visa(){
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
-function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();}
+function stopp(){tok++;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();}
 function knapp(){spela.innerHTML=spelar?'&#10074;&#10074; Pausa':(i===S.length-1&&klar?'&#8635; Från början':'&#9654;&#xFE0E; Spela');}
 var klar=false;
 function lasTid(t){return (2.2+t.split(/\s+/).length*0.42)*(lugn.checked?1.3:1)*1000;}
 function nasta(){if(i<S.length-1){i++;visa();kor();}else{spelar=false;klar=true;knapp();}}
 function kor(){
-  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();
+  var mitt=++tok;clearTimeout(timer);if(ss)ss.cancel();if(au)au.pause();
   var auto=spelar;  // pausad: läs bara upp steget, gå inte vidare
+  if(LJ&&ljud.checked&&S[i].a){  // inspelat ljud för steget
+    var klart=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},lugn.checked?1600:700)};
+    au.onended=klart;au.onerror=function(){if(mitt===tok)timer=setTimeout(function(){if(mitt===tok&&auto)nasta()},lasTid(S[i].v))};
+    au.src=S[i].a;au.playbackRate=lugn.checked?0.9:1;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+    return;
+  }
   if(!auto&&(!ljud.checked||!ss))return;
   var t=S[i].t,paus=lugn.checked?1600:900;
   var vidare=function(){if(mitt!==tok)return;clearTimeout(timer);if(auto)timer=setTimeout(function(){if(mitt===tok&&spelar)nasta()},paus)};
