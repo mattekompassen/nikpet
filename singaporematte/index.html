@@ -404,7 +404,7 @@ function ganger(o){
     rad:[{namn:o.B,n:1,txt:[[-1,f(o.v)]]},{namn:o.A,n:o.k,txt:[[-1,''],[0,f(o.v)]]}],
     hoger:[{fran:0,till:0,txt:[[-1,f(o.v)+' '+o.enh]]},{fran:1,till:1,txt:[[-1,'?'],[1,f(w)+' '+o.enh]]}],
     steg:[S(`Hur många block är ${o.A}?`, o.k, 'block', `${o.k} gånger så mycket = ${o.k} block.`),
-          S(o.q, w, o.enh, `${o.k} · ${f(o.v)}.`, [[o.v,`Det är ${o.B}. Multiplicera med ${o.k}.`],[o.v+o.k,'Gånger, inte plus.']])]});
+          S(o.q, w, o.enh, `${o.k} · ${f(o.v)}.`, [[o.v,`Det är ${o.B}. Multiplicera med ${o.k}.`],[o.v+o.k,'Gånger, inte plus.']])].concat(o.mer||[])});
 }
 
 Object.assign(OVN, {
@@ -490,6 +490,138 @@ function genProblem1(){
     steg:[S('Hur mycket väger 3 lådor?',3*la,'kg',`${f(p)} + ${f(d)}.`,[[p,`Lägg till ${f(d)} kg.`]]),S('Hur mycket väger en låda?',la,'kg',`${f(3*la)} / 3.`),S('Hur mycket väger första leveransen?',6*la,'kg',`6 · ${f(la)}.`)]});
 }
 
+
+/* ---------- 6B kap 2 Ekvationer ---------- */
+// Ekvation med block: x+a=b, x−a=b, a·x=b, x/a=b
+function ekv(o){
+  const v=o.v||'x', a=o.a, b=o.b, L=(t,x)=>[[-1,t],[0,x]];
+  let rad, hoger=[], uppe=null, st;
+  if(o.typ==='plus'){ const x=b-a; rad=[{namn:'',n:2,etik:[L(v,v+' = '+f(x)),[[-1,f(a)]]]}]; hoger=[{fran:0,till:0,txt:[[-1,f(b)]]}];
+    st=[S(`Vilket värde har ${v}?`, x, '', `${v} och ${f(a)} är tillsammans ${f(b)}. Räkna ${f(b)} − ${f(a)}.`, [[b+a,'Hela raden är '+f(b)+'. Räkna minus.']])]; }
+  if(o.typ==='minus'){ const x=b+a; rad=[{namn:'',n:2,etik:[[[-1,f(b)]],[[-1,f(a)]]]}]; uppe={rad:0,a:0,b:2,txt:L(v,v+' = '+f(x))};
+    st=[S(`Vilket värde har ${v}?`, x, '', `${v} är hela raden: ${f(b)} + ${f(a)}.`, [[b-a,`${v} är hela raden. Lägg ihop delarna.`]])]; }
+  if(o.typ==='ganger'){ const x=b/a; rad=[{namn:'',n:a,txt:L(v,f(x))}]; hoger=[{fran:0,till:0,txt:[[-1,f(b)]]}];
+    st=[S(`Vilket värde har ${v}?`, x, '', `${a} lika stora block är ${f(b)}. Räkna ${f(b)} / ${a}.`, [[b*a,'Dela, inte gånger.'],[b-a,'Det är gånger i ekvationen. Dela.']])]; }
+  if(o.typ==='del'){ const x=b*a; rad=[{namn:'',n:a,txt:[[-1,f(b)]]}]; uppe={rad:0,a:0,b:a,txt:L(v,v+' = '+f(x))};
+    st=[S(`Vilket värde har ${v}?`, x, '', `${v} är hela raden: ${a} block med ${f(b)} i varje. Räkna ${a} · ${f(b)}.`, [[b/a,`${v} är hela raden. Multiplicera.`]])]; }
+  return rader({kalla:o.kalla, text:o.text, fragor:o.fraga, rad, hoger, uppe, steg:st.concat(o.mer||[])});
+}
+
+Object.assign(OVN, {
+ 'ekvation1': {bok:'6B', kap:'Kapitel 2', namn:'Från block till ekvation', lek:'Lektion 4 och 5 · s. 58–62',
+   hjalp:'Rita ekvationen som block. Det obekanta talet är ett block. Vad är det hela och vad är delarna?',
+   uppg:[
+    ekv({kalla:'Som uppgift 3a, s. 59', typ:'plus', a:8, b:13, text:'Rita ekvationen som block.', fraga:'x + 8 = 13'}),
+    ekv({kalla:'Som uppgift 3b, s. 59', typ:'minus', a:6, b:11, text:'Rita ekvationen som block. x är hela raden.', fraga:'x − 6 = 11'}),
+    ekv({kalla:'Som uppgift 3c, s. 59', typ:'ganger', a:4, b:20, text:'4x betyder 4 · x. Rita 4 lika stora block.', fraga:'4x = 20'}),
+    ekv({kalla:'Som uppgift 3d, s. 59', typ:'del', a:4, b:9, text:'x/4 betyder att x delas i 4 lika stora block.', fraga:'x/4 = 9'}),
+    ekv({kalla:'Som Vi lär, s. 61', typ:'plus', v:'y', a:3, b:11, text:'Summan av två heltal är 11. Det ena talet är 3. Vi skriver x + y = 11 och x = 3.', fraga:'3 + y = 11. Vilket värde har y?'}),
+    ekv({kalla:'Som uppgift 1a, s. 62', typ:'plus', a:6, b:19, text:'Lös ekvationen. Pröva sedan om svaret stämmer.', fraga:'x + 6 = 19'}),
+    ekv({kalla:'Som uppgift 1b, s. 62', typ:'del', a:6, b:7, text:'Lös ekvationen. Det är samma sak som x/6 = 7.', fraga:'7 = x/6'}),
+    ekv({kalla:'Som uppgift 1c, s. 62', typ:'ganger', a:5, b:45, text:'Lös ekvationen. Det är samma sak som 5x = 45.', fraga:'45 = 5x'}),
+    ekv({kalla:'Som uppgift 1d, s. 62', typ:'plus', a:8, b:14, text:'Räkna först ut högerledet: 5 + 9 = 14. Då blir ekvationen 8 + x = 14.', fraga:'8 + x = 5 + 9'})
+   ], extra:genEkv1},
+ 'ekvation2': {bok:'6B', kap:'Kapitel 2', namn:'Problemlösning med ekvationer', lek:'Lektion 6–8 · s. 63–70',
+   hjalp:'Rita en rad för varje person eller sak. Det minsta är ett block, x. Gör raderna lika genom att lägga till eller ta bort det som skiljer.',
+   uppg:[
+    forh({kalla:'Som Vi utforskar, s. 63', text:'Ali och Ebba har sammanlagt 30 kulor. Ebba har 5 gånger så många kulor som Ali. Ekvationen blir x + 5x = 30.', fraga:'Hur många kulor har var och en?',
+      A:{namn:'Ali',d:1}, B:{namn:'Ebba',d:5}, kand:'sum', v:30, enh:'kulor', sok:['A','B'], frag:{A:'Hur många kulor har Ali (x)?',B:'Hur många kulor har Ebba?'}}),
+    rader({kalla:'Som Vi utforskar, s. 66', text:'Städerna Ekby, Lunda och Viken har sammanlagt 440 000 invånare. Ekby har 3 gånger så många invånare som Lunda och 50 000 fler än Viken.', fragor:'Hur många invånare har varje stad?',
+      rad:[{namn:'Ekby',n:3,txt:[[-1,''],[2,'70 000']]},{namn:'Lunda',n:1,txt:[[-1,''],[2,'70 000']]},{namn:'Viken',n:2,ext:2/7,bort:5/7,bortTxt:[[-1,'50 000'],[0,'+ 50 000']],txt:[[-1,''],[2,'70 000']]}],
+      hoger:[{fran:0,till:2,txt:[[-1,'440 000'],[0,'490 000']]}],
+      steg:[S('Lägg till 50 000 till Viken så att raden blir lika lång som Ekby. Hur många blir det sammanlagt?',490000,'','440 000 + 50 000.',[[390000,'Vi lägger till, inte drar bort.']]),
+            S('Hur många block är det?',7,'block','3 + 1 + 3.'),
+            S('Hur mycket är ett block?',70000,'','490 000 / 7.',[[440000/7,'Lägg till 50 000 först.']]),
+            S('Hur många invånare har Ekby?',210000,'','3 · 70 000.'),
+            S('Hur många invånare har Lunda?',70000,'','Lunda är ett block.'),
+            S('Hur många invånare har Viken?',160000,'','210 000 − 50 000.',[[210000,'Viken har 50 000 färre än Ekby.']])]}),
+    forh({kalla:'Som uppgift 1, s. 68', text:'Storö har 4 gånger så många invånare som Lillö. Tillsammans har de 85 000 invånare.', fraga:'Hur många invånare har Storö?',
+      A:{namn:'Storö',d:4}, B:{namn:'Lillö',d:1}, kand:'sum', v:85000, enh:'', sok:['B','A'], frag:{A:'Hur många invånare har Storö?',B:'Hur många invånare har Lillö (x)?'}}),
+    forh({kalla:'Som uppgift 2, s. 68', text:'En stor sjö har 2,5 gånger så stor yta som en liten sjö. Tillsammans är ytan 70 km². Tips: rita den lilla sjön som 2 block. Då är den stora sjön 5 block.', fraga:'Hur stor yta har varje sjö?',
+      A:{namn:'liten sjö',d:2}, B:{namn:'stor sjö',d:5}, kand:'sum', v:70, enh:'km²', sok:['A','B'], frag:{A:'Hur stor är den lilla sjön?',B:'Hur stor är den stora sjön?'}}),
+    rader({kalla:'Som uppgift 3, s. 69', text:'Flaskan med diskmedel innehåller 40 ml mer än flaskan med handkräm. Tillsammans innehåller flaskorna 260 ml.', fragor:'Hur mycket innehåller flaskan med diskmedel?',
+      rad:[{namn:'handkräm',n:1,txt:[[-1,''],[1,'110']]},{namn:'diskmedel',n:1,plus:'40',txt:[[-1,''],[1,'110']]}],
+      hoger:[{fran:0,till:1,txt:[[-1,'260 ml'],[0,'260 − 40 = 220']]}],
+      steg:[S('Ta bort de 40 ml som är extra. Hur mycket är kvar?',220,'ml','260 − 40.'),
+            S('Hur mycket innehåller flaskan med handkräm?',110,'ml','220 / 2.',[[130,'Ta bort de 40 ml först.']]),
+            S('Hur mycket innehåller flaskan med diskmedel?',150,'ml','110 + 40.',[[110,'Glöm inte de 40 ml extra.']])]}),
+    rader({kalla:'Som uppgift 4, s. 69', text:'Det röda paketet väger dubbelt så mycket som det gröna. Det röda paketet väger 1,5 kg mer än det gula. Tillsammans väger de tre paketen 12 kg.', fragor:'a) Hur mycket väger det röda paketet?\nb) Hur mycket väger det gula paketet?',
+      rad:[{namn:'rött',n:2,txt:[[-1,''],[2,'2,7']]},{namn:'grönt',n:1,txt:[[-1,''],[2,'2,7']]},{namn:'gult',n:1,ext:1.2/2.7,bort:1.5/2.7,bortTxt:[[-1,'1,5 kg']],txt:[[-1,''],[2,'2,7']]}],
+      hoger:[{fran:0,till:2,txt:[[-1,'12 kg'],[0,'13,5 kg']]}],
+      steg:[S('Lägg till 1,5 kg till det gula så att det väger lika mycket som det röda. Hur mycket blir det sammanlagt?',13.5,'kg','12 + 1,5.',[[10.5,'Vi lägger till, inte drar bort.']]),
+            S('Hur många block är det?',5,'block','2 + 1 + 2.'),
+            S('Hur mycket är ett block?',2.7,'kg','13,5 / 5.',[[2.4,'Lägg till 1,5 kg först.']]),
+            S('a) Hur mycket väger det röda paketet?',5.4,'kg','2 · 2,7.'),
+            S('b) Hur mycket väger det gula paketet?',3.9,'kg','5,4 − 1,5.',[[2.7,'Det gula väger 1,5 kg mindre än det röda.']])]}),
+    forh({kalla:'Som Kunskapslogg, s. 70', text:'Moa har 4 gånger så mycket pengar som Nils. Tillsammans har de 175 kr. Ekvationen blir x + 4x = 175.', fraga:'Hur mycket pengar har Nils?',
+      A:{namn:'Nils',d:1}, B:{namn:'Moa',d:4}, kand:'sum', v:175, enh:'kr', sok:['A','B'], frag:{A:'Hur mycket har Nils (x)?',B:'Hur mycket har Moa?'}})
+   ], extra:genEkv2}
+});
+for(const k of PLAN['6B'][1].ov){ const m={'Från block till ekvation':'ekvation1','Problemlösning med ekvationer':'ekvation2'}[k[0]]; if(m) k[2]=m; }
+
+function genEkv1(){
+  const typ=rnd(['plus','minus','ganger','del']), a=rnd([2,3,4,5,6,7,8,9]), x=rnd([3,4,5,6,7,8,9,11,12,15]);
+  const b={plus:x+a, minus:x-a, ganger:a*x, del:x}[typ];
+  const B = typ==='del' ? x : b;
+  const eq={plus:`x + ${a} = ${b}`, minus:`x − ${a} = ${b}`, ganger:`${a}x = ${b}`, del:`x/${a} = ${B}`}[typ];
+  if(typ==='minus'&&b<=0) return genEkv1();
+  return ekv({kalla:'Extra – nya tal', typ, a, b:B, text:'Rita ekvationen som block och lös den.', fraga:eq});
+}
+function genEkv2(){
+  if(Math.random()<.5){ const k=rnd([2,3,4,5,6]), x=rnd([12,15,18,25,30,45,60]), v=x*(k+1);
+    const [A,B,sak]=rnd([['Leo','Sara','kort'],['Ines','Hugo','frimärken'],['Ella','Sam','pärlor']]);
+    return forh({kalla:'Extra – nya tal', text:`${A} och ${B} har sammanlagt ${v} ${sak}. ${B} har ${k} gånger så många ${sak} som ${A}.`, fraga:`Hur många ${sak} har var och en?`,
+      A:{namn:A,d:1}, B:{namn:B,d:k}, kand:'sum', v, enh:sak, sok:['A','B'], frag:{A:`Hur många ${sak} har ${A} (x)?`,B:`Hur många ${sak} har ${B}?`}}); }
+  const x=rnd([45,60,75,80,120,150]), d=rnd([15,20,25,30,40]), tot=2*x+d;
+  const [a,b,enh,vb]=rnd([['saft','vatten','ml','innehåller'],['Ali','Noor','kr','har'],['den blå väskan','den röda väskan','kg','väger']]);
+  const ab=a[0].toUpperCase()+a.slice(1);
+  return rader({kalla:'Extra – nya tal', text:`${b[0].toUpperCase()+b.slice(1)} ${vb} ${d} ${enh} mer än ${a}. Tillsammans är det ${tot} ${enh}.`, fragor:`Hur mycket ${vb} ${b}?`,
+    rad:[{namn:a.replace(/^den /,''),n:1,txt:[[-1,''],[1,f(x)]]},{namn:b.replace(/^den /,''),n:1,plus:String(d),txt:[[-1,''],[1,f(x)]]}],
+    hoger:[{fran:0,till:1,txt:[[-1,tot+' '+enh],[0,`${tot} − ${d} = ${tot-d}`]]}],
+    steg:[S(`Ta bort de ${d} ${enh} som är extra. Hur mycket är kvar?`,tot-d,enh,`${tot} − ${d}.`),S('Hur mycket är ett block?',x,enh,`${tot-d} / 2.`,[[tot/2,`Ta bort de ${d} ${enh} först.`]]),S(`Hur mycket ${vb} ${b}?`,x+d,enh,`${x} + ${d}.`,[[x,`Glöm inte de ${d} ${enh} extra.`]])]});
+}
+
+
+/* ---------- 6A kap 2 De fyra räknesätten ---------- */
+// Dela i steg: tot delas i n block, först i g grupper
+function delaSteg(o){
+  const g=o.g, per=o.n/g, b=o.tot/o.n;
+  return {kalla:o.kalla, text:o.text, fragor:o.fraga, n:o.n, tot:o.tot, totTxt:[[-1,f(o.tot)+' '+o.enh]], blockTxt:[[-1,''],[1,f(b)]],
+    steg:[S(`Dela först ${f(o.tot)} i ${g} lika stora delar. Hur mycket blir det i varje del?`, o.tot/g, o.enh, `${f(o.tot)} / ${g}.`),
+          S(`Dela sedan varje del i ${per}. Hur många ${o.enh} blir det i varje ${o.i}?`, b, o.enh, `${f(o.tot/g)} / ${per}.`, [[o.tot/g,`Dela också med ${per}.`]])],
+    mark:Array.from({length:g},(_,i)=>({a:i*per,b:(i+1)*per,fill:null,txt:[[0,f(o.tot/g)]],under:''}))};
+}
+const avstand=(o)=>ganger(Object.assign({mer:[S(o.fq, o.v*(o.k-1), o.enh, `${f(o.v*o.k)} − ${f(o.v)}. Eller ${o.k-1} · ${f(o.v)}.`, [[o.v*o.k,'Det är hela vägen. Dra bort den första biten.']])]}, o));
+
+Object.assign(OVN, {
+ 'langt1': {bok:'6A', kap:'Kapitel 2', namn:'Gånger så långt och dela lika', lek:'Lektion 6, 12 och 13 · s. 47–71',
+   hjalp:'Rita den korta sträckan som ett block. När du delar: rita det hela och dela det i lika stora block.',
+   uppg:[
+    avstand({kalla:'Som Vi utforskar, s. 47', A:'Ekby–Viken', B:'Ekby–Lunda', k:3, v:1213, enh:'km', text:'Avståndet mellan Ekby och Viken är 3 gånger så långt som avståndet mellan Ekby och Lunda. Ekby ligger 1 213 km från Lunda, och Lunda ligger på vägen mellan Ekby och Viken.', fraga:'Hur långt är det mellan Lunda och Viken?', q:'Hur långt är det mellan Ekby och Viken?', fq:'Hur långt är det mellan Lunda och Viken?'}),
+    avstand({kalla:'Som uppgift 4, s. 49', A:'hus–parken', B:'hus–skolan', k:4, v:1524, enh:'m', text:'Avståndet mellan Noras hus och parken är 4 gånger så långt som avståndet mellan hennes hus och skolan. Det är 1 524 m till skolan, och skolan ligger på vägen till parken.', fraga:'Hur långt är det mellan skolan och parken?', q:'Hur långt är det från Noras hus till parken?', fq:'Hur långt är det mellan skolan och parken?'}),
+    {kalla:'Som Vi utforskar, s. 67', text:'En lärare försöker dela in 458 elever i 4 lika stora grupper.', fragor:'Är det möjligt?', n:4, tot:458, totTxt:[[-1,'458 elever']], blockTxt:[[-1,'?'],[0,'114']], mark:[],
+      steg:[S('Hur många elever blir det i varje grupp?',114,'elever','458 / 4. Dela först 400 och sedan 58.',[[114.5,'Elever går inte att dela. Svara med ett heltal.']]),S('Hur många elever blir över?',2,'elever','4 · 114 = 456. Hur många är det kvar till 458?')]},
+    {kalla:'Som s. 68', text:'458 ml juice hälls lika i 4 flaskor. Ingen juice blir över.', fragor:'Hur mycket juice blir det i varje flaska?', n:4, tot:458, totTxt:[[-1,'458 ml']], blockTxt:[[-1,'?'],[0,'114,5']], mark:[],
+      steg:[S('Hur mycket juice blir det i varje flaska?',114.5,'ml','458 / 4 = 114 och 2 över. Dela också de 2 ml: 2 / 4 = 0,5.',[[114,'Juice kan delas. Dela också de 2 ml som är över.']])]},
+    {kalla:'Som uppgift 2a, s. 68', text:'270 böcker packas i lådor. Varje låda rymmer 12 böcker.', fragor:'Hur många lådor behövs till alla böcker?', n:23, tot:270, totTxt:[[-1,'270 böcker']], blockTxt:[[-1,''],[0,'12']],
+      mark:[{a:22,b:22.999,fill:'#FDEBC4',txt:[[-1,'6 böcker']],under:''}],
+      steg:[S('Hur mycket är 270 / 12?',22.5,'','270 / 12. Dela först med 6 och sedan med 2.'),S('Hur många lådor behövs?',23,'lådor','22 lådor räcker inte. De sista 6 böckerna behöver också en låda.',[[22,'Då får 6 böcker inte plats.'],[22.5,'Man kan inte ha en halv låda.']])]},
+    delaLika({kalla:'Som uppgift 2b, s. 68', tot:270, n:12, enh:'kg', text:'270 kg mjöl packas i 12 påsar med lika mycket i varje.', fraga:'Hur mycket väger varje påse?', q:'Hur mycket väger varje påse?'}),
+    delaSteg({kalla:'Som Vi utforskar, s. 69–70', tot:480, n:12, g:6, enh:'bullar', i:'låda', text:'Ett bageri bakar 480 bullar. Bullarna packas i 12 lådor med lika många i varje. Nu delar vi som Samir: först med 6, sedan med 2.', fraga:'Hur många bullar blir det i varje låda?'}),
+    delaSteg({kalla:'Som s. 70', tot:480, n:12, g:3, enh:'bullar', i:'låda', text:'480 bullar packas i 12 lådor. Nu delar vi som Elsa: först med 3, sedan med 4.', fraga:'Hur många bullar blir det i varje låda?'})
+   ], extra:genLangt}
+});
+for(const k of PLAN['6A'][0].ov) if(k[0]==='Gånger så långt och dela lika') k[2]='langt1';
+
+function genLangt(){
+  if(Math.random()<.5){ const k=rnd([2,3,4,5]), v=rnd([1105,1230,1412,2013,1324,1520,2105]);
+    const [a,b,c]=rnd([['Ekby','Lunda','Viken'],['Åby','Berga','Dala'],['Norrby','Mossa','Sjövik']]);
+    return avstand({kalla:'Extra – nya tal', A:`${a}–${c}`, B:`${a}–${b}`, k, v, enh:'km', text:`Avståndet mellan ${a} och ${c} är ${k} gånger så långt som avståndet mellan ${a} och ${b}. Det är ${f(v)} km mellan ${a} och ${b}, och ${b} ligger på vägen.`, fraga:`Hur långt är det mellan ${b} och ${c}?`, q:`Hur långt är det mellan ${a} och ${c}?`, fq:`Hur långt är det mellan ${b} och ${c}?`}); }
+  const [n,g]=rnd([[12,6],[12,3],[12,4],[12,2],[8,4],[8,2],[10,5],[10,2],[6,3],[6,2]]), b=rnd([15,20,25,30,35,40,45,50]), tot=n*b;
+  const [enh,i,sak]=rnd([['bullar','låda','lådor'],['pennor','ask','askar'],['kort','hög','högar']]);
+  return delaSteg({kalla:'Extra – nya tal', tot, n, g, enh, i, text:`${tot} ${enh} delas lika i ${n} ${sak}. Dela först med ${g} och sedan med ${n/g}.`, fraga:`Hur många ${enh} blir det i varje ${i}?`});
+}
+
 /* ---------- Ritning: flera rader ---------- */
 function ritaRader(u,s){
   const svg=document.getElementById('modell'), R=u.rad;
@@ -499,9 +631,9 @@ function ritaRader(u,s){
   const yr=i=>Y0+i*(H+GAP);
   let o=`<defs><pattern id="ht2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="3.5" height="8" fill="#E07A5F"/></pattern></defs>`;
   const FARG=['#E3EEDC','#FDEBC4','#D6E6F2','#FBE1D8'];
-  R.forEach((r,i)=>{ const y=yr(i), t=valj(r.txt,s);
+  R.forEach((r,i)=>{ const y=yr(i), t=valj(r.txt||[],s);
     o+=`<text x="${X-12}" y="${y+H/2+6}" text-anchor="end" font-family="Calibri,Arial" font-size="16" font-weight="700" fill="#2F3E2E">${r.namn}</text>`;
-    for(let j=0;j<r.n;j++){ o+=`<rect x="${X+j*BW}" y="${y}" width="${BW}" height="${H}" fill="${FARG[i%4]}" stroke="#5B8C5A" stroke-width="2"/>`; if(t) o+=T(X+j*BW+BW/2,y+H/2+5,t,`font-size="${BW<34?11:14}" font-weight="700" fill="#2F3E2E"`); }
+    for(let j=0;j<r.n;j++){ const tj=r.etik?valj(r.etik[j]||[],s):t; o+=`<rect x="${X+j*BW}" y="${y}" width="${BW}" height="${H}" fill="${FARG[i%4]}" stroke="#5B8C5A" stroke-width="2"/>`; if(tj) o+=T(X+j*BW+BW/2,y+H/2+5,tj,`font-size="${BW<34?11:14}" font-weight="700" fill="#2F3E2E"`); }
     let xe=X+r.n*BW;
     if(r.ext){ o+=`<rect x="${xe}" y="${y}" width="${r.ext*BW}" height="${H}" fill="#FDEBC4" stroke="#F2C14E" stroke-width="2" stroke-dasharray="6 4"/>`; const et=valj(r.extTxt||[],s); if(et) o+=T(xe+r.ext*BW/2,y+H+20,P(et),'font-size="14" font-weight="700" fill="#B07D12"'); xe+=r.ext*BW; }
     if(r.bort){ o+=`<rect x="${xe}" y="${y}" width="${r.bort*BW}" height="${H}" fill="url(#ht2)" stroke="#E07A5F" stroke-width="2" stroke-dasharray="6 4"/>`; const bt=valj(r.bortTxt||[],s); if(bt) o+=T(xe+r.bort*BW/2,y+H+20,P(bt),'font-size="14" font-weight="700" fill="#B5503A"'); xe+=r.bort*BW; }
