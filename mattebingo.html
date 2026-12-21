@@ -56,6 +56,13 @@ button{font-family:inherit;cursor:pointer}
 @media (max-width:820px){.kgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.kgrid{grid-template-columns:1fr}}
 .knamn{min-width:0;overflow-wrap:anywhere}
+.lruta{display:flex;align-items:center;gap:16px;margin-top:16px;background:#fff;border:2px solid var(--l);border-radius:16px;padding:14px 20px;text-decoration:none;color:var(--ink)}
+.lruta:hover{border-color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.lrik{flex:none;width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:22px}
+.lrtxt{flex:1;display:flex;flex-direction:column;gap:2px}.lrtxt b{font-size:18px}.lrtxt span{font-size:15px;color:#5c6b66}
+.lruta i{flex:none;font-style:normal;font-weight:bold;white-space:nowrap}
+#valkort.kol #lankruta{display:none}
+@media (max-width:560px){.lruta{flex-wrap:wrap;gap:10px;padding:14px 16px}.lruta i{width:100%;text-align:right}}
 
 /* Projektorvy */
 .proj{position:fixed;inset:0;background:var(--mork);color:#fff;display:flex;flex-direction:column}
@@ -135,7 +142,7 @@ button{font-family:inherit;cursor:pointer}
 
 <!-- Lärarens val -->
 <div id="val" class="dold">
-  <div class="rad" id="tillLarsida" style="justify-content:space-between;margin:0"><a class="lank" href="larare.html">← Lärarsidan</a><a class="lank" href="larare-mattebingo.html">Elevlänk och länkar till kollegor →</a></div>
+  <div class="rad" id="tillLarsida" style="justify-content:space-between;margin:0"><a class="lank" href="larare.html">← Lärarsidan</a></div>
   <div class="kort dold" id="loggain" style="text-align:left">
     <h2>Lärare: skriv lösenordet</h2>
     <div class="small">Samma lösenord som till lärarsidan.</div>
@@ -146,6 +153,7 @@ button{font-family:inherit;cursor:pointer}
   <div class="kort dold" id="valkort" style="text-align:left">
     <h2>Starta ett bingospel</h2>
     <div id="kapval"></div>
+    <a id="lankruta" class="lruta dold" href="larare-mattebingo.html"><span class="lrik">🔗</span><span class="lrtxt"><b>Mattebingo: länkar</b><span>Elevlänken till Classroom och länkar till kollegor.</span></span><i>Hämta länkar →</i></a>
     <div id="lekval" class="dold">
       <div class="rad" style="margin:0 0 4px;justify-content:space-between"><div id="valtnamn" style="font-size:19px;font-weight:bold"></div><button class="lank" id="bytKap">← Byt kapitel</button></div>
       <div class="small" id="lektext" style="margin:10px 0 6px">Vilka lektioner har klassen gått igenom? (minst 3)</div>
@@ -378,7 +386,7 @@ function ritaVal(){
       }).join('') + '</div>';
   }).join('') + '</div>';
   [].forEach.call($('kapval').querySelectorAll('[data-k]'), function(b){ b.onclick = function(){ valtKap = +b.dataset.k; ritaLek(); }; });
-  $('kapval').classList.remove('dold'); $('lekval').classList.add('dold');
+  $('kapval').classList.remove('dold'); $('lekval').classList.add('dold'); $('lankruta').classList.remove('dold');
 }
 function ritaLek(){
   var K = KAPITEL[valtKap], C = KOLUMNER.filter(function(c){ return c.ak === K.ak; })[0];
@@ -388,7 +396,7 @@ function ritaLek(){
   $('tider').innerHTML = [[0, 'Ingen klocka'], [30, '30 s'], [60, '1 min'], [90, '1,5 min'], [120, '2 min']].map(function(t){ return '<button class="chip' + (t[0] === valdTid ? ' pa' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('');
   [].forEach.call($('tider').querySelectorAll('[data-t]'), function(b){ b.onclick = function(){ valdTid = +b.dataset.t; [].forEach.call($('tider').children, function(c){ c.classList.toggle('pa', c === b); }); }; });
   $('valfel').textContent = '';
-  $('kapval').classList.add('dold'); $('lekval').classList.remove('dold');
+  $('kapval').classList.add('dold'); $('lekval').classList.remove('dold'); $('lankruta').classList.add('dold');
 }
 $('bytKap').onclick = ritaVal;
 $('skapa').onclick = function(){
@@ -488,7 +496,7 @@ function larare(kapId){
   var arKol = false;
   var oppna = function(){
     if (arKol){ try { kapId = kapId || sessionStorage.getItem(KOLKAP); if (kapId) sessionStorage.setItem(KOLKAP, kapId); } catch (e){} }
-    var dolj = arKol && !!kapId; $('bytKap').classList.toggle('dold', dolj); $('tillLarsida').classList.toggle('dold', arKol);
+    var dolj = arKol && !!kapId; $('bytKap').classList.toggle('dold', dolj); $('tillLarsida').classList.toggle('dold', arKol); $('valkort').classList.toggle('kol', arKol);
     oppnaLarare(); var i = KAPITEL.map(function(K){ return K.id; }).indexOf(kapId || ''); if (i >= 0){ valtKap = i; ritaLek(); } };
   if (!tok){ oppna(); return; }
   var visaLogin = function(){ $('loggain').classList.remove('dold'); $('lpass').focus(); };
@@ -507,7 +515,7 @@ $('lform').addEventListener('submit', function(e){
   var ord = $('lpass').value.trim().toLowerCase().split(/\s+/).join(''), d = document.body.dataset;
   crypto.subtle.importKey('raw', new TextEncoder().encode(ord), 'PBKDF2', false, ['deriveBits'])
     .then(function(k){ return crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: b64(d.salt), iterations: +d.varv}, k, 256); })
-    .then(function(bits){ var raa = new Uint8Array(bits); return provaNyckel(raa).then(function(){ try { sessionStorage.setItem(NYCKEL, u8b64(raa)); } catch (x){} $('lfel').textContent = ''; $('bytKap').classList.remove('dold'); $('tillLarsida').classList.remove('dold'); oppnaLarare(); }); })
+    .then(function(bits){ var raa = new Uint8Array(bits); return provaNyckel(raa).then(function(){ try { sessionStorage.setItem(NYCKEL, u8b64(raa)); } catch (x){} $('lfel').textContent = ''; $('bytKap').classList.remove('dold'); $('tillLarsida').classList.remove('dold'); $('valkort').classList.remove('kol'); oppnaLarare(); }); })
     .catch(function(){ $('lfel').textContent = 'Fel lösenord. Försök igen.'; $('lpass').select(); });
 });
 if (!lasLank() && location.hash === '#larare') larare();
