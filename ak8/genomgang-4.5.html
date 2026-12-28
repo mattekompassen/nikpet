@@ -42,6 +42,7 @@
 .gg-trekant:after{content:"";position:absolute;left:33px;top:24px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
 .gg-prog{height:6px;background:#e6e2d8;border-radius:99px;margin:12px 0 0;overflow:hidden}
 .gg-prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+.gg-br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;font-size:.9em;line-height:1.15}.gg-br>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .15em}
 .gg-text{min-height:3.2em;font-size:20px;line-height:1.45;margin:14px 0 6px;padding:14px 18px;background:#fff;border-radius:14px;border:1px solid var(--ram,#d9d4c7)}
 .gg-knappar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .gg-knappar button{font:inherit;font-weight:700;font-size:17px;padding:12px 20px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;min-width:112px}
@@ -77,7 +78,7 @@ if(ss){valjRost();if(ss.addEventListener)ss.addEventListener('voiceschanged',val
 function visa(){
   var s=S[i],ny=vis===A?B:A;
   if(vis.getAttribute('src')!==s.b){ny.src=s.b;ny.classList.remove('dold');vis.classList.add('dold');vis=ny;}
-  txt.textContent=s.v;nrt.textContent='Steg '+(i+1)+' av '+S.length;
+  txt.innerHTML=s.v;nrt.textContent='Steg '+(i+1)+' av '+S.length;
   prog.style.width=((i+1)/S.length*100)+'%';
   bak.disabled=i===0;fram.disabled=i===S.length-1;
 }
