@@ -49,16 +49,18 @@ h4{font-size:18px;margin:20px 2px 8px;color:var(--acc)}
 </style></head>
 <body>
 <header><div class="logo"><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i></div>
-<div><h1><a href="#" id="hem">Arbetsblad</a></h1><p>Öva digitalt – samma slags uppgifter som på arbetsbladen, med nya tal</p></div></header>
+<div><h1><a href="#" id="hem">Arbetsblad</a></h1><p>Öva digitalt och se direkt om du har rätt</p></div></header>
 <div class="wrap" id="app"></div>
 <script>
 "use strict";
-const STRUKTUR = {"X": [["Taluppfattning och tals användning", [[1, "Skriv med siffror 1"], [2, "Multiplikationstabellen 1"], [3, "Multiplikationstabellen 2"], [4, "Divisionstabellen 1"], [5, "Multiplikationstabellen 3"], [6, "Multiplikationstabellen 4"], [7, "Divisionstabellen 2"], [8, "Addition med uppställning 1"], [9, "Subtraktion med uppställning"], [10, "Multiplikation med uppställning 1"], [11, "Kort division 1"], [12, "Kort division 2"], [13, "De fyra räknesätten 1"], [14, "Begrepp – de 4 räknesätten"], [15, "Numeriska uttryck"], [16, "Träna huvudräkning"], [17, "Negativa tal"], [18, "Skriv med siffror 2"], [19, "Tal i bråkform"], [20, "Tal i decimalform"], [21, "Bråkform och decimalform 1"], [22, "Bråkform och decimalform 2"], [23, "Bråkform och decimalform 3"], [24, "Störst och minst"], [25, "Addition och subtraktion"], [26, "Addition med uppställning 2"], [27, "Subtraktion med uppställning 2"], [28, "Subtraktion med uppställning 3"], [29, "Multiplikation med uppställning 2"], [30, "Kort division 3"], [31, "De fyra räknesätten 2"], [32, "Blandad form och bråkform"], [33, "Multiplikation med 10, 100 och 1000"], [34, "Division med 10, 100 och 1000"], [35, "Multiplikation med tal i decimalform"], [36, "Räkna med tal i decimalform"], [37, "Division med tal i decimalform"], [38, "Division med stora och små tal"], [39, "Multiplikation och division"], [40, "Hur räknar du 1"], [41, "Hur räknar du 2"], [42, "Avrundning"], [43, "Överslagsräkning addition och subtraktion"], [44, "Överslagsräkning multiplikation och division"], [45, "Avrundning och överslagsräkning"], [46, "Vi repeterar 1"], [47, "Vi repeterar 2"]]], ["Algebra", [[48, "Algebraiska uttryck 1"], [49, "Värdet av uttryck"], [50, "Mönster 1"], [51, "Mönster 2"], [52, "Algebraiska uttryck 2"], [53, "Ekvationer - balansmetoden"], [54, "Teckna ekvationer 1"], [55, "Teckna ekvationer 2"], [56, "Ekvationer med obekanta i båda leden"], [57, "Teckna ekvationer 3"], [58, "Vi repeterar 3"], [59, "Vi repeterar 4"]]], ["Geometri", [[60, "Enheter för vikt 1"], [61, "Enheter för vikt 2"], [62, "Enheter för volym 1"], [63, "Enheter för volym 2"], [64, "Vikt och volym"], [65, "Längdenheter 1"], [66, "Längdenheter 2"], [67, "Längdenheter 3"], [68, "Längd, vikt och volym"], [69, "Skala"], [70, "Vinklar 1"], [71, "Vinklar 2"], [72, "Vinkelsumman i en triangel"], [73, "Omkrets"], [74, "Omkrets och area"], [75, "Höjder i trianglar 1"], [76, "Höjder i trianglar 2"], [77, "Arean av trianglar 1"], [78, "Arean av trianglar 2"], [79, "Mer om omkrets och area"], [80, "Area"], [81, "Vi repeterar 5"], [82, "Vi repeterar 6"]]], ["Samband och förändring", [[83, "Koordinatsystemet"], [84, "Proportionalitet"], [85, "Räkna med tid 1"], [86, "Räkna med tid 2"], [87, "Räkna med hastighet"], [88, "Andel och förkortning"], [89, "Hur stor andel 1"], [90, "Hur stor andel 2"], [91, "Hur stor andel 3"], [92, "Hur många procent"], [93, "Procent"], [94, "Decimalform–procentform"], [95, "Del av antal 1"], [96, "Del av antal 2"], [97, "Del av antal 3"], [98, "Mera om bråk och procent"], [99, "Vi repeterar 7"], [100, "Vi repeterar 8"]]], ["Sannolikhet och statistik", [[101, "Förkortning och sannolikhet"], [102, "Diagram"], [103, "Relativ frekvens"], [104, "Medelvärde, typvärde och median"], [105, "Lägesmått"], [106, "Cirkeldiagram"], [107, "Vi repeterar 9"], [108, "Vi repeterar 10"]]]], "Y": [["Taluppfattning och tals användning", [[1, "Taluppfattning och huvudräkning"], [2, "Räkna med tal i decimalform"], [3, "Träna huvudräkning"], [4, "Bråkform och decimalform (I)"], [5, "Bråkform och blandad form"], [6, "Förlängning och förkortning"], [7, "Hur stor andel (I)"], [8, "Bråkform, blandad form och decimalform"], [9, "Addition och subtraktion av bråk"], [10, "Bråkform och decimalform (II)"], [11, "Bråkform och decimalform (III)"], [12, "Multiplikation av tal i bråkform (I)"], [13, "Multiplikation av tal i bråkform (II)"], [14, "Division med bråk (I)"], [15, "Division med bråk (II)"], [16, "Division med bråk (III)"], [17, "Potenser"], [18, "Potenser och prioriteringsregler"], [19, "Grundpotensform"], [20, "Potenser och grundpotensform"], [21, "Vi repeterar 01"], [22, "Vi repeterar 02"]]], ["Samband och förändring", [[23, "Bråkform, decimalform och procentform (I)"], [24, "Bråkform, decimalform och procentform (II)"], [25, "Hur stor andel (II)"], [26, "Andelen i procent med förlängning och förkortning"], [27, "Beräkna andelen"], [28, "Beräkna förändringen"], [29, "Beräkna det hela (I)"], [30, "Beräkna det hela (II)"], [31, "Huvudräkning med procent"], [32, "Procenträkning"], [33, "Ränta"], [34, "Procent och procentenheter"], [35, "Överslagsräkning procent"], [36, "Andelen, det hela och delen"], [37, "Vi repeterar 03"], [38, "Vi repeterar 04"]]], ["Geometri", [[39, "Geometriska figurer"], [40, "Höjder i trianglar"], [41, "Omkrets och area"], [42, "Cirkelns omkrets och area (I)"], [43, "Cirkelns omkrets och area (II)"], [44, "Volymen av ett rätblock"], [45, "Beräkna begränsningsarean"], [46, "Volymenheter"], [47, "Hur stor är volymen (I)"], [48, "Hur stor är volymen (II)"], [49, "Välj lämplig beräkning"], [50, "Vi repeterar 05"], [51, "Vi repeterar 06"]]], ["Algebra", [[52, "Uttryck med variabler"], [53, "Förenkling av uttryck"], [54, "Mönster (I)"], [55, "Mönster (II)"], [56, "Mönster (III)"], [57, "Förenkla uttryck (I)"], [58, "Förenkla uttryck (II)"], [59, "Vilket svar är rätt (I)"], [60, "Multiplikation av parentes"], [61, "Vilket svar är rätt (II)"], [62, "Uttryck med potenser (I)"], [63, "Uttryck med potenser (II)"], [64, "Ekvationer - Huvudräkning"], [65, "Ekvationer - Balansmetoden"], [66, "Ekvationer - Askar och stickor"], [67, "Obekanta i båda leden"], [68, "Ekvationer med parenteser"], [69, "Teckna ekvationer (I)"], [70, "Teckna ekvationer (II)"], [71, "Vi repeterar 07"], [72, "Vi repeterar 08"]]], ["Sannolikhet och statistik", [[73, "Hur stor är sannolikheten"], [74, "Hur många får du"], [75, "Träddiagram"], [76, "Beroende och oberoende händelser"], [77, "Antal kombinationer"], [78, "Lägesmått ur ett diagram"], [79, "Lägesmått ur en tabell"], [80, "Förändring med tiden"], [81, "Rita händelser i diagram"], [82, "Vi repeterar 09"], [83, "Vi repeterar 10"]]]], "Z": [["Taluppfattning och tals användning", [[1, "Egyptiska talsystemet"], [2, "Mayafolkets talsystemet"], [3, "Olika slags tal"], [4, "Räkna med tal i decimalform"], [5, "Numeriska uttryck"], [6, "Grundpotensform"], [7, "Förkortning och förlängning"], [8, "Räkna med bråk (I)"], [9, "Räkna med bråk (II)"], [10, "Negativa tal"], [11, "Räkna med negativa tal"], [12, "Potenser"], [13, "Potenser med negativ exponent"], [14, "Räkna med grundprotensform (I)"], [15, "Räkna med grundprotensform (II)"], [16, "Kvadrat och kvadratrot"], [17, "Kvadratrötter och miniräknaren"], [18, "Vi repeterar 01"], [19, "Vi repeterar 02"]]], ["Samband och förändring", [[20, "Bråk-, decimal- och procentform"], [21, "Andelen - Delen - Det hela"], [22, "Procent och procentenheter"], [23, "Mer om procent"], [24, "Räkna med procent"], [25, "Förändringsfaktor"], [26, "Upprepade förändringar"], [27, "Koordinatsystemet"], [28, "Vad är en funktion"], [29, "Rita en graf"], [30, "Vilken är funktionen (I)"], [31, "Vilken är funktionen (II)"], [32, "Mer om funktioner (I)"], [33, "Mer om funktioner (II)"], [34, "Vi repeterar 03"], [35, "Vi repeterar 04"]]], ["Algebra", [[36, "Algebraiska uttryck"], [37, "Teckna uttryck"], [38, "Din ålder och din familj"], [39, "Vilken förenkling är rätt"], [40, "Förenkling av uttryck"], [41, "Teckna uttryck och förenkla"], [42, "Ekvationer (I)"], [43, "Ekvationer (II)"], [44, "Ekvationer (III)"], [45, "Teckna uttryck med procent"], [46, "Teckna ekvationer med procent"], [47, "Proportion"], [48, "Teckna ekvationer"], [49, "Grafisk metod"], [50, "Ersättningsmetoden"], [51, "Vi repeterar 05"], [52, "Vi repeterar 06"]]], ["Geometri", [[53, "Spegling och symmetri"], [54, "Symmetri"], [55, "Beräkna skalan"], [56, "Skala"], [57, "Ekvationer med flera nämnare"], [58, "Beräkna längden"], [59, "Är figurerna likformiga"], [60, "Likformighet"], [61, "Pythagoras sats"], [62, "Vi repeterar 07"], [63, "Vi repeterar 08"]]], ["Med sikte på framtiden", [[64, "Träna mer 5.1 (I)"], [65, "Träna mer 5.1 (II)"], [66, "Träna mer 5.2 (I)"], [67, "Träna mer 5.2 (II)"], [68, "Geometriska objekt (I)"], [69, "Geometriska objekt (I)"], [70, "Vinklar"], [71, "Omkrets och area"], [72, "Träna mer 5.3 (I)"], [73, "Träna mer 5.3 (II)"], [74, "Träna mer 5.4 (I)"], [75, "Träna mer 5.4 (II)"], [76, "Träddiagram"], [77, "Tabeller och diagram"], [78, "Träna mer 5.5 (I)"], [79, "Träna mer 5.5 (II)"]]]]};
+const OMRADEN = [['tal','Tal'],['algebra','Algebra'],['geometri','Geometri'],['samband','Samband och förändring'],['sannolikhet','Sannolikhet och statistik']];
 /* Digitala arbetsblad: egna uppgifter, samma moment som de tryckta bladen.
-   Nyckel = "X001" (bok + bladnummer). typ "tal": svaret är ett heltal (mellanslag tillåtna). */
+   Nyckel = "ak7-tal-1" (årskurs-område-nummer) = länken i Classroom. Ändra aldrig en nyckel som delats.
+   Vilket tryckt blad varje digitalt blad motsvarar står i koppling.md (inte på sidan). typ "tal": heltalssvar. */
 const BLAD = {
- X001: {
-  titel: 'Skriv med siffror 1',
+ 'ak7-tal-1': {
+  ak: 7, omrade: 'tal',
+  titel: 'Skriv tal med siffror',
   instr: 'Läs talet i ord och skriv det med siffror.',
   hjalp: 'Tänk på positionerna. Tomma positioner fylls med en nolla.',
   tabell: true,
@@ -91,7 +93,6 @@ const BLAD = {
  }
 };
 
-const BOK_AK = {X:7, Y:8, Z:9}, AK_BOK = {7:'X', 8:'Y', 9:'Z'};
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const snygg = t => String(t).replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009');
@@ -102,16 +103,12 @@ function start(){
   let h = (AK ? '' : '<p class="valj">Välj din årskurs:</p>') + `<div class="flikar${AK ? '' : ' stora'}">` +
     [7,8,9].map(a => `<button data-ak="${a}" class="${AK===a?'akt':''}">Åk ${a}</button>`).join('') + '</div>';
   if (AK) {
-    const bok = AK_BOK[AK];
-    h += '<p class="intro">Här gör du arbetsbladen digitalt. Uppgifterna tränar samma sak som arbetsbladet med samma namn, men talen är nya. Du ser direkt om du har svarat rätt.</p>';
-    for (const [kap, lista] of STRUKTUR[bok]) {
-      const klara = lista.filter(([n]) => BLAD[bok + String(n).padStart(3,'0')]).length;
-      h += `<details class="kap"${klara?' open':''}><summary><h3>${esc(kap)}</h3><span class="antal">${klara ? klara + ' digitala' : 'kommer'}</span></summary>`;
-      for (const [n, namn] of lista) {
-        const id = bok + String(n).padStart(3,'0');
-        h += `<div class="ov${BLAD[id]?'':' tom'}"><span class="nm">${esc(namn)}<small>Arbetsblad ${n}</small></span>` +
-          (BLAD[id] ? `<a href="#${id}">Öva</a>` : '<span class="snart">Kommer snart</span>') + '</div>';
-      }
+    h += '<p class="intro">Här gör du arbetsblad digitalt. Du skriver svaret och ser direkt om det är rätt. Din lärare säger vilket blad du ska göra.</p>';
+    for (const [kod, namn] of OMRADEN) {
+      const lista = Object.entries(BLAD).filter(([, b]) => b.ak === AK && b.omrade === kod);
+      h += `<details class="kap"${lista.length?' open':''}><summary><h3>${esc(namn)}</h3><span class="antal">${lista.length ? lista.length + ' blad' : 'kommer'}</span></summary>`;
+      if (!lista.length) h += '<div class="ov tom"><span class="nm">Blad kommer snart</span></div>';
+      lista.forEach(([id, b], k) => { h += `<div class="ov"><span class="nm">${esc(b.titel)}<small>Blad ${k+1}</small></span><a href="#${id}">Öva</a></div>`; });
       h += '</details>';
     }
   }
@@ -121,11 +118,11 @@ function start(){
 }
 
 function visaBlad(id){
-  const B = BLAD[id], bok = id[0], nr = +id.slice(1);
-  AK = BOK_AK[bok]; sessionStorage.setItem('ab-ak', AK);
+  const B = BLAD[id];
+  AK = B.ak; sessionStorage.setItem('ab-ak', AK);
   const NYCKEL = 'ab-' + id + '-v1';
   let sparat = {}; try { sparat = JSON.parse(localStorage.getItem(NYCKEL) || '{}'); } catch(e) {}
-  let h = `<div class="topp"><a class="tillbaka" href="#">← Alla arbetsblad</a><div><h2>${esc(B.titel)}</h2><small>Åk ${AK} · Arbetsblad ${nr}</small></div></div>`;
+  let h = `<div class="topp"><a class="tillbaka" href="#">← Alla arbetsblad</a><div><h2>${esc(B.titel)}</h2><small>Åk ${AK} · ${esc(OMRADEN.find(o => o[0] === B.omrade)[1])}</small></div></div>`;
   h += `<div class="hur"><b>${esc(B.instr)}</b><ul><li>Skriv svaret i rutan och tryck <b>Enter</b>. Du ser direkt om det är rätt.</li>` +
     `<li>Du får skriva med eller utan mellanslag: <b>2&nbsp;312</b> och <b>2312</b> räknas båda.</li><li>Fel? Försök igen. Efter två försök kan du visa svaret.</li></ul>${esc(B.hjalp||'')}`;
   if (B.tabell) h += '<div class="pt">' + ['miljarder','hundra-<br>miljoner','tio-<br>miljoner','miljoner','hundra-<br>tusental','tio-<br>tusental','tusental','hundratal','tiotal','ental'].map(x => `<span>${x}</span>`).join('') + '</div>';
