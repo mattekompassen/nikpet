@@ -49,7 +49,7 @@ h4{font-size:18px;margin:20px 2px 8px;color:var(--acc)}
 </style></head>
 <body>
 <header><div class="logo"><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i></div>
-<div><h1><a href="#" id="hem">Arbetsblad</a></h1><p>Öva digitalt och se direkt om du har rätt</p></div></header>
+<div><h1>Arbetsblad</h1><p>Öva digitalt och se direkt om du har rätt</p></div></header>
 <div class="wrap" id="app"></div>
 <script>
 "use strict";
@@ -97,32 +97,19 @@ const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const snygg = t => String(t).replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009');
 const rensa = s => s.replace(/[\s\u00a0\u2009.]/g, '');
-let AK = +(sessionStorage.getItem('ab-ak') || 0);
+let AK = 0;
 
 function start(){
-  let h = (AK ? '' : '<p class="valj">Välj din årskurs:</p>') + `<div class="flikar${AK ? '' : ' stora'}">` +
-    [7,8,9].map(a => `<button data-ak="${a}" class="${AK===a?'akt':''}">Åk ${a}</button>`).join('') + '</div>';
-  if (AK) {
-    h += '<p class="intro">Här gör du arbetsblad digitalt. Du skriver svaret och ser direkt om det är rätt. Din lärare säger vilket blad du ska göra.</p>';
-    for (const [kod, namn] of OMRADEN) {
-      const lista = Object.entries(BLAD).filter(([, b]) => b.ak === AK && b.omrade === kod);
-      h += `<details class="kap"${lista.length?' open':''}><summary><h3>${esc(namn)}</h3><span class="antal">${lista.length ? lista.length + ' blad' : 'kommer'}</span></summary>`;
-      if (!lista.length) h += '<div class="ov tom"><span class="nm">Blad kommer snart</span></div>';
-      lista.forEach(([id, b], k) => { h += `<div class="ov"><span class="nm">${esc(b.titel)}<small>Blad ${k+1}</small></span><a href="#${id}">Öva</a></div>`; });
-      h += '</details>';
-    }
-  }
-  app.innerHTML = h;
-  app.querySelectorAll('.flikar button').forEach(b => b.addEventListener('click', () => { AK = +b.dataset.ak; sessionStorage.setItem('ab-ak', AK); start(); }));
-  document.title = 'Arbetsblad – öva digitalt';
+  app.innerHTML = '<p class="intro" style="margin-top:28px">Öppna arbetsbladet med länken som din lärare har lagt i Classroom.</p>';
+  document.title = 'Arbetsblad';
 }
 
 function visaBlad(id){
   const B = BLAD[id];
-  AK = B.ak; sessionStorage.setItem('ab-ak', AK);
+  AK = B.ak;
   const NYCKEL = 'ab-' + id + '-v1';
   let sparat = {}; try { sparat = JSON.parse(localStorage.getItem(NYCKEL) || '{}'); } catch(e) {}
-  let h = `<div class="topp"><a class="tillbaka" href="#">← Alla arbetsblad</a><div><h2>${esc(B.titel)}</h2><small>Åk ${AK} · ${esc(OMRADEN.find(o => o[0] === B.omrade)[1])}</small></div></div>`;
+  let h = `<div class="topp"><div><h2>${esc(B.titel)}</h2><small>Åk ${AK} · ${esc(OMRADEN.find(o => o[0] === B.omrade)[1])}</small></div></div>`;
   h += `<div class="hur"><b>${esc(B.instr)}</b><ul><li>Skriv svaret i rutan och tryck <b>Enter</b>. Du ser direkt om det är rätt.</li>` +
     `<li>Du får skriva med eller utan mellanslag: <b>2&nbsp;312</b> och <b>2312</b> räknas båda.</li><li>Fel? Försök igen. Efter två försök kan du visa svaret.</li></ul>${esc(B.hjalp||'')}`;
   if (B.tabell) h += '<div class="pt">' + ['miljarder','hundra-<br>miljoner','tio-<br>miljoner','miljoner','hundra-<br>tusental','tio-<br>tusental','tusental','hundratal','tiotal','ental'].map(x => `<span>${x}</span>`).join('') + '</div>';
@@ -170,7 +157,6 @@ function visaBlad(id){
 }
 
 function route(){ const id = location.hash.slice(1); if (BLAD[id]) visaBlad(id); else start(); }
-document.getElementById('hem').addEventListener('click', e => { e.preventDefault(); location.hash = ''; });
 window.addEventListener('hashchange', route);
 route();
 </script>
